@@ -981,6 +981,42 @@ ul.dnl.neg li{color:var(--ko)}
 .hcmE{margin:8px 0 4px;text-align:left}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hsp{color:#ff9d94}:root:not([data-theme=light]) .hxl{background:rgba(255,157,148,.16);color:#ff9d94}}
 :root[data-theme=dark] .hsp{color:#ff9d94}:root[data-theme=dark] .hxl{background:rgba(255,157,148,.16);color:#ff9d94}
+/* v10.8 : chapitre 3 de maths */
+.tile.mtl{background:repeating-linear-gradient(45deg,#e4e5e8,#e4e5e8 8px,#ececee 8px,#ececee 16px);color:#4a5163;border-color:#c9ccd4}.tile.mtl small{color:#4a5163}.tile.mtl em{font-style:normal;font-size:13px;font-weight:700;margin-top:4px;color:#4a5163}
+.drbox{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);margin:6px 0 10px}.drbox p{margin:4px 0}
+.drnote{font-weight:700;margin:6px 0}
+.drw{overflow-x:auto;margin:8px 0}
+.drt{width:100%;border-collapse:collapse;background:var(--card);font-size:1rem}
+.drt th,.drt td{border:1px solid var(--line);padding:8px 10px;text-align:center;vertical-align:middle}
+.drt thead th{background:var(--acc);color:var(--on);font-weight:700}
+.drt tbody th{text-align:left;font-weight:700;background:rgba(27,58,138,.08);color:var(--ink)}
+.drfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15}.drfr i{font-style:normal;padding:0 4px}.drfr i:first-child{border-bottom:1.5px solid currentColor}
+.dri{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:1.05rem;padding:8px 6px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:center}
+.dri:focus{outline:3px solid var(--acc);outline-offset:1px}
+.dri.ok{border-color:var(--ok);background:rgba(30,122,70,.12)}.dri.ko{border-color:var(--ko);background:rgba(192,51,77,.1)}
+.drx{display:block;margin-top:4px;color:var(--ko);font-size:.9rem}.drx b{color:var(--ink)}
+.drsc{display:flex;flex-direction:column;align-items:center;margin:14px 0 4px}.drsc b{font-size:2.6rem}.drsc span{font-size:1.2rem;opacity:.8}
+.drp{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:8px 0 6px;margin-top:12px;z-index:3}
+.drph{margin:0 0 6px;font-size:.85rem;color:var(--mut)}
+.drpb{display:flex;flex-wrap:wrap;gap:6px}.drpb button{min-width:44px;min-height:44px;font-size:1.15rem;border-radius:10px;padding:0 8px}
+.drrel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.drcol{display:flex;flex-direction:column;gap:8px}
+.drc{min-height:52px;padding:8px 6px;font:inherit;font-size:1.05rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
+.drc.sel{border-color:var(--acc);background:rgba(27,58,138,.14);box-shadow:0 0 0 2px var(--acc) inset}
+.drc.ok{border-color:var(--ok);background:rgba(30,122,70,.15);opacity:.85}.drc.ko{border-color:var(--ko);background:rgba(192,51,77,.18)}
+@media (max-width:640px){
+ .drt.fill,.drt.ref{display:block}.drt thead{position:absolute;left:-9999px}.drt tbody,.drt tr,.drt td,.drt th{display:block;width:100%}
+ .drt tr{border:2px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}
+ .drt th,.drt td{border:0;border-bottom:1px solid var(--line);text-align:left;display:grid;grid-template-columns:42% minmax(0,1fr);gap:6px;align-items:center}
+ .drt td::before,.drt tbody th::before{content:attr(data-l);color:var(--mut);font-size:.85rem}
+ .drt td .drx{grid-column:2}
+ .drt td>.drfr{justify-self:start}
+}
+
+.mtg .tile b{overflow-wrap:normal;hyphens:none}.drt tbody th{font-size:1.1rem}
+@media (max-width:640px){.mtg.drg{grid-template-columns:1fr}.mtg.drg .tile.big{grid-column:auto}}
+.drt td,.drt th{min-width:0}.drw{overflow-x:hidden}@media (min-width:641px){.drw{overflow-x:auto}}
+.drt th,.drt td{box-sizing:border-box}
+@media (max-width:640px){.drpb{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.drpb button{flex:0 0 auto;min-width:42px}.drph{font-size:.8rem}}
 /* ===== Histoire : le globe ===== */
 body.hisfull{background:#1d2a44}
 body.hisfull main{max-width:none;padding:0;margin:0}
@@ -1359,8 +1395,9 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.7";
+const VERSION="v10.8";
 const CHANGELOG=[
+["v10.8", "Mathématiques : l’accueil devient une liste de chapitres (1 « Fonction polynôme du second degré » et 2 « Probabilités » indisponibles, 3 « Dérivées » ouvert) ; la préparation du bac est dans sa propre case. Chapitre 3 : le tableau des dérivées usuelles de ton cours, exercice à cases manquantes (3 niveaux), relier (3 modes), tableau blanc avec barre de symboles mathématiques (ℝ, √, ², ⁿ, ∞…), progression par colonne. Langues : chaque erreur corrigée en révision rapporte 0,5 point, ajouté aux points et aux statistiques (mode Révision)."],
 ["v10.7", "Histoire : le chapitre 2 « L’Europe entre 1814 et 1848 » est débloqué (frise sur le globe, 22 dates, QCM et questions de réflexion, exercices, cours écrit, fiches). Les deux chapitres sont séparés : questions, progression, erreurs et rappels distincts, avec un jeu « Chapitre 1 ou 2 ? » pour ne pas les mélanger. Méthodes appliquées : sujets à problématiser, 3 exemples rédigés, modèle d’étude critique d’un tableau."],
 ["v10.6", "DNL SES : le cours reprend exactement tes notes (Angleterre fin XVIIIe, Europe XIXe, moins de 2 $ par jour), sans information ajoutée, avec la traduction française de chaque ligne de la partie 3 et des côtés négatifs. Notifications : elles restent au moins 8 secondes. Le bouton Suite reste affiché tant qu’il y a une suite cachée en bas, sauf pendant la saisie."],
 ["v10.5", "DNL SES : cours et QCM vérifiés sur des sources en ligne. Ajout d’un encadré « Pour aller plus loin » (le PIB mesure la richesse produite, la révolution industrielle gagne l’Europe au XIXe siècle, la mondialisation s’accélère après 1945, seuil de pauvreté de la Banque mondiale passé à 3,00 $ par jour en juin 2025, exemple du téléphone mobile) et de 3 questions de plus ; mots utiles complétés. Notifications : la mise à jour disparaît après 5 secondes, l’information « hors connexion » disparaît après quelques secondes et revient quand elle est utile (perte du réseau, ouverture des ligues, connexion au compte). Le bouton Suite n’apparaît que si une longue suite est cachée, quelques secondes, et se retire dès que tu fais défiler."],
@@ -1681,7 +1718,7 @@ const CFG={
  dv:{cols:["Allemand","Français"],rows:DV,key:"vocabulaire-de-ch1-v1",title:"Vocabulaire"}};
 const LANGS=["en","de","es","dv"],CC=l=>l==="es"?"de":l==="eb"?"en":l,nm=l=>l==="dv"?"mots":"verbes",isNoun=r=>/^(der|die|das) [^\s,]+$/.test(r[0]);
 const $=id=>document.getElementById(id);
-function fix(s){if(!s||!s.seen)s={points:0,games:0,seen:{}};s.err=s.err||{};s.evals=s.evals||[];s.vm=s.vm||{n:0,ok:0,f:{}};s.mm=s.mm||{games:0,pts:0,best:0};return s}
+function fix(s){if(!s||!s.seen)s={points:0,games:0,seen:{}};s.err=s.err||{};s.evals=s.evals||[];s.vm=s.vm||{n:0,ok:0,f:{}};s.mm=s.mm||{games:0,pts:0,best:0};s.rv=s.rv||{n:0,ko:0,pts:0};return s}
 function load(k){let s=null;try{s=JSON.parse(localStorage.getItem(k))}catch(e){}return fix(s)}
 const ST={};LANGS.forEach(l=>ST[l]=load(CFG[l].key));cleanDv();
 const save=l=>{try{localStorage.setItem(CFG[l].key,JSON.stringify(ST[l]))}catch(e){}sync()};
@@ -1773,7 +1810,7 @@ function ranking(lang){
   $("rTabs").innerHTML=[["sum","Résumé"],["det","Détail"]].map(x=>`<button class="${x[0]===RT?"on":""}" data-a="rt" data-t="${x[0]}">${x[1]}</button>`).join("");
   $("rSum").classList.toggle("hide",RT!=="sum");$("rDet").classList.toggle("hide",RT!=="det");
   const box=a=>a.map(x=>`<div class="stat"><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
-  $("rStats").innerHTML=box([[S.points,"points cumulés"],[S.games,"parties jouées"],[avg.toFixed(1).replace(".",","),"points en moyenne par partie"],[seen.length+" / "+c.rows.length,nm(RL)+" vus"]].concat(RL==="en"?enSheetStats(seen):[]));
+  $("rStats").innerHTML=box([[String(S.points).replace(".",","),"points cumulés"],[S.games,"parties jouées"],[avg.toFixed(1).replace(".",","),"points en moyenne par partie"],[seen.length+" / "+c.rows.length,nm(RL)+" vus"]].concat(S.rv&&(S.rv.n||S.rv.ko)?[[String(S.rv.pts).replace(".",","),"points de révision ("+S.rv.n+" erreur"+(S.rv.n>1?"s":"")+" corrigée"+(S.rv.n>1?"s":"")+")"]]:[]).concat(RL==="en"?enSheetStats(seen):[]));
   rankExtra(RL);
   $("rMm").previousElementSibling.textContent=RL==="dv"?"Relier":"Memory";$("rMm").innerHTML=box([[S.mm.games,"parties"],[S.mm.pts,"points cumulés"],[S.mm.best+" / 10","meilleur score"]]);
   seen.sort((a,b)=>a[1].c/a[1].s-b[1].c/b[1].s||a[0].localeCompare(b[0]));
@@ -1907,7 +1944,7 @@ function revAsk(){
   const k=shuffle(ks.length>1?ks.filter(x=>x!==R.last):ks)[0],v=c.rows.find(r=>r[0]===k),f=Math.floor(Math.random()*c.cols.length);
   R.cur={k,v,f};R.last=k;R.done=false;
   const tot=ks.reduce((a,x)=>a+st.err[x],0);
-  $("vInfo").textContent="Erreurs à corriger : "+tot+" (sur "+ks.length+" verbe"+(ks.length>1?"s":"")+"). Pour ce verbe : "+st.err[k]+". Une bonne réponse retire une erreur, une mauvaise en ajoute une. Pas de minuteur ici, et tu peux quitter quand tu veux : tes erreurs sont conservées.";
+  $("vInfo").textContent="Erreurs à corriger : "+tot+" (sur "+ks.length+" verbe"+(ks.length>1?"s":"")+"). Pour ce verbe : "+st.err[k]+". Une bonne réponse retire une erreur et rapporte 0,5 point, une mauvaise en ajoute une. Pas de minuteur ici, et tu peux quitter quand tu veux : tes erreurs sont conservées.";
   $("vCard").className="card "+CC(R.lang);
   $("vCard").innerHTML=c.cols.map((l,i)=>i===f?`<div class="row" id="vRow"><span>${l}</span><input id="vIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${l}"></div>`:`<div class="row"><span>${l}</span><b>${v[i]}</b></div>`).join("");
   $("vActs").innerHTML='<button class="main" id="vOk">Valider</button>';
@@ -1916,10 +1953,10 @@ function revAsk(){
 function revResolve(ans){
   if(!R.cur||R.done)return;R.done=true;
   const c=CFG[R.lang],st=ST[R.lang],k=R.cur.k,v=R.cur.v,f=R.cur.f,fr=f===c.cols.length-1,good=v[f],ok=!!ans.trim()&&accepted(good,fr).includes(nf(ans,fr));
-  if(ok){st.err[k]--;if(st.err[k]<=0)delete st.err[k];save(R.lang)}else{st.err[k]=(st.err[k]||0)+1;save(R.lang)}
+  if(ok){st.err[k]--;if(st.err[k]<=0)delete st.err[k];st.points+=0.5;st.rv.n++;st.rv.pts+=0.5;hAdd(R.lang,"rev",0.5,1,1);save(R.lang)}else{st.err[k]=(st.err[k]||0)+1;st.rv.ko++;hAdd(R.lang,"rev",0,0,1);save(R.lang)}
   $("vRow").className="row "+(ok?"ok":"ko");$("vRow").lastElementChild.replaceWith(corr(ans,good,ok));
   $("vMsg").className="msg "+(ok?"ok":"ko");
-  $("vMsg").textContent=ok?"Correct, une erreur de moins pour ce verbe.":"Faux : une erreur de plus à corriger pour ce verbe. Réponse : "+good;
+  $("vMsg").textContent=ok?"Correct, une erreur de moins pour ce verbe. +0,5 point.":"Faux : une erreur de plus à corriger pour ce verbe. Réponse : "+good;
   $("vActs").innerHTML='<button class="main" id="vNext">Suivant</button>';$("vNext").onclick=revAsk;$("vNext").focus();
 }
 
@@ -2056,7 +2093,7 @@ RULES.dv=DVT.map(g=>({k:g.k,t:g.t,d:g.d,v:g.v}));
 for(const l in RULES)RULES[l].forEach(g=>{if(!Array.isArray(g.v))g.v=g.v.split(" ")});
 function ruleRows(l,k){const g=RULES[l].find(x=>x.k===k);return g?g.v.map(n=>CFG[l].rows.find(r=>r[0]===n)).filter(Boolean):[]}
 function ruleChip(l){l=l||LANG;if(!RULE||RULE.l!==l)return"";const g=RULE.k==="sel"?{t:"Ma sélection",v:RULE.v}:RULES[l].find(x=>x.k===RULE.k);if(!g)return"";return `<div class="crown" style="border-color:var(--acc)">🎯 Règle active : <b>${esc(g.t)}</b> (${g.v.length} ${nm(l)}) <button class="small" data-a="rule-off">Retirer</button></div>`}
-const MODES=[["all","Tous"],["classic","Classique"],["eval","Évaluation"],["form","Formes"],["memo","Memory"]];
+const MODES=[["all","Tous"],["classic","Classique"],["eval","Évaluation"],["form","Formes"],["memo","Memory"],["rev","Révision"]];
 const MODEINFO={
  classic:["Classique","10 verbes tirés au hasard, une case vide par ligne, 10 secondes par question. 1 point par bonne réponse, score sur 10. C’est le mode d’origine : il alimente tes pourcentages de maîtrise par verbe."],
  eval:["Évaluation","Choisis 10 à 50 verbes. Une seule forme est donnée par ligne : tu écris toutes les autres, puis tu valides pour voir la correction. De 3 à 15 minutes selon le format. Note sur 20, gardée dans ton historique."],
@@ -2080,7 +2117,7 @@ function sync(){clearTimeout(tsy);tsy=setTimeout(async()=>{
     await pushDaily()}catch(e){SYN="Sauvegarde impossible pour l’instant."}},1500)}
 async function pushDaily(){
   if(!sb||!USER||!DIRTY.size)return;
-  const lim=dk(new Date(Date.now()-40*864e5)),rows=[...DIRTY].filter(k=>k.split("|")[0]>=lim).map(k=>{const q=k.split("|"),h=H[k]||{p:0,s:0,t:0};return{user_id:USER.id,day:q[0],lang:q[1],mode:q[2],pts:Math.min(1000,Math.round(h.p*10)/10),ok:Math.round(h.s),tot:Math.round(h.t)}});
+  const lim=dk(new Date(Date.now()-40*864e5)),rows=[...new Set([...DIRTY].filter(k=>k.split("|")[0]>=lim).map(k=>k.replace(/\|rev$/,"|classic")))].map(k=>{const q=k.split("|"),h=H[k]||{p:0,s:0,t:0},r=H[k.replace(/\|classic$/,"|rev")]||{p:0,s:0,t:0},cl=q[2]==="classic";return{user_id:USER.id,day:q[0],lang:q[1],mode:q[2],pts:Math.min(1000,Math.round((h.p+(cl?r.p:0))*10)/10),ok:Math.round(h.s+(cl?r.s:0)),tot:Math.round(h.t+(cl?r.t:0))}});
   if(!rows.length){DIRTY.clear();return}
   const up=a=>sb.from("daily_points").upsert(a,{onConflict:"user_id,day,lang,mode"});
   try{const r=await up(rows);if(!r.error)DIRTY.clear();else{const ok=rows.filter(x=>x.lang==="en"||x.lang==="de");if(ok.length&&ok.length<rows.length){const r2=await up(ok);if(!r2.error)ok.forEach(x=>DIRTY.delete(x.day+"|"+x.lang+"|"+x.mode))}}}catch(e){}
@@ -2411,7 +2448,7 @@ document.addEventListener("submit",e=>{if(e.target.id==="aForm"){e.preventDefaul
 
 /* Graphiques */
 const W=600,HH=160;
-function series(l,m,hh){hh=hh||H;const ms=m==="all"?["classic","eval","form","memo"]:[m];
+function series(l,m,hh){hh=hh||H;const ms=m==="all"?["classic","eval","form","memo","rev"]:[m];
   return Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(13-i));let p=0,s2=0,t=0;ms.forEach(x=>{const h=hh[dk(d)+"|"+l+"|"+x];if(h){p+=(+h.p||0);s2+=(+h.s||0);t+=(+h.t||0)}});return{d,p,s:s2,t}})}
 function svgBars(a){const mx=Math.max(1,...a.map(x=>x.p)),bw=W/a.length;
   return `<svg viewBox="0 0 ${W} ${HH+24}" style="width:100%;height:auto" role="img" aria-label="Points par jour">`+a.map((x,i)=>{const h=x.p/mx*HH,cx=i*bw+bw/2;
@@ -7991,22 +8028,24 @@ const mtGrp=p=>TRK[MTK]["p"+p].map(id=>MATH.NT.find(x=>x.id===id));
 const mtAll=()=>mtGrp(1).concat(mtGrp(2));
 function mtLoad(){if(MTS)return;try{MTS=JSON.parse(localStorage.getItem(MT_KEY))||{}}catch(e){MTS={}}
   if(!MTS.n||typeof MTS.n!=="object")MTS.n={};if(!Array.isArray(MTS.h))MTS.h=[];
+  if(!MTS.c3||typeof MTS.c3!=="object")MTS.c3={};MTS.c3=Object.assign({ok:0,tot:0,sets:0},MTS.c3);if(!MTS.c3.col||typeof MTS.c3.col!=="object")MTS.c3.col={};if(!MTS.c3.mo||typeof MTS.c3.mo!=="object")MTS.c3.mo={};
   try{MTC=JSON.parse(localStorage.getItem(MT_CF))||{}}catch(e){MTC={}}
   MTC=Object.assign({qcm:true,n:10,timer:0,sel:null},MTC);if(!Array.isArray(MTC.sel))MTC.sel=mtGrp(1).map(x=>x.id)}
 const mtSaveS=()=>{try{localStorage.setItem(MT_KEY,JSON.stringify(MTS))}catch(e){}};
 const mtSaveC=()=>{try{localStorage.setItem(MT_CF,JSON.stringify(MTC))}catch(e){}};
-function mtCloud(){if(!(typeof USER!=="undefined"&&USER))return undefined;mtLoad();return{n:MTS.n,h:MTS.h.slice(-40)}}
+function mtCloud(){if(!(typeof USER!=="undefined"&&USER))return undefined;mtLoad();return{n:MTS.n,h:MTS.h.slice(-40),c3:MTS.c3}}
 function mtMerge(c){mtLoad();if(!c||typeof c.n!=="object")return;let ch=false;
   Object.keys(c.n).forEach(k=>{const a=MTS.n[k],b=c.n[k];if(!b||!(b.tot>=0))return;if(!a||b.tot>a.tot){MTS.n[k]={ok:+b.ok||0,tot:+b.tot||0};ch=true}});
+  if(c.c3&&typeof c.c3==="object"&&(+c.c3.tot||0)>MTS.c3.tot){MTS.c3=Object.assign({ok:0,tot:0,sets:0,col:{},mo:{}},c.c3);if(!MTS.c3.col)MTS.c3.col={};if(!MTS.c3.mo)MTS.c3.mo={};ch=true}
   if(Array.isArray(c.h)&&c.h.length>MTS.h.length){MTS.h=c.h.slice(-40);ch=true}if(ch)mtSaveS()}
 const mtNT=id=>MATH.NT.find(x=>x.id===id);
 const mtPct=id=>{const s=MTS.n[id];return s&&s.tot?Math.round(100*s.ok/s.tot):null};
 const mtLeave=()=>{clearInterval(MTT);MTT=null;MTQ=null};
 
 /* --- accueil Mathématiques --- */
-function mtHub(){mtLoad();mtLeave();
+function mtHubBac(){mtLoad();mtLeave();
   const tot=Object.values(MTS.n).reduce((a,s)=>a+s.tot,0);
-  pgOpen({title:"M’entraîner pour le bac de mathématiques",tag:"Mathématiques · "+TRK[MTK].t.toLowerCase(),sub:"Épreuve anticipée de première · sans calculatrice",backLabel:"Accueil",mt:"hub",
+  pgOpen({title:"M’entraîner pour le bac de mathématiques",tag:"Mathématiques · "+TRK[MTK].t.toLowerCase(),sub:"Épreuve anticipée de première · sans calculatrice",backLabel:"Mathématiques",onBack:mtHub,mt:"hub",
    html:`<h3 class="fgh">Ton parcours</h3><div class="seg lg mtk" role="group" aria-label="Parcours">${["sans","spe"].map(k=>`<button type="button" class="${MTK===k?"on":""}" data-mt="trk" data-v="${k}">${TRK[k].ic} ${TRK[k].t}</button>`).join("")}</div><p class="sub" style="margin:0 0 12px">${MTK==="sans"?"Tu ne suis pas la spécialité mathématiques : seuls les thèmes de l’épreuve sans spécialité sont proposés (automatismes, probabilités, suites).":"Tu suis la spécialité mathématiques : les thèmes de l’épreuve sans spécialité, plus second degré, dérivation, exponentielle, vecteurs et trigonométrie."}</p><div class="mtg"><button type="button" class="tile big" data-mt="launch"><span class="ic">🧮</span><b>Automatismes</b><small>Questions courtes, avec ou sans QCM</small></button>
    <button type="button" class="tile" data-mt="fiches"><span class="ic">📖</span><b>Fiches</b><small>Méthode et exemples pour chaque notion</small></button>
    <button type="button" class="tile" data-mt="prog"><span class="ic">📊</span><b>Ma progression</b><small>${tot?tot+" question"+(tot>1?"s":"")+" traitée"+(tot>1?"s":""):"Par notion"}</small></button></div>
@@ -8017,7 +8056,7 @@ function mtLaunch(){mtLoad();mtLeave();
   MTC.sel=MTC.sel.filter(id=>mtAll().some(x=>x.id===id));
   const grp=(g,t,sub)=>`<h3 class="fgh">${t}</h3><p class="sub" style="margin:0 0 6px">${sub}</p><div class="mtn">${mtGrp(g==="A"?1:2).map(x=>{const p=mtPct(x.id);return `<label class="mtc"><input type="checkbox" data-mt="nt" value="${x.id}" ${MTC.sel.includes(x.id)?"checked":""}><span class="mti" aria-hidden="true">${x.ic}</span><span class="mtt">${esc(x.t)}</span>${p===null?"":`<small>${p} %</small>`}</label>`}).join("")}</div>`;
   const seg=(k,vals,cur)=>`<div class="seg mts" role="group">${vals.map(v=>`<button type="button" class="${cur===v[0]?"on":""}" data-mt="${k}" data-v="${v[0]}">${v[1]}</button>`).join("")}</div>`;
-  pgOpen({title:"Automatismes",tag:"Mathématiques",sub:"Choisis les notions à travailler, le mode et le nombre de questions.",backLabel:"Mathématiques",onBack:mtHub,mt:"launch",
+  pgOpen({title:"Automatismes",tag:"Mathématiques",sub:"Choisis les notions à travailler, le mode et le nombre de questions.",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"launch",
    html:`<div class="mtbar"><button type="button" class="small" data-mt="all">Tout cocher</button><button type="button" class="small" data-mt="none">Tout décocher</button><button type="button" class="small" data-mt="p1">Automatismes seulement</button></div>
    <p class="sub" style="margin:0 0 8px"><b>${TRK[MTK].ic} ${TRK[MTK].t}</b> (tu peux changer de parcours dans l’accueil Mathématiques).</p>${grp("A","Partie 1 · automatismes","Les notions de la première partie du sujet (6 points, QCM).")}
    ${grp("B",TRK[MTK].s2,TRK[MTK].d2)}
@@ -8068,7 +8107,7 @@ function mtEnd(){const Q=MTQ;if(!Q)return;clearInterval(MTT);MTT=null;mtLoad();Q
   MTS.h.push({t:Date.now(),ok:Q.ok,n});MTS.h=MTS.h.slice(-40);mtSaveS();
   const bad=Q.qs.filter((q,i)=>Q.res[i]&&!Q.res[i].ok);const pc=Math.round(100*Q.ok/n);
   const verdict=pc===100?"Sans faute !":pc>=80?"Très bien.":pc>=60?"Bien, continue.":"À retravailler : relis les fiches puis recommence.";
-  pgOpen({title:"Résultat",tag:"Automatismes",backLabel:"Mathématiques",onBack:mtHub,mt:"end",
+  pgOpen({title:"Résultat",tag:"Automatismes",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"end",
    html:`<div class="mtscore"><b>${Q.ok} / ${n}</b><span>${pc} %</span></div><p class="sub" style="text-align:center">${verdict}</p>
    <h3 class="fgh">Par notion</h3><div class="mtrs">${Object.keys(by).map(id=>{const b=by[id],nt=mtNT(id);return `<div class="mtr"><span>${nt.ic} ${esc(nt.t)}</span><b class="${b.ok===b.tot?"gd":b.ok===0?"bd":""}">${b.ok} / ${b.tot}</b><button type="button" class="link" data-mt="fich" data-n="${id}">Fiche</button></div>`}).join("")}</div>`,
    actions:`${bad.length?`<button type="button" class="main" data-mt="redo">Refaire les ${bad.length} question${bad.length>1?"s":""} ratée${bad.length>1?"s":""}</button>`:""}<button type="button" ${bad.length?"":'class="main"'} data-mt="again">Nouvelle série</button>`});
@@ -8078,7 +8117,7 @@ function mtEnd(){const Q=MTQ;if(!Q)return;clearInterval(MTT);MTT=null;mtLoad();Q
 function mtProg(){mtLoad();mtLeave();
   const h=MTS.h.slice(-8).reverse();
   const row=x=>{const s=MTS.n[x.id],p=mtPct(x.id);return `<div class="mtp"><span>${x.ic} ${esc(x.t)}</span><div class="ldbar" aria-hidden="true"><span style="display:block;height:100%;width:${p||0}%;background:${p===null?"transparent":p>=80?"var(--ok)":p>=50?"#e0a100":"var(--ko)"}"></span></div><b>${p===null?"—":p+" %"}</b><small>${s?s.ok+" / "+s.tot:"jamais travaillé"}</small></div>`};
-  pgOpen({title:"Ma progression",tag:"Mathématiques",backLabel:"Mathématiques",onBack:mtHub,mt:"prog",
+  pgOpen({title:"Ma progression",tag:"Mathématiques",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"prog",
    html:`<h3 class="fgh">Partie 1 · automatismes</h3>${mtGrp(1).map(row).join("")}<h3 class="fgh">${TRK[MTK].s2}</h3>${mtGrp(2).map(row).join("")}
    ${h.length?`<h3 class="fgh">Dernières séries</h3><div class="mtrs">${h.map(x=>`<div class="mtr"><span>${new Date(x.t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</span><b>${x.ok} / ${x.n}</b></div>`).join("")}</div>`:""}
    <p class="sub">Les pourcentages comptent toutes tes réponses depuis le début. En dessous de 50 %, relis la fiche de la notion.</p>`,
@@ -8087,7 +8126,7 @@ function mtProg(){mtLoad();mtLeave();
 /* --- fiches --- */
 function mtFiches(){mtLoad();mtLeave();
   const grp=(g,t)=>`<h3 class="fgh">${t}</h3><div class="fcl">${mtAll().map((x,i)=>({x,i})).filter(o=>mtGrp(g==="A"?1:2).includes(o.x)).map(({x,i})=>`<button type="button" class="fcc" data-mt="fiche" data-i="${i}"><span class="fci" aria-hidden="true">${x.ic}</span><span class="fct"><b>${esc(x.t)}</b><small>${MATH.FICHE[x.id].r.length} points · ${MATH.EX[x.id].length} exemples</small></span><span class="fcg" aria-hidden="true">›</span></button>`).join("")}</div>`;
-  pgOpen({title:"Fiches de maths",tag:"Mathématiques",sub:"À retenir, exemples corrigés et pièges, notion par notion.",backLabel:"Mathématiques",onBack:mtHub,mt:"fiches",html:grp("A","Partie 1 · automatismes")+grp("B",TRK[MTK].s2)})}
+  pgOpen({title:"Fiches de maths",tag:"Mathématiques",sub:"À retenir, exemples corrigés et pièges, notion par notion.",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"fiches",html:grp("A","Partie 1 · automatismes")+grp("B",TRK[MTK].s2)})}
 function mtFicheId(id){mtLoad();if(!mtAll().some(x=>x.id===id)){MTK=MTK==="sans"?"spe":"sans";try{localStorage.setItem(MT_TK,MTK)}catch(e){}}mtFiche(mtAll().findIndex(x=>x.id===id))}
 function mtFiche(i){const L=mtAll();if(i<0||i>=L.length)return;const x=L[i],F=MATH.FICHE[x.id];
   const ex=MATH.EX[x.id].map(([g,P],k)=>{const q=MATH.make(g,MATH.rng(1),P);return `<div class="mex"><h4>Exemple ${k+1}</h4><div class="mtq">${q.qf||q.q}</div><p class="mans"><b>Réponse :</b> ${q.a.h}</p><p class="mmet">${q.s}</p></div>`}).join("");
@@ -8098,7 +8137,7 @@ function mtFiche(i){const L=mtAll();if(i<0||i>=L.length)return;const x=L[i],F=MA
 
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mt]");if(!b)return;const k=b.dataset.mt;
   if(k==="launch"){e.preventDefault();mtLaunch()}
-  else if(k==="trk"){MTK=b.dataset.v==="spe"?"spe":"sans";try{localStorage.setItem(MT_TK,MTK)}catch(x){}mtLoad();MTC.sel=mtGrp(1).map(x=>x.id);mtSaveC();mtHub()}
+  else if(k==="trk"){MTK=b.dataset.v==="spe"?"spe":"sans";try{localStorage.setItem(MT_TK,MTK)}catch(x){}mtLoad();MTC.sel=mtGrp(1).map(x=>x.id);mtSaveC();mtHubBac()}
   else if(k==="fiches")mtFiches();
   else if(k==="prog")mtProg();
   else if(k==="fiche")mtFiche(+b.dataset.i);
@@ -8145,6 +8184,7 @@ const HS_IDX=()=>{
   add("Fiches de mathématiques","Mathématiques","fiches maths methode exemples",()=>mtFiches(),1);
   MATH.NT.forEach((n,i)=>add("Fiche : "+n.t,"Mathématiques","fiche maths "+n.t,()=>mtFicheId(n.id),1));
   add("Ma progression en mathématiques","Mathématiques","progression maths pourcentage",()=>mtProg(),1);
+  add("Chapitre 3 : les dérivées","Mathématiques","derivee derivees chapitre 3 tableau fonctions usuelles",()=>drHome(),1);add("Tableau des dérivées usuelles","Mathématiques","derivee tableau usuelles carre cube inverse racine puissance",()=>drRef(),1);
   add("Anglais : verbes irréguliers","Langues","anglais english verbes irreguliers",()=>{LANG="en";hub()});
   add("Allemand : verbes","Langues","allemand deutsch verbes",()=>{LANG="de";hub()});
   add("Allemand : chapitre 1, carte des niveaux","Langues","allemand chapitre niveaux carte kuechenkultur cuisine",()=>{LANG="de";hub();chapOpen()});
@@ -8174,7 +8214,7 @@ const HM_TILES=()=>{const L=!!USER;
   let dn=0;try{dn=typeof agDueCount==="function"?agDueCount():0}catch(e){}
   return [
    L?T('data-a="fr"',"📝","M’entraîner pour le bac de français","Oral · écrit · analyses linéaires · méthodes","c-fr"):lock("📝","M’entraîner pour le bac de français","Oral · écrit","c-fr"),
-   L?T('data-mt="hub"',"🧮","M’entraîner pour le bac de mathématiques","Automatismes · fiches · progression","c-ma"):lock("🧮","M’entraîner pour le bac de mathématiques","Automatismes · fiches","c-ma"),
+   L?T('data-mt="hub"',"🧮","Mathématiques","Chapitre 3 · dérivées · bac","c-ma"):lock("🧮","Mathématiques","Chapitres · bac","c-ma"),
    T('data-a="tile" data-t="langs"',"🌍","Maîtriser les langues vivantes","Allemand · anglais · espagnol","c-la"),
    L?T('data-a="hist"',"🏛️","Devenir infaillible en histoire","Frise · cours · méthodes · QCM","c-hi"):lock("🏛️","Devenir infaillible en histoire","Frise · cours","c-hi"),
    L?T('data-ag="open"',"📅","Programmer mes séances de révision","Agenda et programme de révision"+(dn?" · "+dn+" 📌":""),"c-ag"):`<button type="button" class="ht9 lk agl c-ag" data-a="guest-lock"><span class="hi9" aria-hidden="true">📅</span><span class="ht9t"><b>Programmer mes séances de révision</b><small>Agenda 🔒</small></span></button>`,
@@ -10214,9 +10254,9 @@ accOpen=async function(id){
       (tt>=3&&oo/tt<.6?weak:good).push({nm,oo,tt})});
     weak.sort((a,b)=>a.oo/a.tt-b.oo/b.tt);good.sort((a,b)=>b.tt-a.tt);
     const li=a=>a.slice(0,6).map(x=>row(esc(x.nm),x.oo+" / "+x.tt+" ("+pc(x.oo,x.tt)+")")).join("");
-    const H=M&&Array.isArray(M.h)?M.h.slice(-5).reverse():[];
+    const H=M&&Array.isArray(M.h)?M.h.slice(-5).reverse():[],C3=M&&M.c3&&typeof M.c3==="object"&&+M.c3.tot>0?M.c3:null;
     cards+=card(t?pc(ok,t):"–","Maths ("+t+")");
-    secs+=sec("📐","Mathématiques",t?pc(ok,t)+" de réussite ("+t+")":"–",row("Questions",t)+row("Réussite",pc(ok,t))+row("Notions travaillées",nb)+(weak.length?'<h4 class="fgh">À revoir</h4>'+li(weak):"")+(good.length?'<h4 class="fgh">Les plus travaillées</h4>'+li(good):"")+(H.length?'<h4 class="fgh">Dernières séances</h4>'+H.map(x=>row(fd(x.t),(x.ok||0)+" / "+(x.n||0))).join(""):""),!t)}
+    secs+=sec("📐","Mathématiques",t?pc(ok,t)+" de réussite ("+t+")":"–",row("Questions",t)+row("Réussite",pc(ok,t))+row("Notions travaillées",nb)+(weak.length?'<h4 class="fgh">À revoir</h4>'+li(weak):"")+(good.length?'<h4 class="fgh">Les plus travaillées</h4>'+li(good):"")+(H.length?'<h4 class="fgh">Dernières séances</h4>'+H.map(x=>row(fd(x.t),(x.ok||0)+" / "+(x.n||0))).join(""):"")+(C3?'<h4 class="fgh">Chapitre 3 · dérivées</h4>'+row("Réponses justes",C3.ok+" / "+C3.tot+" ("+pc(C3.ok,C3.tot)+")")+row("Séries terminées",C3.sets||0):""),!t&&!C3)}
   /* histoire */
   {const I=d.hi&&typeof d.hi==="object"?d.hi:null,E=I&&I.ev&&typeof I.ev==="object"?I.ev:{};
     const w=Object.values(E).filter(x=>x&&x.s>0).length,m=Object.values(E).filter(x=>x&&x.box>=2).length;
@@ -11170,6 +11210,214 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(a==="hm2")hm2List();
   else if(a2==="meth")hisMethList();else if(a2==="suj")hm2Suj();else if(a2==="ex")hm2Ex(+b.dataset.i||0);else if(a2==="crit")hm2Crit()});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#pg [data-pg=prev],#pg [data-pg=next]");if(!b||!PG||typeof PG.hx2!=="number")return;e.stopImmediatePropagation();hm2Ex(PG.hx2+(b.dataset.pg==="next"?1:-1))},true);
+
+/* ===== v10.8 : Mathématiques par chapitres ; chapitre 3 « Les dérivées » ===== */
+/* Tableau des dérivées usuelles, d'après la feuille du cours (photo). */
+const DR_COLS=[["n","Fonction"],["d","Définie sur…"],["f","f(x)"],["v","Dérivable sur…"],["g","f ′(x)"]];
+const DR_ROWS=[
+ {id:"k",  c:["Constante","ℝ","k, k ∈ ℝ","ℝ","0"]},
+ {id:"id", c:["Identité","ℝ","x","ℝ","1"]},
+ {id:"car",c:["Carré","ℝ","x²","ℝ","2x¹"]},
+ {id:"cub",c:["Cube","ℝ","x³","ℝ","3x²"]},
+ {id:"inv",c:["Inverse","ℝ*","1/x","ℝ*","−1/x²"]},
+ {id:"rac",c:["Racine carrée","ℝ₊","√x","ℝ₊*","1/(2√x)"]},
+ {id:"pui",c:["Puissance","ℝ si n > 0 ; ℝ* si n < 0","xⁿ","ℝ si n > 0 ; ℝ* si n < 0","nxⁿ⁻¹"]}
+];
+const DR_SYM=["ℝ","ℝ*","ℝ₊","ℝ₊*","∞","+∞","−∞","∈","∪","]","[","(",")","/","√","²","³","ⁿ","ⁿ⁻¹","¹","−",";"];
+const DRL={last:null};
+let DRF=null,DRR=null,DRB=null;
+
+/* --- affichage : fractions en deux étages --- */
+const drFrac=(a,b)=>`<span class="drfr"><i>${a}</i><i>${b}</i></span>`;
+function drHtml(s){s=String(s);
+ if(s==="1/x")return drFrac("1","x");
+ if(s==="−1/x²")return "−"+drFrac("1","x²");
+ if(s==="1/(2√x)")return drFrac("1","2√x");
+ return esc(s)}
+
+/* --- correction souple : on accepte les écritures du clavier (R, ^2, sqrt…) --- */
+const DRN={
+ strip:s=>String(s==null?"":s).normalize("NFC").toLowerCase().replace(/[\s ]/g,"").replace(/[−–—]/g,"-"),
+ name(s){let n=DRN.strip(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");return n.replace(/^fonction/,"")},
+ nameOk(i,s){const n=DRN.name(s),e=DRN.name(DR_ROWS[i].c[0]);return !!n&&(n===e||(e==="racinecarree"&&/^racine(carre)?$/.test(n)))},
+ set(s,pow){let t=DRN.strip(s).replace(/ℝ|r/g,"ℝ").replace(/infini|inf/g,"∞").replace(/[,]/g,";");
+  t=t.replace(/ℝ(?:\*\+|\+\*|\*₊|₊\*)/g,"ℝ₊*").replace(/ℝ\+/g,"ℝ₊").replace(/ℝ\\\{0\}|ℝ∖\{0\}|ℝ\/\{0\}|ℝ\\0/g,"ℝ*");
+  t=t.replace(/;∞/g,";+∞");
+  t=t.replace(/^\]-∞;0\[[u∪]\]0;\+∞\[$/,"ℝ*").replace(/^\]0;\+∞\[$/,"ℝ₊*").replace(/^\[0;\+∞\[$/,"ℝ₊");
+  if(pow){t=t.replace(/(?:et|ou|\/|;)(?=ℝ)/g,";").replace(/ℝ\*si/g,"ℝsi")}
+  return t},
+ ex(s,rowId){let t=DRN.strip(s).replace(/÷/g,"/").replace(/[*·×]/g,"");
+  t=t.replace(/(?:sqrt|racine|rac)\(?x\)?/g,"√x").replace(/√\(x\)/g,"√x");
+  t=t.replace(/\^\(?n-1\)?/g,"ⁿ⁻¹").replace(/ⁿ-1/g,"ⁿ⁻¹").replace(/\^n/g,"ⁿ").replace(/\^2/g,"²").replace(/\^3/g,"³").replace(/\^1(?!\d)/g,"").replace(/x¹/g,"x");
+  if(/^xn$/.test(t))t="xⁿ";if(/^nx\(?n-1\)?$/.test(t)||/^nxn-1$/.test(t))t="nxⁿ⁻¹";
+  if(rowId==="k"&&/^k/.test(t))t="k";
+  t=t.replace(/\(1\/2\)/g,"‹½›").replace(/[()]/g,"").replace(/‹½›/g,"(1/2)");
+  return t},
+ cell(ci,ri,s){const r=DR_ROWS[ri],e=r.c[ci];
+  if(ci===0)return DRN.nameOk(ri,s);
+  if(ci===1||ci===3){const pow=r.id==="pui";let a=DRN.set(s,pow),b=DRN.set(e,pow);if(pow&&ci===1){a=a.replace(/ℝ\*si n<0/,"ℝsin<0");b=b.replace(/ℝ\*si n<0/,"ℝsin<0")}return !!a&&a===b}
+  const a=DRN.ex(s,r.id);return !!a&&a===DRN.ex(e,r.id)}
+};
+
+/* --- statistiques du chapitre 3 (dans les mêmes données que les maths) --- */
+function drRec(col,mode,ok){mtLoad();const c=MTS.c3;c.tot++;if(ok)c.ok++;
+ const b=c.col[col]||(c.col[col]={ok:0,tot:0});b.tot++;if(ok)b.ok++;
+ const m=c.mo[mode]||(c.mo[mode]={ok:0,tot:0,n:0});m.tot++;if(ok)m.ok++}
+function drDone(mode){mtLoad();const c=MTS.c3;(c.mo[mode]||(c.mo[mode]={ok:0,tot:0,n:0})).n++;c.sets++;mtSaveS();try{sync()}catch(e){}}
+const drPc=(a,b)=>b?Math.round(100*a/b)+" %":"–";
+
+/* --- accueil des mathématiques : les chapitres --- */
+function mtHub(){mtLoad();mtLeave();
+ const c=MTS.c3;
+ pgOpen({title:"Mathématiques",tag:"Première",sub:"Les chapitres de l’année, puis la préparation du bac.",backLabel:"Accueil",mt:"hub0",
+  html:`<h3 class="fgh">Chapitres</h3><div class="mtg">
+  <button type="button" class="tile mtl" data-dr="lock" data-n="1"><span class="ic" aria-hidden="true">🔒</span><b>Chapitre 1</b><small>Fonction polynôme du second degré</small><em>Indisponible</em></button>
+  <button type="button" class="tile mtl" data-dr="lock" data-n="2"><span class="ic" aria-hidden="true">🔒</span><b>Chapitre 2</b><small>Probabilités</small><em>Indisponible</em></button>
+  <button type="button" class="tile big" data-dr="ch3"><span class="ic" aria-hidden="true">📈</span><b>Chapitre 3 · Dérivées</b><small>${c.tot?c.tot+" réponse"+(c.tot>1?"s":"")+" · "+drPc(c.ok,c.tot)+" de réussite":"Le tableau des dérivées usuelles et des exercices pour l’apprendre"}</small></button></div>
+  <p class="sub" id="drMsg" role="status"></p><h3 class="fgh">Bac</h3><div class="mtg"><button type="button" class="tile" data-dr="bac"><span class="ic" aria-hidden="true">🧮</span><b>Préparer le bac</b><small>Automatismes, fiches et progression (épreuve anticipée)</small></button></div>`})}
+function drLocked(n){const t=n===1?"Fonction polynôme du second degré":"Probabilités",e=document.getElementById("drMsg");
+ if(e){e.textContent="🔒 Chapitre "+n+" · "+t+" : ce chapitre est indisponible pour l’instant."}}
+
+/* --- chapitre 3 : accueil --- */
+function drHome(){mtLoad();mtLeave();const c=MTS.c3;
+ pgOpen({title:"Chapitre 3 · Les dérivées",tag:"Mathématiques",sub:"Apprends le tableau des dérivées usuelles de ton cours.",onBack:mtHub,backLabel:"Mathématiques",mt:"c3",
+  html:`<div class="mtg drg">
+  <button type="button" class="tile big" data-dr="ref"><span class="ic" aria-hidden="true">📋</span><b>Le tableau</b><small>Les dérivées usuelles, comme sur ta feuille</small></button>
+  <button type="button" class="tile" data-dr="fills"><span class="ic" aria-hidden="true">✍️</span><b>Compléter</b><small>Des cases manquantes à retrouver</small></button>
+  <button type="button" class="tile" data-dr="rels"><span class="ic" aria-hidden="true">🔗</span><b>Relier</b><small>Associer fonctions et dérivées</small></button>
+  <button type="button" class="tile" data-dr="blank"><span class="ic" aria-hidden="true">🧽</span><b>Tableau blanc</b><small>Refaire tout le tableau de mémoire</small></button>
+  <button type="button" class="tile" data-dr="prog"><span class="ic" aria-hidden="true">📊</span><b>Ma progression</b><small>${c.tot?c.tot+" réponse"+(c.tot>1?"s":"")+" · "+drPc(c.ok,c.tot):"Pas encore commencé"}</small></button></div>
+  <p class="sub">Pour l’instant, ce chapitre ne contient que le tableau des dérivées usuelles.</p>`})}
+
+/* --- le tableau --- */
+function drTable(cell,cls){
+ return `<div class="drw"><table class="drt ${cls||""}"><thead><tr>${DR_COLS.map(c=>`<th scope="col">${c[1]}</th>`).join("")}</tr></thead><tbody>${DR_ROWS.map((r,i)=>`<tr>${DR_COLS.map((c,j)=>`<${j?"td":"th scope=\"row\""} data-l="${c[1]}" data-r="${i}" data-c="${j}">${cell(i,j)}</${j?"td":"th"}>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function drRef(){mtLoad();mtLeave();
+ pgOpen({title:"Dérivées des fonctions usuelles",tag:"Chapitre 3",backLabel:"Chapitre 3",onBack:drHome,mt:"ref",
+  html:`<div class="drbox"><p>Une fonction <i>f</i> est dite <b>dérivable sur l’intervalle <i>I</i></b> si pour tout réel <i>a</i> de <i>I</i>, <i>f</i> est dérivable en <i>a</i>.</p><p>On appelle <b>fonction dérivée</b> de <i>f</i> la fonction notée <i>f ′</i> qui à tout réel <i>x</i> de <i>I</i> associe le nombre <i>f ′(x)</i>.</p></div>
+  <p class="drnote">ℝ* = ]−∞ ; 0[ ∪ ]0 ; +∞[</p>${drTable((i,j)=>drHtml(DR_ROWS[i].c[j]),"ref")}
+  <p class="sub">Tableau recopié de ta feuille. Pour ℝ₊ et ℝ₊*, le + signifie « positifs » et l’étoile « sans le 0 ».</p>`,
+  actions:`<button type="button" class="main" data-dr="fills">S’entraîner : compléter</button><button type="button" data-dr="blank">Refaire le tableau de mémoire</button>`})}
+
+/* --- barre de symboles --- */
+function drPalette(){return `<div class="drp" role="group" aria-label="Symboles mathématiques"><p class="drph" id="drHint">Touche une case, puis un symbole. Tu peux aussi écrire R, ^2, sqrt(x), +inf.</p><div class="drpb">${DR_SYM.map(s=>`<button type="button" data-drs="${esc(s)}" aria-label="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>`}
+const drIn=(r,c,v,lab)=>`<input class="dri" data-dri="1" data-r="${r}" data-c="${c}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(lab)}" ${v?`value="${esc(v)}"`:""}>`;
+function drCheckAll(blanks,mode){
+ const root=document.querySelector("#pg .drt");if(!root)return{ok:0,tot:0};let ok=0,tot=0;
+ blanks.forEach(([r,c])=>{const inp=root.querySelector(`input[data-r="${r}"][data-c="${c}"]`);if(!inp)return;
+  const good=DRN.cell(c,r,inp.value);tot++;if(good)ok++;drRec(DR_COLS[c][0],mode,good);
+  inp.readOnly=true;inp.classList.add(good?"ok":"ko");
+  if(!good){const td=inp.closest("td,th");if(td&&!td.querySelector(".drx"))td.insertAdjacentHTML("beforeend",`<small class="drx">Réponse : <b>${drHtml(DR_ROWS[r].c[c])}</b></small>`)}});
+ return{ok,tot}}
+
+/* --- compléter : cases manquantes --- */
+function drFillSetup(){mtLoad();mtLeave();
+ pgOpen({title:"Compléter le tableau",tag:"Chapitre 3",sub:"Certaines cases sont vides : retrouve-les. Choisis le niveau.",backLabel:"Chapitre 3",onBack:drHome,mt:"fills",
+  html:`<div class="mtg drg"><button type="button" class="tile" data-dr="fill" data-v="1"><span class="ic" aria-hidden="true">🌱</span><b>Facile</b><small>Une case vide par ligne</small></button>
+  <button type="button" class="tile" data-dr="fill" data-v="2"><span class="ic" aria-hidden="true">🌿</span><b>Moyen</b><small>Deux cases vides par ligne</small></button>
+  <button type="button" class="tile" data-dr="fill" data-v="4"><span class="ic" aria-hidden="true">🌳</span><b>Difficile</b><small>Seul le nom de la fonction est donné</small></button></div>`})}
+function drFill(k){mtLoad();mtLeave();
+ const blanks=[];DR_ROWS.forEach((r,i)=>{const cols=shuffle([1,2,3,4]).slice(0,k).sort();cols.forEach(c=>blanks.push([i,c]))});
+ DRF={k,blanks,done:false};DRL.last=null;
+ const isB=(i,j)=>blanks.some(b=>b[0]===i&&b[1]===j);
+ pgOpen({title:"Compléter le tableau",tag:"Chapitre 3 · "+(k===1?"facile":k===2?"moyen":"difficile"),sub:blanks.length+" cases à remplir.",backLabel:"Niveaux",onBack:drFillSetup,mt:"fill",
+  html:drTable((i,j)=>isB(i,j)?drIn(i,j,"",DR_COLS[j][1]+" de "+DR_ROWS[i].c[0]):drHtml(DR_ROWS[i].c[j]),"fill")+`<div id="drRes" role="status"></div>`+drPalette(),
+  actions:`<button type="button" class="main" data-dr="check" id="drGo">Corriger</button>`})}
+function drFillCheck(){if(!DRF||DRF.done)return;DRF.done=true;
+ const r=drCheckAll(DRF.blanks,"fill");drDone("fill");
+ const pc=Math.round(100*r.ok/r.tot);
+ $("drRes").innerHTML=`<div class="drsc"><b>${r.ok} / ${r.tot}</b><span>${pc} %</span></div><p class="sub" style="text-align:center">${pc===100?"Sans faute !":pc>=70?"Bien, regarde les corrections en rouge.":"Relis le tableau puis recommence."}</p>`;
+ const p=document.querySelector("#pg .drp");if(p)p.remove();
+ const a=document.querySelector("#pg .pgact");if(a)a.innerHTML=`<button type="button" class="main" data-dr="fill" data-v="${DRF.k}">Nouvelle série</button><button type="button" data-dr="ref">Revoir le tableau</button><button type="button" data-dr="fills">Changer de niveau</button>`;
+ const s=document.querySelector("#pg .pgscroll");if(s)$("drRes").scrollIntoView({block:"center",behavior:"smooth"})}
+
+/* --- tableau blanc --- */
+function drBlank(){mtLoad();mtLeave();DRB={done:false};DRL.last=null;
+ pgOpen({title:"Tableau blanc",tag:"Chapitre 3",sub:"Refais tout le tableau de mémoire, ligne par ligne. Écris le nom de la fonction, puis les quatre autres cases.",backLabel:"Chapitre 3",onBack:drHome,mt:"blank",
+  html:drTable((i,j)=>drIn(i,j,"",DR_COLS[j][1]+", ligne "+(i+1)),"fill blank")+`<div id="drRes" role="status"></div>`+drPalette(),
+  actions:`<button type="button" class="main" data-dr="bcheck">Corriger</button><button type="button" data-dr="bshow">Voir le tableau</button>`})}
+function drBlankCheck(){if(!DRB||DRB.done)return;DRB.done=true;
+ const root=document.querySelector("#pg .drt");if(!root)return;let ok=0,tot=DR_ROWS.length*5;const used=new Set();
+ const rows=[...root.querySelectorAll("tbody tr")];
+ const refOf=rows.map((tr,i)=>{const nm=tr.querySelector('input[data-c="0"]').value;let m=-1;DR_ROWS.forEach((r,k)=>{if(m<0&&!used.has(k)&&DRN.nameOk(k,nm))m=k});if(m>=0)used.add(m);return m});
+ rows.forEach((tr,i)=>{const m=refOf[i];
+  tr.querySelectorAll("input.dri").forEach(inp=>{const c=+inp.dataset.c;let good=false;
+   if(m>=0)good=c===0?true:DRN.cell(c,m,inp.value);
+   inp.readOnly=true;const empty=!inp.value.trim();
+   if(m<0&&empty)return;
+   inp.classList.add(good?"ok":"ko");
+   if(good){ok++;drRec(DR_COLS[c][0],"blank",true)}else{if(!empty)drRec(DR_COLS[c][0],"blank",false);if(m>=0){const td=inp.closest("td,th");td.insertAdjacentHTML("beforeend",`<small class="drx">Réponse : <b>${drHtml(DR_ROWS[m].c[c])}</b></small>`)}}})});
+ /* cases jamais remplies (lignes vides ou fonctions oubliées) comptées fausses */
+ const filled=rows.reduce((a,tr)=>a+[...tr.querySelectorAll("input.dri")].filter(x=>x.value.trim()).length,0);
+ const missing=tot-filled;if(missing>0){for(let q=0;q<missing;q++)drRec("n","blank",false)}
+ drDone("blank");
+ const forgot=DR_ROWS.filter((r,k)=>!used.has(k)).map(r=>r.c[0]);
+ const pc=Math.round(100*ok/tot);
+ $("drRes").innerHTML=`<div class="drsc"><b>${ok} / ${tot}</b><span>${pc} %</span></div><p class="sub" style="text-align:center">${pc===100?"Tableau parfait !":forgot.length?"Il manque : "+forgot.join(", ")+".":"Regarde les corrections en rouge."}</p>`;
+ const p=document.querySelector("#pg .drp");if(p)p.remove();
+ const a=document.querySelector("#pg .pgact");if(a)a.innerHTML=`<button type="button" class="main" data-dr="blank">Recommencer</button><button type="button" data-dr="ref">Voir le tableau</button>`;
+ $("drRes").scrollIntoView({block:"center",behavior:"smooth"})}
+
+/* --- relier --- */
+const DR_RMODES={nf:["Fonction ↔ f(x)",0,2],fg:["f(x) ↔ f ′(x)",2,4],ng:["Fonction ↔ f ′(x)",0,4]};
+function drRelSetup(){mtLoad();mtLeave();
+ pgOpen({title:"Relier",tag:"Chapitre 3",sub:"Touche un élément à gauche, puis celui qui lui correspond à droite.",backLabel:"Chapitre 3",onBack:drHome,mt:"rels",
+  html:`<div class="mtg drg">${Object.keys(DR_RMODES).map((k,i)=>`<button type="button" class="tile" data-dr="rel" data-v="${k}"><span class="ic" aria-hidden="true">${["🏷️","🔁","🎯"][i]}</span><b>${DR_RMODES[k][0]}</b><small>${["Reconnaître la fonction","Retrouver la dérivée d’une expression","Du nom à la dérivée"][i]}</small></button>`).join("")}</div>`})}
+function drRel(k){mtLoad();mtLeave();const M=DR_RMODES[k];
+ DRR={k,left:DR_ROWS.map((r,i)=>i),right:shuffle(DR_ROWS.map((r,i)=>i)),sel:null,ok:[],err:0,done:false};
+ drRelDraw(M,true)}
+function drRelDraw(M,first){const R=DRR;M=M||DR_RMODES[R.k];
+ const L=i=>drHtml(DR_ROWS[i].c[M[1]]),Rr=i=>drHtml(DR_ROWS[i].c[M[2]]);
+ const col=(arr,side,fn)=>arr.map(i=>`<button type="button" class="drc ${R.ok.includes(i)?"ok":""} ${R.sel&&R.sel.s===side&&R.sel.i===i?"sel":""}" data-dr="rp" data-s="${side}" data-i="${i}" ${R.ok.includes(i)?"disabled":""}>${fn(i)}</button>`).join("");
+ const html=`<p class="sub">${R.ok.length} / ${DR_ROWS.length} paires · ${R.err} erreur${R.err>1?"s":""}</p><div class="drrel"><div class="drcol" aria-label="À gauche">${col(R.left,"l",L)}</div><div class="drcol" aria-label="À droite">${col(R.right,"r",Rr)}</div></div><div id="drRes" role="status"></div>`;
+ if(first){pgOpen({title:M[0],tag:"Chapitre 3 · relier",backLabel:"Modes",onBack:drRelSetup,mt:"rel",html,actions:""})}
+ else{const a=document.querySelector("#pg .pgart");if(!a)return;const h=a.querySelector("h1");[...a.children].forEach(x=>{if(x!==h)x.remove()});a.insertAdjacentHTML("beforeend",html)}}
+function drRelPick(side,i){const R=DRR;if(!R||R.done||R.ok.includes(i))return;const M=DR_RMODES[R.k];
+ if(!R.sel||R.sel.s===side){R.sel=R.sel&&R.sel.s===side&&R.sel.i===i?null:{s:side,i};drRelDraw(M);return}
+ const a=R.sel.i,b=i,good=a===b;R.sel=null;drRec("rel","rel",good);
+ if(good){R.ok.push(a)}else{R.err++}
+ drRelDraw(M);
+ if(!good){const e=document.querySelector(`#pg .drc[data-s="${side}"][data-i="${i}"]`);if(e){e.classList.add("ko");setTimeout(()=>e.classList.remove("ko"),500)}}
+ if(R.ok.length===DR_ROWS.length){R.done=true;drDone("rel");
+  const pc=Math.round(100*DR_ROWS.length/(DR_ROWS.length+R.err));
+  $("drRes").innerHTML=`<div class="drsc"><b>${R.err===0?"Sans faute !":R.err+" erreur"+(R.err>1?"s":"")}</b><span>${pc} %</span></div><div class="pgact" style="padding:0;margin-top:10px"><button type="button" class="main" data-dr="rel" data-v="${R.k}">Rejouer</button><button type="button" data-dr="rels">Autre mode</button><button type="button" data-dr="ref">Voir le tableau</button></div>`}}
+
+/* --- progression du chapitre --- */
+function drProg(){mtLoad();mtLeave();const c=MTS.c3;
+ const rowP=(t,s)=>{const p=s&&s.tot?Math.round(100*s.ok/s.tot):null;return `<div class="mtp"><span>${t}</span><div class="ldbar" aria-hidden="true"><span style="display:block;height:100%;width:${p||0}%;background:${p===null?"transparent":p>=80?"var(--ok)":p>=50?"#e0a100":"var(--ko)"}"></span></div><b>${p===null?"–":p+" %"}</b></div>`};
+ pgOpen({title:"Ma progression",tag:"Chapitre 3 · dérivées",backLabel:"Chapitre 3",onBack:drHome,mt:"c3p",
+  html:`<div class="mtscore"><b>${c.ok} / ${c.tot}</b><span>${drPc(c.ok,c.tot)}</span></div><p class="sub" style="text-align:center">${c.sets} série${c.sets>1?"s":""} terminée${c.sets>1?"s":""}.</p>
+  <h3 class="fgh">Par colonne du tableau</h3>${DR_COLS.map(x=>rowP(x[1],c.col[x[0]])).join("")}
+  <h3 class="fgh">Par exercice</h3>${[["fill","Compléter"],["rel","Relier"],["blank","Tableau blanc"]].map(x=>rowP(x[1],c.mo[x[0]])).join("")}
+  <p class="sub">En dessous de 50 %, retourne voir le tableau.</p>`,
+  actions:`<button type="button" class="main" data-dr="ref">Voir le tableau</button>`})}
+
+/* --- clics --- */
+document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("[data-drs]"))e.preventDefault()},true);
+document.addEventListener("focusin",e=>{if(e.target.matches&&e.target.matches("input.dri"))DRL.last=e.target});
+document.addEventListener("click",e=>{
+ const s=e.target.closest&&e.target.closest("[data-drs]");
+ if(s){let i=DRL.last;if(!i||!i.isConnected||i.readOnly){i=document.querySelector("#pg input.dri:not([readonly])");if(i&&!(i.value))i.focus();else i=null}
+  const h=document.getElementById("drHint");
+  if(!i){if(h)h.textContent="Touche d’abord une case.";return}
+  const t=s.dataset.drs,a=i.selectionStart==null?i.value.length:i.selectionStart,z=i.selectionEnd==null?a:i.selectionEnd;
+  i.setRangeText(t,a,z,"end");i.focus();return}
+ const b=e.target.closest&&e.target.closest("[data-dr]");if(!b)return;const k=b.dataset.dr;
+ if(k==="lock")drLocked(+b.dataset.n);
+ else if(k==="ch3")drHome();
+ else if(k==="bac")mtHubBac();
+ else if(k==="ref")drRef();
+ else if(k==="fills")drFillSetup();
+ else if(k==="fill")drFill(+b.dataset.v);
+ else if(k==="check")drFillCheck();
+ else if(k==="blank")drBlank();
+ else if(k==="bcheck")drBlankCheck();
+ else if(k==="bshow"){if(DRB&&!DRB.done){const x=document.getElementById("drRes");if(x)x.innerHTML=`<h3 class="fgh">Le tableau</h3>`+drTable((i,j)=>drHtml(DR_ROWS[i].c[j]),"ref")}}
+ else if(k==="rels")drRelSetup();
+ else if(k==="rel")drRel(b.dataset.v);
+ else if(k==="rp")drRelPick(b.dataset.s,+b.dataset.i);
+ else if(k==="prog")drProg();
+});
 
 
 /* ===== Accueil simplifié (v7.2) ===== */
