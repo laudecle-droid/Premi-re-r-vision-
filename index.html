@@ -1397,7 +1397,7 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 <script>
 const VERSION="v10.8";
 const CHANGELOG=[
-["v10.8", "Mathématiques : l’accueil devient une liste de chapitres (1 « Fonction polynôme du second degré » et 2 « Probabilités » indisponibles, 3 « Dérivées » ouvert) ; la préparation du bac est dans sa propre case. Chapitre 3 : le tableau des dérivées usuelles de ton cours, exercice à cases manquantes (3 niveaux), relier (3 modes), tableau blanc avec barre de symboles mathématiques (ℝ, √, ², ⁿ, ∞…), progression par colonne. Langues : chaque erreur corrigée en révision rapporte 0,5 point, ajouté aux points et aux statistiques (mode Révision)."],
+["v10.8", "Mathématiques : l’accueil devient une liste de chapitres (1 « Fonction polynôme du second degré » et 2 « Probabilités » indisponibles, 3 « Dérivées » ouvert) ; la préparation du bac est dans sa propre case. Chapitre 3 : le tableau des dérivées usuelles de ton cours, exercice à cases manquantes (3 niveaux), relier (3 modes), tableau blanc avec barre de symboles mathématiques (ℝ, √, ², ⁿ, ∞…), progression par colonne. Quiz de la semaine : les dérivées (10 questions tirées du tableau, différentes chaque semaine) ; le quiz DNL reste dans l’onglet DNL SES. Langues : chaque erreur corrigée en révision rapporte 0,5 point, ajouté aux points et aux statistiques (mode Révision)."],
 ["v10.7", "Histoire : le chapitre 2 « L’Europe entre 1814 et 1848 » est débloqué (frise sur le globe, 22 dates, QCM et questions de réflexion, exercices, cours écrit, fiches). Les deux chapitres sont séparés : questions, progression, erreurs et rappels distincts, avec un jeu « Chapitre 1 ou 2 ? » pour ne pas les mélanger. Méthodes appliquées : sujets à problématiser, 3 exemples rédigés, modèle d’étude critique d’un tableau."],
 ["v10.6", "DNL SES : le cours reprend exactement tes notes (Angleterre fin XVIIIe, Europe XIXe, moins de 2 $ par jour), sans information ajoutée, avec la traduction française de chaque ligne de la partie 3 et des côtés négatifs. Notifications : elles restent au moins 8 secondes. Le bouton Suite reste affiché tant qu’il y a une suite cachée en bas, sauf pendant la saisie."],
 ["v10.5", "DNL SES : cours et QCM vérifiés sur des sources en ligne. Ajout d’un encadré « Pour aller plus loin » (le PIB mesure la richesse produite, la révolution industrielle gagne l’Europe au XIXe siècle, la mondialisation s’accélère après 1945, seuil de pauvreté de la Banque mondiale passé à 3,00 $ par jour en juin 2025, exemple du téléphone mobile) et de 3 questions de plus ; mots utiles complétés. Notifications : la mise à jour disparaît après 5 secondes, l’information « hors connexion » disparaît après quelques secondes et revient quand elle est utile (perte du réseau, ouverture des ligues, connexion au compte). Le bouton Suite n’apparaît que si une longue suite est cachée, quelques secondes, et se retire dès que tu fais défiler."],
@@ -10723,7 +10723,7 @@ function dnlHub(){
   const done=dnlList("all").filter(x=>FRS.q[x.q.id]).length,tot=dnlList("all").length,miss=dnlMiss().length,b=dwkBest();
   const T=(k,ic,t,sub,cls)=>`<button type="button" class="tile ${cls||""}" data-dn="${k}"><span class="ic" aria-hidden="true">${ic}</span><b>${t}</b><small>${sub}</small></button>`;
   $("hubBody").innerHTML=`<div class="hsec"><div class="hhead"><h3>DNL SES</h3><p class="sub">Sciences économiques et sociales en anglais · wealth and economic growth, industrial revolution, globalization</p></div>
-   <div class="tiles">${T("course","📖","Le cours","Lesson part, avec le français à côté","big")}${T("week","🎯","Quiz de la semaine",b?"Ton meilleur : "+b.ok+" / "+b.n:"10 questions, pas encore tenté")}${T("all","🧩","Tous les QCM","Les "+tot+" questions mélangées")}${miss?T("miss","🔁","Mes erreurs",miss+" question"+(miss>1?"s":"")+" à revoir"):""}</div></div>
+   <div class="tiles">${T("course","📖","Le cours","Lesson part, avec le français à côté","big")}${T("week","🎯","Quiz de 10 questions",b?"Ton meilleur : "+b.ok+" / "+b.n:"10 questions, pas encore tenté")}${T("all","🧩","Tous les QCM","Les "+tot+" questions mélangées")}${miss?T("miss","🔁","Mes erreurs",miss+" question"+(miss>1?"s":"")+" à revoir"):""}</div></div>
    <div class="hsec"><div class="hhead"><h3>QCM par partie</h3><p class="sub">${done} / ${tot} questions déjà travaillées</p></div><div class="tiles">${DN_SETS.map(s=>T("set:"+s.k,s.ic,s.t,s.fr+" · "+DN_Q[s.k].length+" questions")).join("")}</div></div>`;
   show("hub")}
 function dnlCourse(){
@@ -10762,15 +10762,15 @@ document.addEventListener("click",e=>{
     else if(k==="hubb"||k==="quit"||k==="home"){e.preventDefault();e.stopImmediatePropagation();FQ=null;LANG="dnl";hub()}
     else if(k==="wk"){}}
   const w=e.target.closest&&e.target.closest('[data-fr="wk"]');
-  if(w){e.preventDefault();e.stopImmediatePropagation();const x=dnlWeekList();dnlStart(x.list,"Quiz de la semaine",{wk:1})}
+  if(w){e.preventDefault();e.stopImmediatePropagation();drWeekStart()}
 },true);
 /* score du quiz de la semaine : toujours un nombre fini, jamais « undefined » */
 (()=>{const q=frQEnd;frQEnd=function(){const wk=FQ&&FQ.dnl&&FQ.dnlSrc&&FQ.dnlSrc.wk&&FQ.qs.length===10,ok=FQ?FQ.ok:0,n=FQ?FQ.qs.length:0;
   q.apply(this,arguments);
   try{if(wk&&Number.isFinite(ok)&&n>0){const k=qwInfo().key,o=dwkBest();if(!o||ok>o.ok)lss("vi-dwk",JSON.stringify({k,ok,n}))}}catch(e){}}})();
 dashHtml=function(){
-  const I=qwInfo(),b=dwkBest(),fmt=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
-  return `<section class="dash" id="dash" aria-label="Quiz de la semaine"><h3>🎯 Quiz de la semaine</h3><div class="dwk"><span class="dwi" aria-hidden="true">🌍</span><div><small>Jusqu’au ${fmt(I.end)}</small><b>DNL SES</b><small>Wealth, growth and globalization</small>${b?`<small class="dbest">Ton meilleur score : <b>${b.ok} / ${b.n}</b></small>`:`<small class="dbest">Pas encore tenté</small>`}</div></div><button class="main" data-fr="wk">${b?"Refaire le quiz":"Lancer le quiz"} <small>10 questions</small></button></section>`};
+  const I=qwInfo(),b=drWkBest(),fmt=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  return `<section class="dash" id="dash" aria-label="Quiz de la semaine"><h3>🎯 Quiz de la semaine</h3><div class="dwk"><span class="dwi" aria-hidden="true">📈</span><div><small>Jusqu’au ${fmt(I.end)}</small><b>Maths · Dérivées</b><small>Le tableau des dérivées usuelles</small>${b?`<small class="dbest">Ton meilleur score : <b>${b.ok} / ${b.n}</b></small>`:`<small class="dbest">Pas encore tenté</small>`}</div></div><button class="main" data-fr="wk">${b?"Refaire le quiz":"Lancer le quiz"} <small>10 questions</small></button></section>`};
 
 /* ===== v10.4b : notifications discrètes ===== */
 (()=>{let last=0;const nudge=()=>{if(navigator.onLine===false&&Date.now()-last>20000&&typeof window.offShow==="function"){last=Date.now();window.offShow()}};
@@ -11418,6 +11418,40 @@ document.addEventListener("click",e=>{
  else if(k==="rp")drRelPick(b.dataset.s,+b.dataset.i);
  else if(k==="prog")drProg();
 });
+
+/* ===== quiz de la semaine : les dérivées (10 questions, tirées de ton tableau, différentes chaque semaine) ===== */
+function drQPool(){
+ const F=["k","x","x²","x³","1/x","√x","xⁿ"],G=["0","1","2x","3x²","−1/x²","1/(2√x)","nxⁿ⁻¹"];
+ const NM=["la fonction constante","la fonction identité","la fonction carré","la fonction cube","la fonction inverse","la fonction racine carrée","la fonction puissance"];
+ const cl="Maths · Dérivées",P=[],o3=(a,i)=>[1,2,3].map(k=>a[(i+k)%a.length]);
+ const add=(id,q,a,d,e)=>P.push({k:"qcm",q:{id:"der-"+id,q,a,d,e,cl}});
+ for(let i=0;i<7;i++)add("d"+i,"Quelle est la dérivée de "+NM[i]+", f(x) = "+F[i]+(i===0?" (k réel)":"")+" ?",G[i],o3(G,i),"Dans le tableau : f(x) = "+F[i]+", f ′(x) = "+G[i]+(i===2?" (écrit 2x¹ dans ton tableau).":"."));
+ for(let i=0;i<7;i++){const L=NM.map((n,k)=>n+" ("+F[k]+")");add("r"+i,i===0?"Quelle fonction usuelle a une dérivée nulle ?":"Quelle fonction usuelle a pour dérivée "+G[i]+" ?",L[i],o3(L,i),"Dans le tableau : "+NM[i]+", f(x) = "+F[i]+" et f ′(x) = "+G[i]+".")}
+ const SETS=["ℝ","ℝ*","ℝ₊","ℝ₊*"],ex={4:"Définie et dérivable sur ℝ* (sans le 0).",5:"Définie sur ℝ₊, mais dérivable seulement sur ℝ₊* (sans le 0)."};
+ for(let i=0;i<6;i++){const a=DR_ROWS[i].c[3];add("v"+i,"Sur quel ensemble "+NM[i]+" (f(x) = "+F[i]+") est-elle dérivable ?",a,SETS.filter(s=>s!==a),ex[i]||"Dérivable sur ℝ.")}
+ [4,5].forEach(i=>{const a=DR_ROWS[i].c[1];add("s"+i,"Sur quel ensemble f(x) = "+F[i]+" est-elle définie ?",a,SETS.filter(s=>s!==a),"Dans le tableau : définie sur "+a+".")});
+ add("n1","Combien vaut la dérivée d’une fonction constante ?","0",["1","k","x"],"f(x) = k donc f ′(x) = 0.");
+ [[4,"4x³",["3x⁴","4x⁴","x³"]],[5,"5x⁴",["4x⁵","5x⁵","x⁴"]],[6,"6x⁵",["5x⁶","6x⁶","x⁵"]],[7,"7x⁶",["6x⁷","7x⁷","x⁶"]]].forEach(([n,a,d])=>add("p"+n,"Avec n = "+n+", quelle est la dérivée de x"+"⁴⁵⁶⁷"[n-4]+" ?",a,d,"Formule : (xⁿ)′ = nxⁿ⁻¹, ici n = "+n+"."));
+ add("f1","Quelle est la dérivée de f(x) = xⁿ ?","nxⁿ⁻¹",["xⁿ⁻¹","nxⁿ","(n − 1)xⁿ"],"Dans le tableau : f ′(x) = nxⁿ⁻¹.");
+ add("def1","Que désigne la fonction dérivée de f sur I ?","la fonction f ′ qui à tout réel x de I associe le nombre f ′(x)",["le nombre f ′(a) pour un seul réel a","la fonction qui à x associe f(x) + 1","l’ensemble des réels où f est définie"],"Définition de ta feuille.");
+ add("def2","Quand dit-on que f est dérivable sur l’intervalle I ?","quand f est dérivable en tout réel a de I",["quand f est définie sur I","quand f est dérivable en un seul réel a de I","quand f ′ est égale à 0 sur I"],"Définition de ta feuille.");
+ add("set1","Comment s’écrit ℝ* avec des intervalles ?","]−∞ ; 0[ ∪ ]0 ; +∞[",["]−∞ ; 0] ∪ [0 ; +∞[","[0 ; +∞[","]0 ; +∞["],"ℝ* est ℝ sans le 0 : ]−∞ ; 0[ ∪ ]0 ; +∞[.");
+ add("o1","Parmi ces fonctions, laquelle n’est dérivable que sur ℝ* ?","l’inverse (1/x)",["le cube (x³)","l’identité (x)","la constante (k)"],"L’inverse est dérivable sur ℝ*. Les trois autres le sont sur ℝ.");
+ add("o2","Quelle fonction usuelle est dérivable seulement sur ℝ₊* ?","la racine carrée (√x)",["l’inverse (1/x)","le carré (x²)","la constante (k)"],"La racine carrée est définie sur ℝ₊ mais dérivable sur ℝ₊*.");
+ add("m1","f(x) = x³. Quelle est la valeur de f ′(2) ?","12",["6","8","24"],"f ′(x) = 3x², donc f ′(2) = 3 × 4 = 12.");
+ add("m2","f(x) = x². Quelle est la valeur de f ′(3) ?","6",["9","3","18"],"f ′(x) = 2x, donc f ′(3) = 6.");
+ add("m3","f(x) = 1/x. Quelle est la valeur de f ′(1) ?","−1",["1","0","−2"],"f ′(x) = −1/x², donc f ′(1) = −1.");
+ add("m4","f(x) = √x. Quelle est la valeur de f ′(4) ?","1/4",["1/2","2","1/8"],"f ′(x) = 1/(2√x), donc f ′(4) = 1/(2 × 2) = 1/4.");
+ return P}
+function drWeekList(){const key=qwInfo().key,R=dnlRng("der"+key),a=drQPool().map(x=>[R(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);return{key,list:a.slice(0,10)}}
+function drWkBest(){try{const o=JSON.parse(lsg("vi-drwk")),k=qwInfo().key;if(o&&o.k===k&&Number.isFinite(o.ok)&&Number.isFinite(o.n)&&o.n>0&&o.ok>=0&&o.ok<=o.n)return o}catch(e){}return null}
+function drWeekStart(){if(document.getElementById("pg"))pgClose();const x=drWeekList();frQStart(x.list,"Quiz de la semaine");if(FQ)FQ.der=1;if(FQ)FQ.derWk=1}
+(()=>{const q=frQEnd;frQEnd=function(){const wk=FQ&&FQ.derWk&&FQ.qs.length===10,ok=FQ?FQ.ok:0;q.apply(this,arguments);
+ try{if(wk&&Number.isFinite(ok)){const k=qwInfo().key,o=drWkBest();if(!o||ok>o.ok)lss("vi-drwk",JSON.stringify({k,ok,n:10}))}}catch(e){}}})();
+document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest("[data-fr]");if(!f||!FQ||!FQ.der)return;const k=f.dataset.fr;
+ if(k==="again"){e.preventDefault();e.stopImmediatePropagation();drWeekStart()}
+ else if(k==="redo"){e.preventDefault();e.stopImmediatePropagation();const m=FQ.miss.slice();frQStart(m,"Mes erreurs");if(FQ)FQ.der=1}
+ else if(k==="hubb"||k==="quit"||k==="home"){e.preventDefault();e.stopImmediatePropagation();FQ=null;menu()}},true);
 
 
 /* ===== Accueil simplifié (v7.2) ===== */
