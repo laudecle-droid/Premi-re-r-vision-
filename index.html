@@ -1272,6 +1272,25 @@ body.hisfull main::before{display:none}
 .methb .meth{list-style:none;padding-left:0}.methb .meth li{margin:4px 0}
 #set details p.newv{background:rgba(255,192,0,.3);border-radius:8px;padding:4px 6px}
 @media (max-width:380px){.lxs{min-width:80px}}
+.c-ge{border-left:8px solid #0e9aa7}
+.gfgs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.gfg{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;max-width:140px;padding:8px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--acc)}
+.gfg svg{max-width:100%;height:auto}
+.gfg figcaption{font-size:13px;line-height:1.25;text-align:center;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.gls{margin:8px 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.gswg{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.gswg{grid-template-columns:1fr 1fr}}
+.gsw{display:flex;align-items:flex-start;gap:12px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.gsc{flex:0 0 34px;height:34px;border-radius:8px;border:2px solid var(--ink)}
+.gsw b{display:block}.gsw span:not(.gsc){font-size:14px;opacity:.85;overflow-wrap:anywhere}
+.gnote{font-size:14px;padding:10px 12px;border-left:4px solid var(--acc);background:var(--card);border-radius:8px;margin:8px 0}
+.gtit{font-weight:700;margin:4px 0}
+.gcr{margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.gcr dt{font-weight:700;color:var(--acc);margin-top:6px}.gcr dd{margin:0}
+.mxbox{border:2px solid var(--acc);border-radius:14px;padding:10px 14px;margin:12px 0;background:var(--card)}
+.mxbox .mxl{display:block;font-weight:700;margin-bottom:4px;color:var(--acc)}
+.dlink{display:block;width:100%;margin-top:8px;background:none;border:0;color:var(--acc);text-decoration:underline;font:inherit;padding:8px;min-height:44px}
+@media (min-width:1000px){.homew .dash .dlink{grid-column:1/-1;margin:0}}
 </style></head>
 <body><div id="ld" role="status" aria-live="polite"><div class="ldi"><svg viewBox="-50 -50 100 100" aria-hidden="true" style="color:var(--ink)"><clipPath id="ldc"><circle r="44"/></clipPath><circle r="46" fill="#62bdf8" stroke="currentColor" stroke-width="3"/><g clip-path="url(#ldc)" stroke="#fff" stroke-width="7" fill="none"><path d="M-28,47 L-4,-48"/><path d="M28,47 L4,-48"/></g></svg><b>L’école des élèves</b><div class="ldbar"><i id="ldb"></i></div><em id="ldp">0 %</em></div></div>
 <script>(function(){var t=8,v=0,el=document.getElementById("ld"),b=document.getElementById("ldb"),p=document.getElementById("ldp");window.ldSet=function(x){if(x>t)t=x};
@@ -1454,9 +1473,9 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.12";
+const VERSION="v10.14";
 const CHANGELOG=[
-["v10.12", "Dérivation : le taux de variation s’écrit avec la formule en h, sans la notation r(h)."], ["v10.11", "Vraies barres de fraction dans les chapitres de maths et le quiz des dérivées (1/x, −b/a, P(A ∩ B) / P(A)…)."], ["v10.10", "Audit : sécurité (données reçues du serveur vérifiées, sauvegarde des chapitres filtrée), affichage sur petits écrans (boutons de navigation, titres des cases, étiquettes de page), écritures des corrections de maths (1x, + 0, signes doubles), mot « ouvrage » à la place de « livre »."], ["v10.9", "Mathématiques : trois chapitres complets, tous les niveaux ouverts. Chapitre 1 « Fonction polynôme du second degré » (8 niveaux), chapitre 2 « Probabilités » (8 niveaux, avec un atelier pour dessiner des arbres pondérés), chapitre 3 « Dérivation » (7 niveaux). Chaque niveau : cours, exemple, test, exercices d’application variés, éval blanche notée sur 20 (60 % pour valider). Fiches de révision avec accès direct au niveau, banque de trois évals différentes par notion, clavier de symboles. Les exercices sont tirés au hasard et leurs réponses sont vérifiées avec tolérance (fractions, décimaux, formes équivalentes). Correction du retour du quiz DNL."],
+["v10.14", "Nouvelle matière « Devenir un géographe aguerri » : cours sur la fiche méthode du croquis (règles, erreurs, figurés de surface, ponctuels et linéaires, couleurs, hiérarchie), cours sur le regard critique d’une carte (date, source, échelle, indicateurs, représentation) avec l’analyse des cinq cartes du diaporama, 45 questions de QCM, Quiz de la semaine (10 questions) qui renvoie à l’espace Géographie, points pour la ligue Géographie."], ["v10.13", "Taux de variation : h reste dans la formule (on calcule f(a + h), puis f(a + h) − f(a), puis on simplifie), comme dans ton cours."], ["v10.12", "Dérivation : le taux de variation s’écrit avec la formule en h, sans la notation r(h)."], ["v10.11", "Vraies barres de fraction dans les chapitres de maths et le quiz des dérivées (1/x, −b/a, P(A ∩ B) / P(A)…)."], ["v10.10", "Audit : sécurité (données reçues du serveur vérifiées, sauvegarde des chapitres filtrée), affichage sur petits écrans (boutons de navigation, titres des cases, étiquettes de page), écritures des corrections de maths (1x, + 0, signes doubles), mot « ouvrage » à la place de « livre »."], ["v10.9", "Mathématiques : trois chapitres complets, tous les niveaux ouverts. Chapitre 1 « Fonction polynôme du second degré » (8 niveaux), chapitre 2 « Probabilités » (8 niveaux, avec un atelier pour dessiner des arbres pondérés), chapitre 3 « Dérivation » (7 niveaux). Chaque niveau : cours, exemple, test, exercices d’application variés, éval blanche notée sur 20 (60 % pour valider). Fiches de révision avec accès direct au niveau, banque de trois évals différentes par notion, clavier de symboles. Les exercices sont tirés au hasard et leurs réponses sont vérifiées avec tolérance (fractions, décimaux, formes équivalentes). Correction du retour du quiz DNL."],
 ["v10.8", "Mathématiques : l’accueil devient une liste de chapitres (1 « Fonction polynôme du second degré » et 2 « Probabilités » indisponibles, 3 « Dérivées » ouvert) ; la préparation du bac est dans sa propre case. Chapitre 3 : le tableau des dérivées usuelles de ton cours, exercice à cases manquantes (3 niveaux), relier (3 modes), tableau blanc avec barre de symboles mathématiques (ℝ, √, ², ⁿ, ∞…), progression par colonne. Quiz de la semaine : les dérivées (10 questions tirées du tableau, différentes chaque semaine) ; le quiz DNL reste dans l’onglet DNL SES. Langues : chaque erreur corrigée en révision rapporte 0,5 point, ajouté aux points et aux statistiques (mode Révision)."],
 ["v10.7", "Histoire : le chapitre 2 « L’Europe entre 1814 et 1848 » est débloqué (frise sur le globe, 22 dates, QCM et questions de réflexion, exercices, cours écrit, fiches). Les deux chapitres sont séparés : questions, progression, erreurs et rappels distincts, avec un jeu « Chapitre 1 ou 2 ? » pour ne pas les mélanger. Méthodes appliquées : sujets à problématiser, 3 exemples rédigés, modèle d’étude critique d’un tableau."],
 ["v10.6", "DNL SES : le cours reprend exactement tes notes (Angleterre fin XVIIIe, Europe XIXe, moins de 2 $ par jour), sans information ajoutée, avec la traduction française de chaque ligne de la partie 3 et des côtés négatifs. Notifications : elles restent au moins 8 secondes. Le bouton Suite reste affiché tant qu’il y a une suite cachée en bas, sauf pendant la saisie."],
@@ -2172,7 +2191,7 @@ function hAdd(l,m,p,s2,t){const k=dk()+"|"+l+"|"+m,h=H[k]||(H[k]={p:0,s:0,t:0});
 /* --- synchronisation --- */
 function sync(){clearTimeout(tsy);tsy=setTimeout(async()=>{
   if(!sb||!USER)return;
-  try{const r=await sb.from("saves").upsert({user_id:USER.id,data:{en:ST.en,de:ST.de,es:ST.es,eb:ST.eb,dv:ST.dv,H,hi:hiC1(),hi2:hiC2(),ag:(typeof agCloud==="function"?agCloud():undefined),mt:(typeof mtCloud==="function"?mtCloud():undefined),fr:(typeof frCloud==="function"?frCloud():undefined)},updated_at:new Date().toISOString()});
+  try{const r=await sb.from("saves").upsert({user_id:USER.id,data:{en:ST.en,de:ST.de,es:ST.es,eb:ST.eb,dv:ST.dv,H,hi:hiC1(),hi2:hiC2(),ge:(typeof geoCloud==="function"?geoCloud():undefined),ag:(typeof agCloud==="function"?agCloud():undefined),mt:(typeof mtCloud==="function"?mtCloud():undefined),fr:(typeof frCloud==="function"?frCloud():undefined)},updated_at:new Date().toISOString()});
     SYN=r.error?"Sauvegarde impossible pour l’instant.":"Sauvegardé à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+".";
     await pushDaily()}catch(e){SYN="Sauvegarde impossible pour l’instant."}},1500)}
 async function pushDaily(){
@@ -2180,13 +2199,14 @@ async function pushDaily(){
   const lim=dk(new Date(Date.now()-40*864e5)),rows=[...new Set([...DIRTY].filter(k=>k.split("|")[0]>=lim).map(k=>k.replace(/\|rev$/,"|classic")))].map(k=>{const q=k.split("|"),h=H[k]||{p:0,s:0,t:0},r=H[k.replace(/\|classic$/,"|rev")]||{p:0,s:0,t:0},cl=q[2]==="classic";return{user_id:USER.id,day:q[0],lang:q[1],mode:q[2],pts:Math.min(1000,Math.round((h.p+(cl?r.p:0))*10)/10),ok:Math.round(h.s+(cl?r.s:0)),tot:Math.round(h.t+(cl?r.t:0))}});
   if(!rows.length){DIRTY.clear();return}
   const up=a=>sb.from("daily_points").upsert(a,{onConflict:"user_id,day,lang,mode"});
-  try{const r=await up(rows);if(!r.error)DIRTY.clear();else{const ok=rows.filter(x=>x.lang==="en"||x.lang==="de");if(ok.length&&ok.length<rows.length){const r2=await up(ok);if(!r2.error)ok.forEach(x=>DIRTY.delete(x.day+"|"+x.lang+"|"+x.mode))}}}catch(e){}
+  try{const r=await up(rows);if(!r.error)DIRTY.clear();else{const ok=rows.filter(x=>x.lang!=="ge");if(ok.length&&ok.length<rows.length){const r2=await up(ok);if(!r2.error)ok.forEach(x=>DIRTY.delete(x.day+"|"+x.lang+"|"+x.mode))}}}catch(e){}
 }
 function mergeCloud(c){
   if(!c)return;
   if(typeof agMerge==="function")agMerge(c.ag);
   if(typeof mtMerge==="function")mtMerge(c.mt);
   if(typeof frMerge==="function")frMerge(c.fr);
+  if(typeof geoMerge==="function")geoMerge(c.ge);
   const tot=x=>LANGS.reduce((a,l)=>{const q=x[l]||{};return a+(q.games||0)+(q.evals||[]).length+((q.vm||{}).n||0)+((q.mm||{}).games||0)+(q.lv||[]).length*5+Object.keys(q.lvp||{}).length},0);
   if(tot(c)>tot(ST)){LANGS.forEach(l=>ST[l]=fix(c[l]||(l==="eb"?ST[l]:null)));cleanDv();H=c.H||{};LANGS.forEach(l=>save(l));lsH()}
   hiCloudIn(c)
@@ -8246,7 +8266,7 @@ const HS_IDX=()=>{
   add("Fiches de mathématiques","Mathématiques","fiches maths methode exemples",()=>mtFiches(),1);
   MATH.NT.forEach((n,i)=>add("Fiche : "+n.t,"Mathématiques","fiche maths "+n.t,()=>mtFicheId(n.id),1));
   add("Ma progression en mathématiques","Mathématiques","progression maths pourcentage",()=>mtProg(),1);
-  add("Chapitre 1 : fonction polynôme du second degré","Mathématiques","second degre polynome parabole discriminant racines sommet forme canonique chapitre 1",()=>mxChapter("s2"),1);add("Chapitre 2 : probabilités","Mathématiques","probabilites conditionnelles arbre independance bernoulli chapitre 2",()=>mxChapter("pb"),1);add("Chapitre 3 : dérivation","Mathématiques","derivee derivees nombre derive tangente taux de variation chapitre 3",()=>mxChapter("dv"),1);add("Atelier d’arbres de probabilités","Mathématiques","arbre ponderé probabilites crayon dessiner",()=>mxTreePage(),1);add("Entraînement : tableau des dérivées","Mathématiques","derivee tableau usuelles carre cube inverse racine puissance",()=>drHome(),1);add("Tableau des dérivées usuelles","Mathématiques","derivee tableau usuelles carre cube inverse racine puissance",()=>drRef(),1);
+  add("Chapitre 1 : fonction polynôme du second degré","Mathématiques","second degre polynome parabole discriminant racines sommet forme canonique chapitre 1",()=>mxChapter("s2"),1);add("Chapitre 2 : probabilités","Mathématiques","probabilites conditionnelles arbre independance bernoulli chapitre 2",()=>mxChapter("pb"),1);add("Chapitre 3 : dérivation","Mathématiques","derivee derivees nombre derive tangente taux de variation chapitre 3",()=>mxChapter("dv"),1);add("Atelier d’arbres de probabilités","Mathématiques","arbre ponderé probabilites crayon dessiner",()=>mxTreePage(),1);add("Devenir un géographe aguerri","Géographie","geographie geo croquis figures figure legende carte regard critique couleurs qcm",()=>geoHub(),1);add("Regard critique d’une carte","Géographie","carte date source echelle indicateurs representation cartographique critiquer",()=>geoPage(8),1);add("Figurés : surface, ponctuels, linéaires","Géographie","figure figures aplat ponctuel lineaire fleche croquis",()=>geoPage(2),1);add("Couleurs du croquis","Géographie","couleur couleurs chaudes froides rouge bleu code croquis",()=>geoPage(6),1);add("Entraînement : tableau des dérivées","Mathématiques","derivee tableau usuelles carre cube inverse racine puissance",()=>drHome(),1);add("Tableau des dérivées usuelles","Mathématiques","derivee tableau usuelles carre cube inverse racine puissance",()=>drRef(),1);
   add("Anglais : verbes irréguliers","Langues","anglais english verbes irreguliers",()=>{LANG="en";hub()});
   add("Allemand : verbes","Langues","allemand deutsch verbes",()=>{LANG="de";hub()});
   add("Allemand : chapitre 1, carte des niveaux","Langues","allemand chapitre niveaux carte kuechenkultur cuisine",()=>{LANG="de";hub();chapOpen()});
@@ -8279,6 +8299,7 @@ const HM_TILES=()=>{const L=!!USER;
    L?T('data-mt="hub"',"🧮","Mathématiques","Chapitres · dérivées · probabilités · bac","c-ma"):lock("🧮","Mathématiques","Chapitres · bac","c-ma"),
    T('data-a="tile" data-t="langs"',"🌍","Maîtriser les langues vivantes","Allemand · anglais · espagnol","c-la"),
    L?T('data-a="hist"',"🏛️","Devenir infaillible en histoire","Frise · cours · méthodes · QCM","c-hi"):lock("🏛️","Devenir infaillible en histoire","Frise · cours","c-hi"),
+   L?T('data-geo="hub"',"🗺️","Devenir un géographe aguerri","Croquis · figurés · regard critique · QCM","c-ge"):lock("🗺️","Devenir un géographe aguerri","Croquis · figurés","c-ge"),
    L?T('data-ag="open"',"📅","Programmer mes séances de révision","Agenda et programme de révision"+(dn?" · "+dn+" 📌":""),"c-ag"):`<button type="button" class="ht9 lk agl c-ag" data-a="guest-lock"><span class="hi9" aria-hidden="true">📅</span><span class="ht9t"><b>Programmer mes séances de révision</b><small>Agenda 🔒</small></span></button>`,
    T('data-a="tile" data-t="lig"',"🏆","Ligues","Classements de la semaine et du mois","c-li"),
    T('data-a="tile" data-t="set"',"⚙️","Paramètres","Compte · apparence · ligues · suggestions","c-se"),
@@ -8444,8 +8465,8 @@ function hiRec(id,ok){
 const hiEvs=f=>HE.filter(e=>{const s=HI.ev[e.id];return s&&f(s)});
 const hiMissed=()=>hiEvs(s=>s.m>0&&s.box===0);
 const hiDue=()=>hiEvs(s=>s.m>0&&s.box<5&&s.due<=Date.now());
-const LSN={all:"GÉNÉRALE",en:"ANGLAIS",de:"ALLEMAND",es:"ESPAGNOL",hi:"HISTOIRE"};
-const LSCH=()=>[["all","Générale"],["en","Anglais"],["de","Allemand"],["es","Espagnol"],["hi","Histoire"]].map(x=>`<button class="${LSC===x[0]?"on":""}" data-a="ls" data-v="${x[0]}">${x[1]}</button>`).join("");
+const LSN={all:"GÉNÉRALE",en:"ANGLAIS",de:"ALLEMAND",es:"ESPAGNOL",hi:"HISTOIRE",ge:"GÉOGRAPHIE"};
+const LSCH=()=>[["all","Générale"],["en","Anglais"],["de","Allemand"],["es","Espagnol"],["hi","Histoire"],["ge","Géographie"]].map(x=>`<button class="${LSC===x[0]?"on":""}" data-a="ls" data-v="${x[0]}">${x[1]}</button>`).join("");
 
 /* ---------- mise en place sur la sphère (longitudes en radians) ---------- */
 const HV={cy:0,yaw:0,pitch:.2,vy:0,vp:0,w:0,h:0,dpr:1,s0:450,base:450,zoom:.7,hits:[],dirty:true,run:false,ready:false,drag:null,lastPart:"",cur:-1,ga:0,selOn:false,pick:0,hd:null,ptr:{},pinch:null};
@@ -10552,7 +10573,7 @@ pushDaily=async function(){
     return{user_id:USER.id,day,lang,mode,pts:Math.min(1000,Math.round((a.p+b.p)*10)/10),ok:Math.round(a.s+b.s),tot:Math.round(a.t+b.t)}});
   if(!rows.length){DIRTY.clear();return}
   const up=a=>sb.from("daily_points").upsert(a,{onConflict:"user_id,day,lang,mode"});
-  try{const r=await up(rows);if(!r.error)DIRTY.clear();else{const ok=rows.filter(x=>x.lang==="en"||x.lang==="de");if(ok.length&&ok.length<rows.length){const r2=await up(ok);if(!r2.error)ok.forEach(x=>DIRTY.delete(x.day+"|"+x.lang+"|"+x.mode))}}}catch(e){}
+  try{const r=await up(rows);if(!r.error)DIRTY.clear();else{const ok=rows.filter(x=>x.lang!=="ge");if(ok.length&&ok.length<rows.length){const r2=await up(ok);if(!r2.error)ok.forEach(x=>DIRTY.delete(x.day+"|"+x.lang+"|"+x.mode))}}}catch(e){}
 };
 
 /* ---------- 2. Accueil Anglais : Morel ou Brunel, onglet DNL SES ---------- */
@@ -11607,7 +11628,7 @@ const mxClean=t=>String(t||"")
  .replace(/ = 0\([^)]*\) ([−+]) (\d)/g," = $1 $2")
  .replace(/(^|[ =(])−1x(?![\d²])/g,"$1−x").replace(/(^|[ =(+−])1x(?![\d²])/g,"$1x")
  .replace(/ = 0x ([−+]) (\d+(?:,\d+)?)/g,(m,s,v)=>" = "+(s==="−"?"−":"")+v)
- .replace(/ \+ 0(?=[ .,;)<]|$)/g,"")
+ .replace(/(?<![\d,.\/])1(?=[h(])/g,"").replace(/ \+ 0(?=[ .,;)<]|$)/g,"")
  .replace(/ − 0(?=[ .,;)]|$)/g,"");
 const mxP=(p,a,ad,s,x)=>Object.assign({p:mxClean(p),a,ad:typeof ad==="string"?mxClean(ad):ad,s:mxClean(s||""),pts:1},x||{});
 const mxYN=(p,v,s,x)=>mxP(p,{t:"mc",a:v?0:1,o:["Oui","Non"]},v?"Oui":"Non",s,x);
@@ -11882,10 +11903,12 @@ const mxEqT=(m,p)=>{m=mqq(m);p=mqq(p);const t=[];if(m.n!==0)t.push((m.n<0?"−":
  let s=t[0];if(m.n!==0&&p.n!==0)s=t[0]+(p.n<0?" − ":" + ")+mxQ(mQ(Math.abs(p.n),p.d));else if(m.n===0)s=mxQ(p);return"y = "+s};
 const mxEqA=(m,p)=>{m=mqq(m);p=mqq(p);return`(${m.n}/${m.d})*x+(${p.n}/${p.d})`};
 /* ---- 1. taux de variation ---- */
-MXG["d.taux"]=r=>{const al=r.p([1,2,-1,3]),b=r.i(-3,3),a=r.nz(-3,4),hs=r.sh([1,2,-1,0.5,3]).slice(0,2);const f=x=>al*x*x+b*x,tx=h=>(f(a+h)-f(a))/h,fx=mxPol([al,b,0]);
- return{m:{al,b,a,hs},parts:[mxP(`Soit <b>f(x) = ${fx}</b> et A le point de la courbe d’abscisse ${mxM(a)}. Calcule le taux de variation (f(${mxM(a)} + ${mxM(String(hs[0]).replace(".",","))}) − f(${mxM(a)})) / ${mxM(String(hs[0]).replace(".",","))}.`.replace(/\+ −/g,"− ").replace(/\+ -/g,"− "),{t:"num",v:tx(hs[0])},mxDec(mQ(Math.round(tx(hs[0])*2),2)),`f(${mxM(a)}) = ${mxM(f(a))} et f(${mxM(a+hs[0])}) = ${mxM(f(a+hs[0]))}, donc le taux vaut (${mxM(f(a+hs[0]))} − (${mxM(f(a))})) / ${mxM(hs[0])} = ${mxM(tx(hs[0]))}.`.replace(/\./g,","),{pal:"seq"}),
-  mxP(`Calcule de même le taux de variation pour h = ${mxM(String(hs[1]).replace(".",","))}.`,{t:"num",v:tx(hs[1])},mxDec(mQ(Math.round(tx(hs[1])*2),2)),`f(${mxM(a+hs[1])}) = ${mxM(f(a+hs[1]))}, donc le taux vaut (${mxM(f(a+hs[1]))} − (${mxM(f(a))})) / ${mxM(hs[1])} = ${mxM(tx(hs[1]))}.`.replace(/\./g,","),{pal:"seq"}),
-  mxP(`Pour h ≠ 0, simplifie le taux de variation (f(${mxM(a)} + h) − f(${mxM(a)})) / h (écris le résultat sous la forme « nombre + nombre×h »).`,{t:"expr",vars:["h"],e:`(${al})*(2*(${a})+h)+(${b})`,form:"dev"},`${mxM(2*al*a+b)}${al>0?" + ":" − "}${Math.abs(al)===1?"":Math.abs(al)}h`.replace(/ \+ $/,""),`f(${mxM(a)} + h) − f(${mxM(a)}) = ${mxM(al)}(${mxM(a)} + h)² + ${mxM(b)}(${mxM(a)} + h) − (${mxM(f(a))}) = ${mxM(2*al*a+b)}h + ${mxM(al)}h². On divise par h : le taux de variation vaut ${mxM(2*al*a+b)} + ${mxM(al)}h.`.replace(/\+ −/g,"− "),{pal:"alg"})]}};
+MXG["d.taux"]=r=>{const al=r.p([1,2,-1,3]),b=r.i(-3,3),a=r.nz(-3,4);const f=x=>al*x*x+b*x,c1=2*al*a+b,fx=mxPol([al,b,0]),A=mxM(a),H=s=>s.replace(/x/g,"h");
+ const cl=s=>s.replace(/\+ −/g,"− ").replace(/\+ -/g,"− ");
+ return{m:{al,b,a},parts:[
+  mxP(cl(`Soit <b>f(x) = ${fx}</b> et a = ${A}. Pour h ≠ 0, écris <b>f(${A} + h)</b> sous forme développée (en h).`),{t:"expr",vars:["h"],e:`${al}*h^2+(${c1})*h+(${f(a)})`,form:"dev"},H(mxPol([al,c1,f(a)])),cl(`f(${A} + h) = ${mxM(al)}(${A} + h)² + ${mxM(b)}(${A} + h) = ${H(mxPol([al,c1,f(a)]))}.`),{pal:"alg"}),
+  mxP(cl(`Sachant que f(${A}) = ${mxM(f(a))}, écris <b>f(${A} + h) − f(${A})</b> sous forme développée.`),{t:"expr",vars:["h"],e:`${al}*h^2+(${c1})*h`,form:"dev"},H(mxPol([al,c1,0])),cl(`f(${A} + h) − f(${A}) = ${H(mxPol([al,c1,f(a)]))} − (${mxM(f(a))}) = ${H(mxPol([al,c1,0]))}.`),{pal:"alg"}),
+  mxP(cl(`Pour h ≠ 0, simplifie le taux de variation (f(${A} + h) − f(${A})) / h (écris le résultat sous la forme « nombre + nombre×h »).`),{t:"expr",vars:["h"],e:`(${al})*h+(${c1})`,form:"dev"},cl(`${mxM(c1)}${al>0?" + ":" − "}${Math.abs(al)===1?"":Math.abs(al)}h`),cl(`On divise par h : (${H(mxPol([al,c1,0]))}) / h = ${mxM(c1)} + ${mxM(al)}h.`),{pal:"alg"})]}};
 MXG["d.vmoy"]=r=>{const k=r.p([5,4,2,3]),t1=r.i(0,3),t2=t1+r.i(1,3);const v=k*(t2*t2-t1*t1)/(t2-t1);
  return{m:{k,t1,t2},parts:[mxP(`Un objet se déplace sur une droite et sa position (en mètres) à l’instant t (en secondes) est <b>d(t) = ${k}t²</b>. Calcule sa vitesse moyenne entre t = ${t1} et t = ${t2} (en m/s).`,{t:"num",v},String(v),`Vitesse moyenne = (d(${t2}) − d(${t1})) / (${t2} − ${t1}) = (${k*t2*t2} − ${k*t1*t1}) / ${t2-t1} = ${v} m/s. C’est le taux de variation de d entre ${t1} et ${t2}.`,{pal:"seq"})]}};
 /* ---- 2. nombre dérivé ---- */
@@ -12069,7 +12092,7 @@ const MXC={
   fi:[BX("Définition 1","Pour h ≠ 0, le <b>taux de variation</b> de f entre a et a + h est <b>(f(a + h) − f(a)) / h</b>."),BX("Remarque 1","C’est le <b>coefficient directeur de la sécante</b> (AB), avec A(a ; f(a)) et B(a + h ; f(a + h)). Il se lit aussi (f(b) − f(a)) / (b − a). Pour une position en fonction du temps, c’est la <b>vitesse moyenne</b>.")],
   steps:[{k:"c",t:"Taux de variation",h:BX("Définition 1","Soit <i>f</i> une fonction définie sur un intervalle I et <i>a</i> un réel de I. Pour h ≠ 0 tel que a + h appartient à I, le <b>taux de variation</b> de f entre a et a + h est<p class=\"mxf\">(f(a + h) − f(a)) / h</p>")+BX("Remarque 1","<ul><li>Ce taux est le <b>coefficient directeur de la sécante</b> (AB) à la courbe, où A(a ; f(a)) et B(a + h ; f(a + h)).</li><li>Avec b = a + h, il s’écrit aussi (f(b) − f(a)) / (b − a).</li><li>Si f(t) est une position au temps t, r est la <b>vitesse moyenne</b> entre les instants a et a + h.</li></ul>")},
    {k:"x",t:"Exemple (fonction carré)",h:`<p>Pour f(x) = x² et a = 1 : ((1 + h)² − 1²) / h = (1 + 2h + h² − 1) / h = (2h + h²) / h = 2 + h, pour h ≠ 0.</p>`},
-   TQ(r=>({parts:[mxMC(r,"Le taux de variation (f(a + h) − f(a)) / h est…","le coefficient directeur de la sécante (AB)",["le coefficient directeur de la tangente en A","l’ordonnée du point B","la valeur de f(a)"],"(f(a + h) − f(a)) / h est la pente de la droite qui passe par A et B."),mxP("Pour <b>f(x) = x²</b>, calcule le taux de variation (f(1 + 2) − f(1)) / 2.",{t:"num",v:4},"4","f(3) = 9 et f(1) = 1 : (9 − 1)/2 = 4. (On retrouve 2 + h = 4.)",{pal:"seq"})]})),
+   TQ(r=>({parts:[mxMC(r,"Le taux de variation (f(a + h) − f(a)) / h est…","le coefficient directeur de la sécante (AB)",["le coefficient directeur de la tangente en A","l’ordonnée du point B","la valeur de f(a)"],"(f(a + h) − f(a)) / h est la pente de la droite qui passe par A et B."),mxP("Pour <b>f(x) = x²</b> et a = 1, simplifie pour h ≠ 0 le taux de variation (f(1 + h) − f(1)) / h.",{t:"expr",vars:["h"],e:"2+h",form:"dev"},"2 + h","f(1 + h) = (1 + h)² = 1 + 2h + h² et f(1) = 1 : (2h + h²) / h = 2 + h.",{pal:"alg"})]})),
    AQ("d.taux"),AQ("d.vmoy"),AQ("d.taux")],
   ev:["d.taux","d.vmoy"],bank:[["d.taux","d.vmoy"],["d.taux","d.taux"],["d.vmoy","d.taux"]]},
  {id:"dv-2",t:"Nombre dérivé",ic:"🎚️",nt:"Nombre dérivé",
@@ -12390,4 +12413,279 @@ function qrCopy(){const u=siteUrl();(navigator.clipboard?navigator.clipboard.wri
 function qrShare(){try{navigator.share({title:"L’école des élèves",url:siteUrl()}).catch(()=>{})}catch(e){}}
 
 boot();
+/* ===== v10.14 : Géographie — « Devenir un géographe aguerri » =====
+   Contenu : la fiche méthode « Réaliser un croquis » et le diaporama « Regard critique » (métropolisation).
+   Les analyses des cinq cartes sont écrites à partir de ce qu’on lit sur les diapositives (titre, auteur, source, légende). */
+const GEO_SETS=[
+ {k:"croq",t:"Règles du croquis",ic:"📐"},
+ {k:"fig",t:"Choisir les figurés",ic:"🧩"},
+ {k:"col",t:"Couleurs et hiérarchie",ic:"🎨"},
+ {k:"crit",t:"Regard critique",ic:"🔍"}];
+const geoStar=(cx,cy,ro,ri,n)=>{let p=[];for(let i=0;i<n*2;i++){const r=i%2?ri:ro,a=-Math.PI/2+i*Math.PI/n;p.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1))}return p.join(" ")};
+const geoFg=(svg,cap,w)=>`<figure class="gfg"><svg viewBox="0 0 ${w||48} 32" width="${w||48}" height="32" aria-hidden="true" focusable="false">${svg}</svg><figcaption>${cap}</figcaption></figure>`;
+const GEO_SVG={
+ ville:`<circle cx="24" cy="16" r="10" fill="currentColor"/>`,
+ port:`<polygon points="24,5 38,27 10,27" fill="currentColor"/>`,
+ monument:`<rect x="13" y="7" width="22" height="20" fill="currentColor"/>`,
+ site:`<polygon points="${geoStar(24,17,13,5.2,5)}" fill="currentColor"/>`,
+ conflit:`<polygon points="${geoStar(24,16,14,7,9)}" fill="currentColor"/>`,
+ siege:`<polygon points="24,3 41,16 24,29 7,16" fill="currentColor"/>`,
+ front:`<line x1="3" y1="16" x2="45" y2="16" stroke="currentColor" stroke-width="4" stroke-dasharray="9 6"/>`,
+ route:`<line x1="3" y1="16" x2="45" y2="16" stroke="currentColor" stroke-width="5"/>`,
+ fleuve:`<line x1="3" y1="16" x2="45" y2="16" stroke="currentColor" stroke-width="2"/>`,
+ ens:`<ellipse cx="24" cy="16" rx="20" ry="10" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+ flux1:`<polygon points="3,10 28,10 28,3 45,16 28,29 28,22 3,22" fill="currentColor"/>`,
+ flux2:`<line x1="9" y1="16" x2="39" y2="16" stroke="currentColor" stroke-width="2.4"/><polygon points="3,16 11,10 11,22" fill="currentColor"/><polygon points="45,16 37,10 37,22" fill="currentColor"/>`,
+ inter:`<polygon points="3,5 22,16 3,27" fill="currentColor"/><polygon points="45,5 26,16 45,27" fill="currentColor"/>`,
+ aplat:`<rect x="6" y="6" width="36" height="20" fill="currentColor" opacity=".35" stroke="currentColor" stroke-width="2"/>`,
+ big:`<circle cx="24" cy="16" r="14" fill="currentColor"/>`,
+ small:`<circle cx="24" cy="16" r="6" fill="currentColor"/>`,
+ f1:`<polygon points="3,12 30,12 30,6 45,16 30,26 30,20 3,20" fill="currentColor" opacity=".45"/>`,
+ f2:`<polygon points="3,11 28,11 28,5 45,16 28,27 28,21 3,21" fill="currentColor" opacity=".7"/>`,
+ f3:`<polygon points="3,9 26,9 26,2 45,16 26,30 26,23 3,23" fill="currentColor"/>`};
+const geoRow=a=>`<div class="gfgs">${a.join("")}</div>`;
+const geoLi=a=>`<ul class="gls">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const geoBox=(t,h)=>`<div class="mxbox"><span class="mxl">${t}</span>${h}</div>`;
+const geoSw=(c,t,l)=>`<div class="gsw"><span class="gsc" style="background:${c}" aria-hidden="true"></span><div><b>${t}</b><span>${l.join(" · ")}</span></div></div>`;
+const geoNote=`<p class="gnote">Analyse construite à partir de ce qu’on lit sur la diapositive (titre, auteur ou source, légende). Compare-la avec ce que ta professeure a dit en classe.</p>`;
+const geoCrit=(rows)=>`<dl class="gcr">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`;
+
+const GEO_PAGES=[
+ /* ---------------- A. Réaliser un croquis ---------------- */
+ {g:"A",s:"croq",t:"Les règles à suivre : un bon croquis",ic:"📐",h:()=>
+  fsec("Pourquoi respecter le langage cartographique ?",`<p>Pour traduire des informations sur une carte, un croquis ou un schéma, tu dois utiliser le <b>langage cartographique</b>. Celui-ci est très codifié et, s’il est bien maîtrisé, il peut te permettre d’avoir une bonne note.</p><p>Le correcteur apprécie et valorise <b>l’exactitude des informations</b>, la capacité à <b>hiérarchiser</b> et à <b>mettre en relation</b> les phénomènes représentés, <b>l’organisation de la légende</b> et la <b>qualité graphique</b> du croquis et de la légende.</p>`)+
+  fsec("Les attributs d’un bon croquis",geoLi([
+   `<b>Titre</b> : il correspond au sujet traité (souvent fourni), est clair et est écrit <b>en haut du croquis et de la légende</b>, <b>en noir et souligné</b>.`,
+   `<b>Légende</b> : ordonnée et hiérarchisée, avec des <b>grandes parties</b> et des <b>sous-parties</b>. Elle est rédigée en format <b>« paysage »</b> et non « portrait », pour la rendre plus lisible, notamment en faisant des colonnes.`,
+   `<b>Figurés</b> : précisément localisés et cohérents avec le sujet traité. Dans la légende, les figurés sont <b>toujours placés avant</b> les informations correspondantes.`,
+   `<b>Nomenclature</b> : complète, hiérarchisée et écrite <b>horizontalement</b> sur le croquis.`,
+   `<b>Orientation</b> : les points cardinaux sont notés <b>en bas</b> du croquis.`,
+   `<b>Lisibilité</b> : le croquis doit être clair au premier regard et ne doit pas être surchargé (ne multiplie pas certains figurés). S’il te manque de la place pour écrire le nom d’un État ou d’une ville, utilise un <b>numéro</b> et précise à quoi il correspond au bas du croquis.`,
+   `<b>Qualité esthétique</b> : le croquis doit être propre et soigné (écriture appliquée, mots bien orthographiés, coloriage soigné et peu appuyé, traits tracés à la règle).`]))},
+ {g:"A",s:"croq",t:"Les erreurs à ne pas commettre",ic:"⚠️",h:()=>
+  fsec("Certaines erreurs font perdre beaucoup de points",geoLi([
+   `<b>Mauvaise utilisation du matériel</b> : colorier avec des feutres ou des fluo, écrire au feutre ou avec des crayons de couleur, utiliser des fluo (<b>strictement interdits</b>).`,
+   `<b>Croquis négligé</b> : bavures, ratures, taches, traces d’effaceur, traits tracés à la main, coloriage non soigné, etc.`,
+   `<b>Colorier les océans et les mers</b>, sauf si cela est justifié dans la légende (ex. : activités halieutiques).`,
+   `<b>Laisser des espaces en blanc</b> sur le fonds de carte, sauf si cela est justifié dans la légende (ex. : l’absence de données pour certains États peut être représentée par un rectangle blanc dans la légende).`,
+   `<b>Rédiger la légende sur plus d’une page</b>, en recto-verso ou au dos du fonds de carte.`,
+   `<b>Négliger la légende</b> : informations non organisées, absence de grandes et sous-parties, figurés non alignés, figurés placés après leur signification.`,
+   `<b>Oublier le titre</b> du croquis.`]))},
+ {g:"A",s:"fig",t:"Quel figuré choisir ? En un coup d’œil",ic:"🧩",h:()=>
+  fsec("Trois familles de figurés",`<p>Le figuré dépend de <b>ce que tu représentes</b> : une surface, un lieu précis, une limite ou un flux.</p>`+
+   geoLi([
+    `<b>Figurés de surface (« aplats »)</b> : pour une <b>surface ou une zone</b> (pays, zone industrielle, espace touristique…). Matériel : <b>crayons de couleur</b>.`,
+    `<b>Figurés ponctuels</b> : pour <b>situer un lieu</b> (ville, port, aéroport) ou une information dont la localisation est ponctuelle. Matériel : <b>feutres</b>.`,
+    `<b>Figurés linéaires</b> : des <b>lignes</b> pour délimiter un espace ou représenter un axe ; des <b>flèches</b> pour représenter des flux et des échanges. Matériel : <b>feutres</b>.`])+
+   geoBox("À retenir",`<p>Jamais de <b>stylo bic</b> ni de <b>fluo</b> pour colorier ou tracer les figurés.</p>`))},
+ {g:"A",s:"fig",t:"Les figurés de surface (« aplats »)",ic:"🟦",h:()=>
+  fsec("Utilisation",`<p>Lorsque tu dois représenter <b>une surface ou une zone</b> (pays, zone industrielle, espace touristique, réserves halieutiques, zone de guerre, etc.).</p><p><b>Évite les hachures</b> : leur réalisation est plus compliquée (à la règle, au feutre fin, avec des lignes parallèles et ayant le même espacement) et elles brouillent la lecture du croquis (mauvaise lisibilité des informations qui peuvent se chevaucher, impression de croquis surchargé).</p><p><b>Matériel : crayons de couleur</b> (jamais de feutres, de stylo bic, ni de fluo !).</p>`)+
+  fsec("Dans la légende",geoLi([
+   `Les figurés de surface sont reproduits sous forme d’un <b>rectangle tracé au stylo bic noir et à la règle</b> (environ 0,5 cm de large sur 1 cm de long).`,
+   `Si plusieurs figurés de surface apparaissent dans la légende, ils doivent être <b>parfaitement alignés les uns sous les autres</b>.`,
+   `Le coloriage d’aplats de couleurs doit être <b>soigné</b> et les coups de crayon <b>peu appuyés</b>.`])+geoRow([geoFg(GEO_SVG.aplat,"Aplat")]))},
+ {g:"A",s:"fig",t:"Les figurés ponctuels",ic:"📍",h:()=>
+  fsec("Utilisation",`<p>Lorsque tu dois <b>situer un lieu</b> (ville, port, aéroport) ou représenter une information dont la <b>localisation est ponctuelle</b> (combat militaire précis).</p><p><b>Matériel : feutres</b> (jamais de stylo bic, de crayons de couleur, de crayon papier ni de fluo !).</p>`)+
+  fsec("Exemples de figurés",geoRow([geoFg(GEO_SVG.ville,"Ville"),geoFg(GEO_SVG.port,"Port / industrie"),geoFg(GEO_SVG.monument,"Monument"),geoFg(GEO_SVG.site,"Site touristique"),geoFg(GEO_SVG.conflit,"Conflit"),geoFg(GEO_SVG.siege,"Siège politique / économique")]))+
+  fsec("Remarques",geoLi([
+   `Les figurés ponctuels sont des <b>formes géométriques de base</b> (carré, rond, triangle, étoile). Les <b>symboles figuratifs naïfs sont interdits</b> (ex. : un avion pour localiser un aéroport ; un bateau pour un port) !`,
+   `Le choix des formes géométriques doit être <b>réfléchi</b> (ex. : une étoile ne peut pas symboliser une ville).`,
+   `<b>Ne mélange pas les types de figurés</b> pour représenter une même information (ex. : un rond peut servir pour plusieurs villes, mais seules la taille et la couleur peuvent changer) !`,
+   `Lorsque tu as choisi une forme et une couleur pour représenter une information (ex. : un triangle bleu pour un port), tu dois <b>impérativement les conserver sur tout le croquis</b>.`]))},
+ {g:"A",s:"fig",t:"Les figurés linéaires",ic:"➖",h:()=>
+  fsec("Utilisation",`<p>Lorsque tu dois <b>délimiter un espace</b> (frontière, fleuve, axes de transport, route maritime, interface, ensemble géographique, etc.), tu utilises des <b>lignes</b>.</p><p>Lorsque tu dois <b>représenter des flux et des échanges</b> (flux migratoires, flux de capitaux, flux de marchandises, flux de personnes, interface, etc.), tu utilises des <b>flèches</b>.</p><p><b>Matériel : feutres</b> (jamais de stylo bic, de crayons de couleur, de crayon papier ni de fluo !).</p>`)+
+  fsec("Les lignes",geoRow([geoFg(GEO_SVG.front,"Frontière"),geoFg(GEO_SVG.route,"Route"),geoFg(GEO_SVG.fleuve,"Fleuve / route maritime"),geoFg(GEO_SVG.ens,"Ensemble géographique")]))+
+  fsec("Les flèches",geoRow([geoFg(GEO_SVG.flux1,"Flux unidirectionnels"),geoFg(GEO_SVG.flux2,"Flux bidirectionnels"),geoFg(GEO_SVG.inter,"Interface")]))},
+ {g:"A",s:"col",t:"Le choix des couleurs : le code couleur",ic:"🎨",h:()=>
+  fsec("Chaque couleur a une signification",`<p>Les <b>couleurs chaudes</b> sont à utiliser pour les <b>informations importantes</b> ou des <b>espaces dynamiques</b> (ex. : pays riches et développés, métropoles, espaces densément peuplés, etc.).</p><p>Les <b>couleurs froides</b> représentent des <b>informations moins importantes</b> et des <b>espaces plus marginalisés</b> (ex. : PMA, bidonvilles, etc.).</p>`)+
+  fsec("Le code couleur",`<div class="gswg">${[
+   geoSw("#d7263d","Rouge",["zone urbanisée","espace dynamique","espace densément peuplé"]),
+   geoSw("#f28c28","Orange",["espace assez dynamique","espace peuplé"]),
+   geoSw("#f2d03b","Jaune",["espace peu dynamique","culture céréalière","espace rural"]),
+   geoSw("#3a9d4a","Vert",["espace vert","éléments en lien avec la nature","espace vide"]),
+   geoSw("#2f6fdd","Bleu",["fleuve","océan","mer","lac","pêche"]),
+   geoSw("#8a5a2b","Marron",["espaces montagnards","ressources minières","matières premières"]),
+   geoSw("#111111","Noir",["axes de transport","frontière","zone industrialisée","mines de charbon"]),
+   geoSw("#ffffff","Blanc",["espace désertique","manque d’information"])].join("")}</div>`)},
+ {g:"A",s:"col",t:"Hiérarchiser les phénomènes représentés",ic:"📊",h:()=>
+  fsec("Comment les différencier sur le croquis ?",`<p>Lorsque les phénomènes que tu représentes doivent être <b>hiérarchisés</b>, plusieurs techniques te permettent de les différencier :</p>`+geoLi([
+   `Joue sur les <b>couleurs des aplats</b> pour créer des <b>dégradés</b> et comparer des espaces géographiques.`,
+   `Joue sur la <b>taille des figurés</b> (ponctuels et linéaires) pour insister sur l’importance de certains échanges ou de certains territoires.`]))+
+  fsec("Exemples",`<p>Des flèches de plus en plus larges (− → +) : des échanges de plus en plus importants. Un grand rond pour une <b>métropole mondiale</b>, un petit pour une <b>métropole régionale</b>.</p>`+geoRow([geoFg(GEO_SVG.f1,"−"),geoFg(GEO_SVG.f2,""),geoFg(GEO_SVG.f3,"+"),geoFg(GEO_SVG.big,"Métropole mondiale"),geoFg(GEO_SVG.small,"Métropole régionale")]))},
+ /* ---------------- B. Le regard critique ---------------- */
+ {g:"B",s:"crit",t:"Pour critiquer une carte : cinq questions",ic:"🔍",h:()=>
+  fsec("Pour critiquer une carte, il faut regarder :",geoCrit([
+   ["Date",`ancienne (plus de 2-3 ans) ou récente. Une <b>période temporelle</b> est plus cohérente, car l’analyse ne se fait plus à l’instant T mais sur le long terme.`],
+   ["Source",`unique ou plusieurs, neutre, objective, connue, intentions plus ou moins cachées. <b>À distinguer de l’auteur de la carte !</b>`],
+   ["Échelle géographique",`plus ou moins précise : mondiale, nationale, régionale, locale.`],
+   ["Indicateurs",`les informations dans la légende : pertinents, démodés, incomplets, complémentaires.`],
+   ["Représentation cartographique",`le choix des figurés et des couleurs : carte aérée, symboles et couleurs adaptés, projection pertinente.`]]))},
+ {g:"B",s:"crit",c:1,t:"Carte 1 · Population en France métropolitaine, 2007-2040",ic:"🗺️",h:()=>
+  `<p class="gtit">Auteur : Le Cartographe, 2012</p>`+geoNote+geoCrit([
+   ["Date",`Carte de 2012, qui couvre une <b>période</b> (2007 à 2040) : on regarde le long terme, ce qui est cohérent. Mais elle date de plus de 2-3 ans : les projections ont pu changer.`],
+   ["Source",`Les sources sont indiquées en petits caractères au bas de la carte. Elles sont <b>distinctes de l’auteur</b> (Le Cartographe) : il faut bien les distinguer.`],
+   ["Échelle",`<b>Nationale</b> : la France, avec un cercle par département ; les territoires d’outre-mer sont présentés à part.`],
+   ["Indicateurs",`La <b>population en 2007</b> (en millions d’habitants) et l’<b>évolution projetée</b> de la population entre 2007 et 2040 (en %). Les deux informations sont complémentaires.`],
+   ["Représentation",`Des <b>cercles proportionnels</b> (la taille donne la population) et des couleurs pour l’évolution. Les écarts de population se lisent vite, mais la forme des départements disparaît : on repère moins bien les lieux.`]])},
+ {g:"B",s:"crit",c:1,t:"Carte 2 · Typologie électorale de la France, 2002-2008",ic:"🗳️",h:()=>
+  `<p class="gtit">Source : J. B. Bouron, 2009</p>`+geoNote+geoCrit([
+   ["Date",`Les résultats couvrent une <b>période</b> (2002 à 2008) : c’est cohérent pour étudier une évolution. La carte date de 2009 : elle est ancienne.`],
+   ["Source",`Une source <b>unique</b> : J. B. Bouron. On peut se demander quelles sont ses intentions et comment il a construit sa typologie.`],
+   ["Échelle",`<b>Nationale</b> : toute la France, découpée en grands ensembles.`],
+   ["Indicateurs",`Une <b>typologie</b> réalisée à partir des résultats de différents scrutins nationaux : une seule information synthétique, mais qui regroupe beaucoup de résultats.`],
+   ["Représentation",`Beaucoup de couleurs et de rayures différentes, une légende très longue : la carte est <b>chargée</b> et difficile à lire d’un coup d’œil.`]])},
+ {g:"B",s:"crit",c:1,t:"Carte 3 · La population indienne et sa localisation",ic:"🇮🇳",h:()=>
+  `<p class="gtit">Sources : Census 2011, Indian Institute for Human Settlements Analysis 2015</p>`+geoNote+geoCrit([
+   ["Date",`Données du recensement de <b>2011</b>, analyse de <b>2015</b> : des informations anciennes.`],
+   ["Source",`<b>Plusieurs sources</b> : un recensement et un institut d’analyse. Croiser les sources renforce la fiabilité.`],
+   ["Échelle",`<b>Nationale</b> : l’Inde entière, mais avec le détail des localités (villes et villages).`],
+   ["Indicateurs",`Des <b>classes de localités</b>, des villes de plus d’un million d’habitants jusqu’aux hameaux, avec la taille du cercle <b>proportionnelle à la population</b>.`],
+   ["Représentation",`Des cercles proportionnels et un dégradé de couleurs (du rouge au jaune) qui classe les localités. La légende est en anglais ; l’échelle et l’orientation sont indiquées.`]])},
+ {g:"B",s:"crit",c:1,t:"Carte 4 · All the people in the world",ic:"🌍",h:()=>
+  `<p class="gtit">Source : Max Roser, 2022</p>`+geoNote+geoCrit([
+   ["Date",`<b>2022</b> : une carte récente.`],
+   ["Source",`Une source <b>unique</b>, Max Roser. Il faut se demander quelles sont ses intentions.`],
+   ["Échelle",`<b>Mondiale</b>.`],
+   ["Indicateurs",`La <b>population</b> de chaque pays, écrite sur la carte.`],
+   ["Représentation",`Un <b>cartogramme</b> : la surface de chaque pays dépend du nombre d’habitants, et non de sa superficie. Il n’y a pas de projection classique : la Chine et l’Inde apparaissent immenses.`]])},
+ {g:"B",s:"crit",c:1,t:"Carte 5 · Les mégapoles du monde",ic:"🏙️",h:()=>
+  `<p class="gtit">Source : Nations-Unies, 2002</p>`+geoNote+geoCrit([
+   ["Date",`<b>2002</b> : une carte ancienne, qui ne donne pas la situation actuelle.`],
+   ["Source",`Les <b>Nations-Unies</b>. Les auteurs de la carte (conception et cartographie, indiqués en petits caractères) sont à <b>distinguer</b> de la source des données.`],
+   ["Échelle",`<b>Mondiale</b>.`],
+   ["Indicateurs",`La <b>population urbaine</b> (en millions) répartie en trois classes : de 5 à moins de 8 millions, de 8 à moins de 10 millions, 10 millions et plus.`],
+   ["Représentation",`Des <b>cercles proportionnels</b> en couleurs chaudes, du jaune au rouge : plus la ville est peuplée, plus la couleur est foncée et le cercle grand. Là où les villes sont nombreuses, les cercles se chevauchent et les noms deviennent difficiles à lire.`]])}
+];
+const GEO_GROUPS={A:"Réaliser un croquis",B:"Le regard critique"};
+
+/* ---------------- questions (QCM) : [ensemble, page, question, bonne réponse, 3 pièges, explication] ---------------- */
+const GEO_Q_RAW=[
+ ["croq",0,"Où écrit-on le titre d’un croquis ?","en haut du croquis et de la légende, en noir et souligné",["en bas à droite du croquis, en couleur","uniquement dans la légende, en majuscules","il n’est pas utile quand le sujet est fourni"],"Le titre correspond au sujet traité, il est clair et écrit en haut du croquis et de la légende, en noir et souligné."],
+ ["croq",1,"Que se passe-t-il si tu oublies le titre du croquis ?","c’est une erreur qui fait perdre des points",["rien, il est facultatif","c’est accepté si la légende est complète","c’est un bonus"],"Oublier le titre fait partie des erreurs à ne pas commettre."],
+ ["croq",0,"Dans la légende, où place-t-on les figurés ?","toujours avant les informations correspondantes",["toujours après les informations","au milieu de la ligne","n’importe où, tant que c’est aligné"],"Dans la légende, les figurés sont toujours placés avant les informations correspondantes. Les placer après leur signification est une erreur."],
+ ["croq",0,"Quel format est recommandé pour rédiger la légende ?","le format « paysage », avec des colonnes",["le format « portrait », en une seule colonne","au choix, sans importance","le recto-verso pour avoir plus de place"],"Le format « paysage » rend la légende plus lisible, notamment en faisant des colonnes."],
+ ["croq",1,"Où doit tenir la légende ?","sur une seule page, sans recto-verso",["sur deux pages si besoin","au dos du fonds de carte","sur le recto et le verso d’une feuille"],"Rédiger la légende sur plus d’une page, en recto-verso ou au dos du fonds de carte, est une erreur."],
+ ["croq",0,"Où note-t-on les points cardinaux ?","en bas du croquis",["en haut, à côté du titre","dans la légende","au centre du croquis"],"L’orientation : les points cardinaux sont notés en bas du croquis."],
+ ["croq",0,"Comment écrit-on la nomenclature sur le croquis ?","horizontalement",["en biais, en suivant les côtes","verticalement","dans le sens qu’on veut"],"La nomenclature est complète, hiérarchisée et écrite horizontalement."],
+ ["croq",0,"Il manque de la place pour écrire le nom d’une ville. Que faire ?","utiliser un numéro et préciser à quoi il correspond au bas du croquis",["écrire le nom très petit, par-dessus un autre","ne pas la représenter","écrire le nom en vertical au bord de la page"],"Pour la lisibilité, on utilise un numéro et on précise à quoi il correspond au bas du croquis."],
+ ["croq",1,"Laquelle de ces pratiques est autorisée ?","colorier un aplat au crayon de couleur, avec des coups de crayon peu appuyés",["colorier un aplat au fluo","écrire la nomenclature au crayon de couleur","colorier tous les océans en bleu sans le justifier"],"Les fluo sont strictement interdits ; on colorie les aplats au crayon de couleur, de façon soignée et peu appuyée. Les océans ne se colorient que si cela est justifié dans la légende."],
+ ["croq",1,"Dans quel cas peut-on laisser un espace en blanc sur le fonds de carte ?","quand c’est justifié dans la légende (ex. : absence de données)",["jamais, en aucun cas","quand on manque de temps","quand l’espace est petit"],"Laisser des espaces en blanc est une erreur, sauf si cela est justifié dans la légende, par exemple par un rectangle blanc pour l’absence de données."],
+ ["fig",3,"Comment reproduit-on un figuré de surface dans la légende ?","un rectangle tracé au stylo bic noir et à la règle (environ 0,5 cm sur 1 cm)",["un rond tracé au feutre","un trait épais au fluo","un rectangle sans contour, tracé à main levée"],"Dans la légende, les figurés de surface sont reproduits sous forme d’un rectangle tracé au stylo bic noir et à la règle."],
+ ["fig",3,"Plusieurs figurés de surface apparaissent dans la légende. Comment les disposer ?","parfaitement alignés les uns sous les autres",["en désordre, par ordre de taille","côte à côte sur la même ligne, sans alignement","dispersés sur le fonds de carte"],"Les figurés de surface doivent être parfaitement alignés les uns sous les autres."],
+ ["fig",3,"Pourquoi faut-il éviter les hachures ?","elles sont plus compliquées à réaliser et brouillent la lecture du croquis",["elles sont interdites par le règlement du bac","elles ne sont pas visibles à la copie","elles ne se font qu’au stylo bic"],"Les hachures demandent des lignes parallèles et régulières, et elles peuvent se chevaucher : impression de croquis surchargé."],
+ ["fig",2,"Quel figuré choisir pour représenter une surface ou une zone (pays, zone industrielle) ?","un aplat de couleur",["une flèche","un figuré ponctuel","une ligne en tirets"],"Les figurés de surface (aplats) servent à représenter une surface ou une zone."],
+ ["fig",2,"Quel matériel pour colorier les aplats ?","des crayons de couleur",["des feutres","des fluo","un stylo bic"],"Pour les aplats : crayons de couleur, jamais de feutres, de stylo bic ni de fluo."],
+ ["fig",4,"Quel matériel pour les figurés ponctuels et linéaires ?","des feutres",["des crayons de couleur","un crayon papier","des fluo"],"Pour les figurés ponctuels et linéaires : feutres, jamais de stylo bic, de crayons de couleur, de crayon papier ni de fluo."],
+ ["fig",4,"Quel figuré ponctuel représente un site touristique ?","une étoile",["un rond","un triangle","un carré"],"Dans la fiche : rond pour une ville, triangle pour un port ou une industrie, carré pour un monument, étoile pour un site touristique."],
+ ["fig",4,"Quel figuré ponctuel représente un port ou une industrie ?","un triangle",["un rond","une étoile","un losange"],"Le triangle représente un port ou une industrie."],
+ ["fig",4,"Quel figuré ponctuel représente un siège politique ou économique ?","un losange",["un rond","un triangle","un carré"],"Dans la fiche, le siège politique ou économique est représenté par un losange."],
+ ["fig",4,"Peut-on dessiner un petit avion pour localiser un aéroport ?","non : les symboles figuratifs naïfs sont interdits",["oui, c’est plus clair","oui, à condition de le colorier","oui, mais seulement pour un aéroport"],"Les figurés ponctuels sont des formes géométriques de base (carré, rond, triangle, étoile). Un avion pour un aéroport ou un bateau pour un port est interdit."],
+ ["fig",4,"Tu as choisi un triangle bleu pour représenter un port. Que fais-tu pour les autres ports ?","je garde le même figuré sur tout le croquis",["je change la forme à chaque port","je change la couleur selon la page","j’utilise un dessin de bateau"],"Une fois la forme et la couleur choisies pour une information, il faut impérativement les conserver sur tout le croquis."],
+ ["fig",4,"Pour représenter plusieurs villes avec un même rond, qu’a-t-on le droit de faire varier ?","seulement la taille et la couleur",["la forme du figuré","le matériel utilisé","l’épaisseur du contour seulement"],"Ne mélange pas les types de figurés pour une même information : seules la taille et la couleur peuvent changer."],
+ ["fig",5,"Quel figuré linéaire représente une frontière ?","des tirets",["une flèche","un trait fin continu","une ellipse"],"Dans la fiche : tirets pour la frontière, trait épais pour une route, trait fin pour un fleuve ou une route maritime, ellipse pour un ensemble géographique."],
+ ["fig",5,"Que utilise-t-on pour représenter des flux (migratoires, de marchandises, de capitaux) ?","des flèches",["des aplats","des étoiles","des hachures"],"Les lignes délimitent un espace ; les flèches représentent des flux et des échanges."],
+ ["col",6,"À quoi servent les couleurs chaudes ?","aux informations importantes ou aux espaces dynamiques",["aux informations peu importantes","aux espaces marginalisés","uniquement aux fleuves et aux mers"],"Les couleurs chaudes servent aux informations importantes ou aux espaces dynamiques (pays riches, métropoles, espaces densément peuplés)."],
+ ["col",6,"À quoi servent les couleurs froides ?","aux informations moins importantes et aux espaces plus marginalisés",["aux métropoles","aux pays riches et développés","aux espaces densément peuplés"],"Les couleurs froides représentent des informations moins importantes et des espaces plus marginalisés (PMA, bidonvilles)."],
+ ["col",6,"Quelle couleur pour un fleuve, un océan ou un lac ?","le bleu",["le vert","le noir","le marron"],"Le bleu représente le fleuve, l’océan, la mer, le lac et la pêche."],
+ ["col",6,"Quelle couleur pour les axes de transport et les frontières ?","le noir",["le rouge","le marron","le blanc"],"Le noir représente les axes de transport, la frontière, la zone industrialisée et les mines de charbon."],
+ ["col",6,"Que représente la couleur rouge ?","une zone urbanisée, un espace dynamique et densément peuplé",["un espace désertique","un fleuve","un espace rural"],"Le rouge : zone urbanisée, espace dynamique, espace densément peuplé."],
+ ["col",6,"Que représente la couleur marron ?","les espaces montagnards et les ressources minières",["les océans","les espaces vides","les métropoles"],"Le marron : espaces montagnards, ressources minières, matières premières."],
+ ["col",6,"Que représente la couleur blanche ?","un espace désertique ou un manque d’information",["une zone urbanisée","un fleuve","un espace très dynamique"],"Le blanc : espace désertique, manque d’information."],
+ ["col",7,"Comment hiérarchiser des phénomènes sur un croquis ?","en jouant sur les couleurs des aplats et sur la taille des figurés",["en changeant le titre","en multipliant les formes différentes","en écrivant plus gros dans la nomenclature"],"On joue sur les couleurs des aplats (dégradés) et sur la taille des figurés ponctuels et linéaires."],
+ ["crit",8,"Quels sont les cinq points à regarder pour critiquer une carte ?","la date, la source, l’échelle géographique, les indicateurs, la représentation cartographique",["le titre, le nord, l’échelle, la légende, la signature","la date, l’auteur, la couleur, le papier, le titre","la source, la taille de la carte, la police, le titre, la date"],"Pour critiquer une carte : date, source, échelle géographique, indicateurs et représentation cartographique."],
+ ["crit",8,"Pour la date, pourquoi une période temporelle est-elle plus cohérente qu’un instant T ?","parce que l’analyse se fait sur le long terme",["parce qu’elle est plus facile à dessiner","parce qu’elle rend la carte plus récente","parce qu’elle remplace la source"],"Une période est plus cohérente, car l’analyse ne se fait plus à l’instant T mais sur le long terme."],
+ ["crit",8,"À partir de quand considère-t-on qu’une carte est ancienne ?","au-delà de 2-3 ans",["au-delà de 20 ans","au-delà de 6 mois","quand elle est en noir et blanc"],"Une carte est dite ancienne au-delà de 2-3 ans."],
+ ["crit",8,"Pour la source d’une carte, qu’est-ce qu’il faut bien distinguer ?","la source et l’auteur de la carte",["le titre et la légende","la date et l’échelle","les couleurs chaudes et froides"],"La source est à distinguer de l’auteur de la carte."],
+ ["crit",8,"Où trouve-t-on les indicateurs d’une carte ?","dans la légende",["dans le titre seulement","dans la source","dans l’orientation"],"Les indicateurs sont les informations dans la légende : pertinents, démodés, incomplets, complémentaires."],
+ ["crit",8,"Que regarde-t-on dans la représentation cartographique ?","le choix des figurés et des couleurs, la projection",["la date de publication","le nom de l’auteur","le nombre de sources"],"La représentation cartographique : carte aérée, symboles et couleurs adaptés, projection pertinente."],
+ ["crit",8,"Quelles sont les échelles géographiques citées dans le cours ?","mondiale, nationale, régionale, locale",["urbaine, rurale, côtière","minute, heure, année","petite, moyenne, grande, très grande"],"L’échelle géographique est plus ou moins précise : mondiale, nationale, régionale, locale."],
+ ["crit",13,"La carte « Les mégapoles du monde » (Nations-Unies, 2002) : que dire de sa date ?","elle est ancienne",["elle est très récente","elle couvre une période de 20 ans","la date n’a pas d’importance"],"2002 est bien au-delà de 2-3 ans : la carte est ancienne."],
+ ["crit",12,"La carte « All the people in the world » (Max Roser, 2022) a une échelle…","mondiale",["nationale","régionale","locale"],"Elle représente tous les pays du monde : l’échelle est mondiale."],
+ ["crit",11,"Pour la carte sur la population indienne, que dire des sources ?","il y en a plusieurs : un recensement (2011) et un institut (2015)",["il n’y en a aucune","il n’y en a qu’une, de 2022","la source est la même que l’auteur"],"Les sources citées sont le Census 2011 et l’Indian Institute for Human Settlements Analysis 2015."],
+ ["crit",10,"La carte « Typologie électorale de la France entre 2002 et 2008 » a une légende très longue et beaucoup de rayures. Quelle critique peut-on faire ?","sa représentation est chargée et difficile à lire",["sa date est trop récente","son échelle est mondiale","elle n’a pas de source"],"Beaucoup de couleurs et de rayures : la carte est chargée, ce qui nuit à la lisibilité (représentation cartographique)."],
+ ["crit",12,"Sur la carte « All the people in the world », la taille des pays dépend…","du nombre d’habitants",["de la superficie réelle","de la richesse","de l’ancienneté du pays"],"C’est un cartogramme : la surface de chaque pays est proportionnelle à sa population."],
+ ["crit",9,"La carte « Population en France métropolitaine entre 2007 et 2040 » a pour auteur Le Cartographe. Que dire de ses sources ?","elles sont à distinguer de l’auteur",["elles sont identiques à l’auteur","il n’y en a pas","elles sont à ignorer"],"Il faut toujours distinguer l’auteur de la carte et la source des données."]
+];
+const GEO_Q=GEO_Q_RAW.map((r,i)=>({k:"qcm",q:{id:"ge-"+String(i+1).padStart(2,"0"),q:r[2],a:r[3],d:r[4],e:r[5],p:r[1],ge:r[0],cl:"Géographie · "+GEO_SETS.find(s=>s.k===r[0]).t}}));
+
+/* ---------------- état local (lu, points, meilleur score) ---------------- */
+let GEO=(()=>{try{const o=JSON.parse(localStorage.getItem("vi-geo")||"{}");return{games:+o.games||0,pts:+o.pts||0,best:+o.best||0,read:(o.read&&typeof o.read==="object")?o.read:{}}}catch(e){return{games:0,pts:0,best:0,read:{}}}})();
+const geoSave=()=>{try{localStorage.setItem("vi-geo",JSON.stringify(GEO))}catch(e){}};
+function geoCloud(){return{games:GEO.games,pts:GEO.pts,best:GEO.best,read:GEO.read}}
+function geoMerge(c){if(!c||typeof c!=="object")return;let ch=false;
+  const n=(a,b)=>Math.max(+a||0,+b||0);
+  const g=n(GEO.games,c.games),p=n(GEO.pts,c.pts),b=n(GEO.best,c.best);if(g!==GEO.games||p!==GEO.pts||b!==GEO.best){GEO.games=g;GEO.pts=p;GEO.best=b;ch=true}
+  if(c.read&&typeof c.read==="object")Object.keys(c.read).forEach(k=>{if(/^\d{1,2}$/.test(k)&&+k<GEO_PAGES.length&&!GEO.read[k]){GEO.read[k]=1;ch=true}});
+  if(ch)geoSave()}
+function geoWkBest(){try{const o=JSON.parse(lsg("vi-gewk")),k=qwInfo().key;if(o&&o.k===k&&Number.isFinite(o.ok)&&Number.isFinite(o.n)&&o.n>0&&o.ok>=0&&o.ok<=o.n)return o}catch(e){}return null}
+const geoStat=()=>{let seen=0,good=0;GEO_Q.forEach(x=>{const s=FRS&&FRS.q&&FRS.q[x.q.id];if(s&&(s.ok||s.ko)){seen++;if(s.last===1)good++}});return{seen,good,tot:GEO_Q.length}};
+const geoMiss=()=>GEO_Q.filter(x=>{const s=FRS&&FRS.q&&FRS.q[x.q.id];return s&&s.last===0});
+const geoSet=k=>GEO_Q.filter(x=>x.q.ge===k);
+function geoWeekList(){const key=qwInfo().key,R=dnlRng("geo"+key),srt=a=>a.map(x=>[R(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const c=srt(GEO_Q.filter(x=>x.q.ge==="crit")).slice(0,4),o=srt(GEO_Q.filter(x=>x.q.ge!=="crit")).slice(0,6);return{key,list:srt(c.concat(o))}}
+
+/* ---------------- pages ---------------- */
+function geoStart(list,label,src){if(!list.length)return;pgClose();frQStart(list,label);if(FQ){FQ.geo=1;FQ.geoSrc=src||{}}}
+function geoWeekStart(){geoStart(geoWeekList().list,"Quiz de la semaine",{wk:1})}
+function geoHome(){try{FQ=null}catch(e){}show("menu");geoHub()}
+function geoHub(){
+  const st=geoStat(),b=geoWkBest(),miss=geoMiss().length,rd=Object.keys(GEO.read).filter(k=>+k<GEO_PAGES.length).length;
+  const I=(a,ic,t,s)=>`<button type="button" class="mxli" ${a}><span class="ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></button>`;
+  const pg=g=>GEO_PAGES.map((p,i)=>({p,i})).filter(x=>x.p.g===g).map(x=>I(`data-geo="page" data-i="${x.i}"`,x.p.ic,x.p.t,GEO.read[x.i]?"✓ lu":"à lire")).join("");
+  pgOpen({title:"Devenir un géographe aguerri",tag:"Géographie",sub:"Le croquis, les figurés et le regard critique sur une carte. Chaque QCM te fait gagner des points pour la ligue Géographie.",backLabel:"Accueil",onBack:()=>{},geoHub:1,
+   html:`<div class="mxprog" role="group" aria-label="Progression"><div class="bar"><i style="width:${Math.round(st.good/st.tot*100)}%"></i></div><span><b>${st.good}</b> / ${st.tot} questions réussies à ta dernière tentative · <b>${rd}</b> / ${GEO_PAGES.length} pages lues · <b>${GEO.pts}</b> point${GEO.pts>1?"s":""} gagné${GEO.pts>1?"s":""}</span></div>
+   <p class="mxnote">💡 Tu as vu une erreur dans un cours ou une question ? Signale-la dans la <button type="button" class="mxlink" data-geo="sugg">boîte à suggestions</button>.</p>
+   <h2 class="mxh2">🎯 QCM</h2><div class="mxlist">${I('data-geo="wk"',"🎯","QCM de la semaine","10 questions · "+(b?"ton meilleur score : "+b.ok+" / "+b.n:"pas encore tenté"))}${I('data-geo="all"',"🧩","Tous les QCM","15 questions tirées parmi les "+st.tot)}${miss?I('data-geo="miss"',"🔁","Mes erreurs",miss+" question"+(miss>1?"s":"")+" à revoir"):""}</div>
+   <h2 class="mxh2">QCM par partie</h2><div class="mxlist">${GEO_SETS.map(s=>I(`data-geo="set" data-s="${s.k}"`,s.ic,s.t,geoSet(s.k).length+" questions")).join("")}</div>
+   <h2 class="mxh2">📖 Cours : ${GEO_GROUPS.A}</h2><div class="mxlist">${pg("A")}</div>
+   <h2 class="mxh2">📖 Cours : ${GEO_GROUPS.B}</h2><div class="mxlist">${pg("B")}</div>
+   <h2 class="mxh2">🏆 Ligue</h2><div class="mxlist">${I('data-geo="lig"',"🏆","Ligue Géographie","Classement de la semaine et du mois")}</div>`})}
+function geoPage(i,o){o=o||{};i=Math.max(0,Math.min(GEO_PAGES.length-1,+i||0));const p=GEO_PAGES[i];GEO.read[i]=1;geoSave();try{sync()}catch(e){}
+  const pv=GEO_PAGES[i-1],nx=GEO_PAGES[i+1],set=p.s;
+  pgOpen({title:p.t,tag:"Géographie · "+GEO_GROUPS[p.g]+" · "+(i+1)+" sur "+GEO_PAGES.length,html:p.h(),backLabel:o.q?"Quiz":"Géographie",onBack:o.q?undefined:geoHub,geoI:i,geoQ:!!o.q,
+   prev:pv?"Précédent":"",next:nx?"Suivant":"",
+   actions:o.q?`<button type="button" class="main" data-pg="back">Revenir au quiz</button>`:`<button type="button" class="main" data-geo="set" data-s="${set}">QCM sur cette partie</button><button type="button" data-pg="back">Retour</button>`})}
+function geoProg(){}
+
+/* ---------------- clics ---------------- */
+document.addEventListener("click",e=>{
+  const nv=e.target.closest&&e.target.closest("#pg [data-pg=prev],#pg [data-pg=next]");
+  if(nv&&PG&&PG.geoI!=null){e.preventDefault();e.stopImmediatePropagation();geoPage(PG.geoI+(nv.dataset.pg==="next"?1:-1),{q:PG.geoQ});return}
+  const b=e.target.closest&&e.target.closest("[data-geo]");
+  if(b){e.preventDefault();const k=b.dataset.geo;
+   if(k==="page")geoPage(+b.dataset.i);
+   else if(k==="wk")geoWeekStart();
+   else if(k==="all")geoStart(shuffle(GEO_Q.slice()).slice(0,15),"Géographie",{all:1});
+   else if(k==="miss")geoStart(shuffle(geoMiss()),"Mes erreurs",{miss:1});
+   else if(k==="set"){const s=GEO_SETS.find(x=>x.k===b.dataset.s);if(s)geoStart(shuffle(geoSet(s.k)),s.t,{set:s.k})}
+   else if(k==="lig"){pgClose();ligOpen("menu","ge");const t=document.querySelector("#lig .tb button");if(t)t.dataset.a="geohub"}
+   else if(k==="sugg"){pgClose();settings("menu")}
+   else if(k==="hub")geoHub();
+   return}
+  const g=e.target.closest&&e.target.closest('[data-a="geohub"]');
+  if(g){e.preventDefault();e.stopImmediatePropagation();show("menu");geoHub();return}
+  /* pendant un quiz de géographie */
+  const f=e.target.closest&&e.target.closest("[data-fr]");
+  if(f&&FQ&&FQ.geo){const k=f.dataset.fr,X=FQ.geoSrc||{};
+   if(k==="rev"){e.preventDefault();e.stopImmediatePropagation();geoPage(+f.dataset.p,{q:1})}
+   else if(k==="again"){e.preventDefault();e.stopImmediatePropagation();
+     if(X.wk)geoWeekStart();else if(X.set)geoStart(shuffle(geoSet(X.set)),FQ.label,X);else if(X.miss)geoStart(shuffle(geoMiss()),"Mes erreurs",X);else geoStart(shuffle(GEO_Q.slice()).slice(0,15),"Géographie",X)}
+   else if(k==="redo"){e.preventDefault();e.stopImmediatePropagation();geoStart(FQ.miss.slice(),"Mes erreurs",{miss:1})}
+   else if(k==="hubb"||k==="quit"||k==="home"){e.preventDefault();e.stopImmediatePropagation();geoHome()}}
+},true);
+/* le bouton « Retour » du texte de revue : un retour depuis une page ouverte depuis le quiz revient au quiz (pgClose suffit) */
+
+/* ---------------- points, meilleur score, accueil ---------------- */
+(()=>{const q=frQEnd;frQEnd=function(){const g=FQ&&FQ.geo,n=FQ?FQ.qs.length:0,ok=FQ?FQ.ok:0,wk=g&&FQ.geoSrc&&FQ.geoSrc.wk&&n===10;
+  q.apply(this,arguments);
+  if(!g||!n||!Number.isFinite(ok))return;
+  if(!FQ.gDone){FQ.gDone=1;try{hAdd("ge","classic",ok,ok,n);GEO.games++;GEO.pts=Math.round((GEO.pts+ok)*10)/10;GEO.best=Math.max(GEO.best,Math.round(ok/n*100));geoSave();sync()}catch(e){console.error(e)}
+   if(wk){try{const k=qwInfo().key,o=geoWkBest();if(!o||ok>o.ok)lss("vi-gewk",JSON.stringify({k,ok,n}))}catch(e){}}
+   const sub=document.querySelector("#fqBody .lvc .sub");if(sub&&ok>0)sub.insertAdjacentHTML("afterend",`<p class="sub">+${ok} point${ok>1?"s":""} pour la ligue Géographie 🏆</p>`)}}})();
+drWeekStart=function(){geoWeekStart()};
+dashHtml=function(){
+  const I=qwInfo(),b=geoWkBest(),fmt=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  return `<section class="dash" id="dash" aria-label="Quiz de la semaine"><h3>🎯 Quiz de la semaine</h3><div class="dwk"><span class="dwi" aria-hidden="true">🗺️</span><div><small>Jusqu’au ${fmt(I.end)}</small><b>Géographie · Figurés et regard critique</b><small>Le croquis et la lecture critique d’une carte</small>${b?`<small class="dbest">Ton meilleur score : <b>${b.ok} / ${b.n}</b></small>`:`<small class="dbest">Pas encore tenté</small>`}</div></div><button class="main" data-fr="wk">${b?"Refaire le quiz":"Lancer le quiz"} <small>10 questions</small></button><button type="button" class="dlink" data-geo="hub">🗺️ Ouvrir l’espace Géographie</button></section>`};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-geo="hub"]');if(b&&!b.closest("#pg")){e.preventDefault();e.stopImmediatePropagation();geoHub()}},true);
+
 </script></body></html>
