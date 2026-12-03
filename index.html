@@ -1473,9 +1473,9 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.14";
+const VERSION="v10.15";
 const CHANGELOG=[
-["v10.14", "Nouvelle matière « Devenir un géographe aguerri » : cours sur la fiche méthode du croquis (règles, erreurs, figurés de surface, ponctuels et linéaires, couleurs, hiérarchie), cours sur le regard critique d’une carte (date, source, échelle, indicateurs, représentation) avec l’analyse des cinq cartes du diaporama, 45 questions de QCM, Quiz de la semaine (10 questions) qui renvoie à l’espace Géographie, points pour la ligue Géographie."], ["v10.13", "Taux de variation : h reste dans la formule (on calcule f(a + h), puis f(a + h) − f(a), puis on simplifie), comme dans ton cours."], ["v10.12", "Dérivation : le taux de variation s’écrit avec la formule en h, sans la notation r(h)."], ["v10.11", "Vraies barres de fraction dans les chapitres de maths et le quiz des dérivées (1/x, −b/a, P(A ∩ B) / P(A)…)."], ["v10.10", "Audit : sécurité (données reçues du serveur vérifiées, sauvegarde des chapitres filtrée), affichage sur petits écrans (boutons de navigation, titres des cases, étiquettes de page), écritures des corrections de maths (1x, + 0, signes doubles), mot « ouvrage » à la place de « livre »."], ["v10.9", "Mathématiques : trois chapitres complets, tous les niveaux ouverts. Chapitre 1 « Fonction polynôme du second degré » (8 niveaux), chapitre 2 « Probabilités » (8 niveaux, avec un atelier pour dessiner des arbres pondérés), chapitre 3 « Dérivation » (7 niveaux). Chaque niveau : cours, exemple, test, exercices d’application variés, éval blanche notée sur 20 (60 % pour valider). Fiches de révision avec accès direct au niveau, banque de trois évals différentes par notion, clavier de symboles. Les exercices sont tirés au hasard et leurs réponses sont vérifiées avec tolérance (fractions, décimaux, formes équivalentes). Correction du retour du quiz DNL."],
+["v10.15", "Ligues : réparation de l’envoi des points (les révisions d’erreurs bloquaient l’envoi de l’anglais et de l’allemand). Les points des 40 derniers jours sont renvoyés automatiquement, et un message s’affiche dans la ligue si l’envoi échoue."], ["v10.14", "Nouvelle matière « Devenir un géographe aguerri » : cours sur la fiche méthode du croquis (règles, erreurs, figurés de surface, ponctuels et linéaires, couleurs, hiérarchie), cours sur le regard critique d’une carte (date, source, échelle, indicateurs, représentation) avec l’analyse des cinq cartes du diaporama, 45 questions de QCM, Quiz de la semaine (10 questions) qui renvoie à l’espace Géographie, points pour la ligue Géographie."], ["v10.13", "Taux de variation : h reste dans la formule (on calcule f(a + h), puis f(a + h) − f(a), puis on simplifie), comme dans ton cours."], ["v10.12", "Dérivation : le taux de variation s’écrit avec la formule en h, sans la notation r(h)."], ["v10.11", "Vraies barres de fraction dans les chapitres de maths et le quiz des dérivées (1/x, −b/a, P(A ∩ B) / P(A)…)."], ["v10.10", "Audit : sécurité (données reçues du serveur vérifiées, sauvegarde des chapitres filtrée), affichage sur petits écrans (boutons de navigation, titres des cases, étiquettes de page), écritures des corrections de maths (1x, + 0, signes doubles), mot « ouvrage » à la place de « livre »."], ["v10.9", "Mathématiques : trois chapitres complets, tous les niveaux ouverts. Chapitre 1 « Fonction polynôme du second degré » (8 niveaux), chapitre 2 « Probabilités » (8 niveaux, avec un atelier pour dessiner des arbres pondérés), chapitre 3 « Dérivation » (7 niveaux). Chaque niveau : cours, exemple, test, exercices d’application variés, éval blanche notée sur 20 (60 % pour valider). Fiches de révision avec accès direct au niveau, banque de trois évals différentes par notion, clavier de symboles. Les exercices sont tirés au hasard et leurs réponses sont vérifiées avec tolérance (fractions, décimaux, formes équivalentes). Correction du retour du quiz DNL."],
 ["v10.8", "Mathématiques : l’accueil devient une liste de chapitres (1 « Fonction polynôme du second degré » et 2 « Probabilités » indisponibles, 3 « Dérivées » ouvert) ; la préparation du bac est dans sa propre case. Chapitre 3 : le tableau des dérivées usuelles de ton cours, exercice à cases manquantes (3 niveaux), relier (3 modes), tableau blanc avec barre de symboles mathématiques (ℝ, √, ², ⁿ, ∞…), progression par colonne. Quiz de la semaine : les dérivées (10 questions tirées du tableau, différentes chaque semaine) ; le quiz DNL reste dans l’onglet DNL SES. Langues : chaque erreur corrigée en révision rapporte 0,5 point, ajouté aux points et aux statistiques (mode Révision)."],
 ["v10.7", "Histoire : le chapitre 2 « L’Europe entre 1814 et 1848 » est débloqué (frise sur le globe, 22 dates, QCM et questions de réflexion, exercices, cours écrit, fiches). Les deux chapitres sont séparés : questions, progression, erreurs et rappels distincts, avec un jeu « Chapitre 1 ou 2 ? » pour ne pas les mélanger. Méthodes appliquées : sujets à problématiser, 3 exemples rédigés, modèle d’étude critique d’un tableau."],
 ["v10.6", "DNL SES : le cours reprend exactement tes notes (Angleterre fin XVIIIe, Europe XIXe, moins de 2 $ par jour), sans information ajoutée, avec la traduction française de chaque ligne de la partie 3 et des côtés négatifs. Notifications : elles restent au moins 8 secondes. Le bouton Suite reste affiché tant qu’il y a une suite cachée en bas, sauf pendant la saisie."],
@@ -12687,5 +12687,34 @@ dashHtml=function(){
   const I=qwInfo(),b=geoWkBest(),fmt=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
   return `<section class="dash" id="dash" aria-label="Quiz de la semaine"><h3>🎯 Quiz de la semaine</h3><div class="dwk"><span class="dwi" aria-hidden="true">🗺️</span><div><small>Jusqu’au ${fmt(I.end)}</small><b>Géographie · Figurés et regard critique</b><small>Le croquis et la lecture critique d’une carte</small>${b?`<small class="dbest">Ton meilleur score : <b>${b.ok} / ${b.n}</b></small>`:`<small class="dbest">Pas encore tenté</small>`}</div></div><button class="main" data-fr="wk">${b?"Refaire le quiz":"Lancer le quiz"} <small>10 questions</small></button><button type="button" class="dlink" data-geo="hub">🗺️ Ouvrir l’espace Géographie</button></section>`};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-geo="hub"]');if(b&&!b.closest("#pg")){e.preventDefault();e.stopImmediatePropagation();geoHub()}},true);
+
+/* ===== v10.15 : envoi des points aux ligues (réparation) =====
+   Cause : le mode « rev » (révision des erreurs) était envoyé tel quel, or la base n’accepte que classic/eval/form/memo ;
+   une seule ligne refusée faisait échouer tout l’envoi, y compris l’anglais et l’allemand. */
+let PDERR="";const PDSENT={};
+pushDaily=async function(){
+  if(!sb||!USER)return;
+  const lim=dk(new Date(Date.now()-40*864e5)),Z={p:0,s:0,t:0},want=new Map();
+  Object.keys(H).forEach(k=>{if(k.split("|")[0]>=lim)DIRTY.add(k)});
+  [...DIRTY].filter(k=>k.split("|")[0]>=lim).forEach(k=>{const q=k.split("|"),lang=q[1]==="eb"?"en":q[1],mode=q[2]==="rev"?"classic":q[2];want.set(q[0]+"|"+lang+"|"+mode,[q[0],lang,mode])});
+  const rows=[...want.values()].map(([day,lang,mode])=>{let p=0,s=0,t=0;
+    (lang==="en"?["en","eb"]:[lang]).forEach(l=>(mode==="classic"?["classic","rev"]:[mode]).forEach(m=>{const h=H[day+"|"+l+"|"+m]||Z;p+=(+h.p||0);s+=(+h.s||0);t+=(+h.t||0)}));
+    return{user_id:USER.id,day,lang,mode,pts:Math.max(0,Math.min(1000,Math.round(p*10)/10)),ok:Math.max(0,Math.round(s)),tot:Math.max(0,Math.round(t))}})
+   .filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.day)&&["en","de","es","dv","hi","ge"].includes(r.lang)&&["classic","eval","form","memo"].includes(r.mode));
+  const todo=rows.filter(r=>PDSENT[r.day+"|"+r.lang+"|"+r.mode]!==r.pts+"|"+r.ok+"|"+r.tot);
+  if(!todo.length){PDERR="";DIRTY.clear();return}
+  const by={};todo.forEach(r=>(by[r.lang]=by[r.lang]||[]).push(r));
+  let bad=[];
+  for(const l of Object.keys(by)){
+    try{const r=await sb.from("daily_points").upsert(by[l],{onConflict:"user_id,day,lang,mode"});
+      if(r.error)bad.push(l+" : "+(r.error.message||r.error.code||"erreur"));
+      else by[l].forEach(x=>{PDSENT[x.day+"|"+x.lang+"|"+x.mode]=x.pts+"|"+x.ok+"|"+x.tot})}
+    catch(e){bad.push(l+" : "+(e&&e.message||"réseau"))}}
+  PDERR=bad.join(" · ");if(!bad.length)DIRTY.clear()};
+(()=>{const l0=ligLoad;ligLoad=async function(){try{await pushDaily()}catch(e){}return l0.apply(this,arguments)};
+  const d0=ligDraw;ligDraw=function(){d0.apply(this,arguments);const b=$("lgBox");if(b&&USER&&PDERR)b.insertAdjacentHTML("beforeend",`<div class="lang"><p class="sub">⚠️ Tes points n’ont pas pu être envoyés : ${esc(PDERR)}. Garde ce message et envoie-le-moi.</p></div>`)}})();
+setTimeout(()=>{try{pushDaily()}catch(e){}},5000);
+setInterval(()=>{try{if(USER&&document.visibilityState==="visible")pushDaily()}catch(e){}},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){try{pushDaily()}catch(e){}}});
 
 </script></body></html>
