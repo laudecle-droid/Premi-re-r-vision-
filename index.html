@@ -12853,21 +12853,27 @@ const bioNB=" ";
 const bioMu=(N,m,a)=>N*m/Math.pow(a,3);
 
 /* ---- schémas (dessinés ici) ---- */
-function bioCube(o){o=o||{};const s=104,d=46,x0=26,y0=46,P=(i,j,k)=>[x0+s*i+d*k,y0+s*(1-j)-d*k*.72];
+function bioCube(o){o=o||{};const s=104,d=37,x0=26,y0=46,P=(i,j,k)=>[x0+s*i+d*k,y0+s*(1-j)-d*k];/* perspective cavalière : face avant en vraie grandeur, fuyantes à 45° réduites de moitié */
   const C={c:"#2b6fd6",f:"#e0a800",m:"#d6452b",e:"#2a9d5c"},V=[];
   const E=[];for(const a of[0,1])for(const b of[0,1]){E.push([[0,a,b],[1,a,b]]);E.push([[a,0,b],[a,1,b]]);E.push([[a,b,0],[a,b,1]])}
   const hid=(p)=>p[0]===0&&p[1]===0&&p[2]===1;
-  let g=E.map(([p,q])=>{const A=P(...p),B=P(...q),h=hid(p)||hid(q);return`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="currentColor" stroke-width="1.4"${h?' stroke-dasharray="4 3" opacity=".55"':""}/>`}).join("");
+  let g=E.map(([p,q])=>{const A=P(...p),B=P(...q),h=hid(p)||hid(q);return`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="currentColor" stroke-width="${o.bond?1.1:1.4}"${h?' stroke-dasharray="4 3" opacity=".5"':o.bond?' opacity=".4"':""}/>`}).join("");
   if(o.c)for(const i of[0,1])for(const j of[0,1])for(const k of[0,1])V.push([i,j,k,"c",6.5]);
   if(o.f)[[.5,.5,0],[.5,.5,1],[0,.5,.5],[1,.5,.5],[.5,0,.5],[.5,1,.5]].forEach(p=>V.push([...p,"f",7.5]));
   if(o.m)V.push([.5,.5,.5,"m",7.5]);
   if(o.e)[[.5,0,0],[.5,1,0],[.5,0,1],[.5,1,1],[0,.5,0],[1,.5,0],[0,.5,1],[1,.5,1],[0,0,.5],[1,0,.5],[0,1,.5],[1,1,.5]].forEach(p=>V.push([...p,"e",5.5]));
   V.sort((a,b)=>b[2]-a[2]);
-  g+=V.map(([i,j,k,t,r])=>{const p=P(i,j,k);return`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${C[t]}" stroke="#fff" stroke-width="1.2"/>`}).join("");
-  if(o.lab){const T=(t,p,dx,dy,c)=>{const q=P(...p);return`<text x="${(q[0]+dx).toFixed(1)}" y="${(q[1]+dy).toFixed(1)}" font-size="13" font-weight="700" fill="${c}">${t}</text>`};
-   if(o.c)g+=T("1/8",[1,1,0],4,-8,C.c);if(o.f)g+=T("1/2",[.5,.5,0],-10,22,"#b88700");if(o.m)g+=T("1",[.5,.5,.5],9,-8,C.m);if(o.e)g+=T("1/4",[.5,1,0],-8,-9,C.e)}
-  return`<svg class="bsvg" viewBox="0 0 226 176" role="img" aria-label="${esc(o.alt||"Schéma d’une maille cubique")}" xmlns="http://www.w3.org/2000/svg" style="color:inherit">${g}</svg>`}
-const bioLeg=(c,f,m,e)=>`<p class="blg">${c?'<span><i style="background:#2b6fd6"></i>sommet : 1/8</span>':""}${e?'<span><i style="background:#2a9d5c"></i>milieu d’arête : 1/4</span>':""}${f?'<span><i style="background:#e0a800"></i>centre de face : 1/2</span>':""}${m?'<span><i style="background:#d6452b"></i>centre du cube : 1</span>':""}</p>`;
+  if(o.bond){const hd=(i,j,k)=>["0,0,1","0,.5,.5",".5,0,.5",".5,.5,1",".5,0,1","0,.5,1","0,0,.5"].includes(i+","+j+","+k),an=t=>t==="c"||t==="f",ct=t=>t==="m"||t==="e";
+   for(let x=0;x<V.length;x++)for(let y=x+1;y<V.length;y++){const A=V[x],B=V[y],d2=(A[0]-B[0])**2+(A[1]-B[1])**2+(A[2]-B[2])**2;let ok=false;
+    if(o.bond==="cc")ok=((A[3]==="m"&&B[3]==="c")||(B[3]==="m"&&A[3]==="c"));
+    else if(o.bond==="cfc")ok=((A[3]==="f"&&B[3]==="c")||(B[3]==="f"&&A[3]==="c"))&&Math.abs(d2-.5)<1e-6;
+    else if(o.bond==="ion")ok=((an(A[3])&&ct(B[3]))||(ct(A[3])&&an(B[3])))&&Math.abs(d2-.25)<1e-6;
+    if(!ok)continue;const p=P(A[0],A[1],A[2]),q=P(B[0],B[1],B[2]),h=hd(A[0],A[1],A[2])||hd(B[0],B[1],B[2]);
+    g+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#555" stroke-width="2"${h?' stroke-dasharray="3 3" opacity=".55"':""}/>`}}
+  const HID=["0,0,1","0,.5,.5",".5,0,.5",".5,.5,1",".5,0,1","0,.5,1","0,0,.5"];
+  g+=V.map(([i,j,k,t,r])=>{const p=P(i,j,k),h=HID.includes(i+","+j+","+k);return`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${C[t]}" stroke="#fff" stroke-width="1.2"${h?' opacity=".5"':""}/>`}).join("");
+  return`<svg class="bsvg" viewBox="0 0 196 164" role="img" aria-label="${esc(o.alt||"Schéma d’une maille cubique")}" xmlns="http://www.w3.org/2000/svg" style="color:inherit">${g}</svg>`}
+const bioLeg=(c,f,m,e)=>`<p class="blg">${c?'<span><i style="background:#2b6fd6"></i>sommet : ⅛</span>':""}${e?'<span><i style="background:#2a9d5c"></i>milieu d’arête : ¼</span>':""}${f?'<span><i style="background:#e0a800"></i>centre de face : ½</span>':""}${m?'<span><i style="background:#d6452b"></i>centre du cube : 1</span>':""}</p>`;
 function bioCell(kind){
   if(kind==="pro")return`<svg class="bsvg" viewBox="0 0 420 190" role="img" aria-label="Schéma d’une cellule procaryote (bactérie)" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" fill="none" stroke-width="1.2">
    <rect x="40" y="50" width="190" height="90" rx="45" fill="#d8f0d0" stroke-width="5" stroke="#6b8e4e"/><rect x="48" y="58" width="174" height="74" rx="37" fill="#f6f9e8" stroke="#2b6fd6" stroke-width="2.5"/>
@@ -12921,10 +12927,10 @@ const BIO_PAGES=[
   fsec("À retenir",`<ul><li>Cristal : organisation <b>ordonnée et régulière</b> ; amorphe (verre) : pas d’organisation.</li><li>La maille se définit par <b>le nombre d’éléments</b> et <b>leur position</b>.</li></ul>`,"fsw")},
 {g:"B",ic:"🧊",t:"Compter les atomes d’une maille",s:"mai",h:()=>fsec("Le principe : un atome partagé ne compte qu’en partie",
   `<table class="cj"><thead><tr><th>Position</th><th>Combien de mailles le partagent</th><th>Compte pour</th></tr></thead><tbody><tr><td>Sommet</td><td>8</td><td><b>1/8</b></td></tr><tr><td>Milieu d’une arête</td><td>4</td><td><b>1/4</b></td></tr><tr><td>Centre d’une face</td><td>2</td><td><b>1/2</b></td></tr><tr><td>Centre du cube</td><td>1</td><td><b>1</b></td></tr></tbody></table><div class="bform"><b>N = 8 × 1/8 (sommets) + 12 × 1/4 (arêtes) + 6 × 1/2 (faces) + 1 × 1 (centre)</b> — on ne garde que ce qui est présent.</div>`)+
-  fsec("Cubique simple (CS)",bioCube({c:1,lab:1,alt:"Maille cubique simple"})+bioLeg(1)+`<p>8 sommets : N = 8 × 1/8 = <b>1</b> atome.</p>`)+
-  fsec("Cubique centré (CC)",bioCube({c:1,m:1,lab:1,alt:"Maille cubique centrée"})+bioLeg(1,0,1)+`<p>N = 8 × 1/8 + 1 = 1 + 1 = <b>2</b> atomes.</p>`)+
-  fsec("Cubique à faces centrées (CFC)",bioCube({c:1,f:1,lab:1,alt:"Maille cubique à faces centrées"})+bioLeg(1,1)+`<p>N = 8 × 1/8 + 6 × 1/2 = 1 + 3 = <b>4</b> atomes. (C’est le comptage de ton cours sur la maille.)</p>`)+
-  fsec("Maille avec deux sortes d’éléments : NaCl et MgO",`<p>Il faut compter <b>chaque sorte séparément</b>.</p>`+bioCube({c:1,f:1,m:1,e:1,lab:1,alt:"Maille du périclase : ions aux sommets et centres de faces, ions au centre et milieux d’arêtes"})+bioLeg(1,1,1,1)+
+  fsec("Cubique simple (CS)",bioCube({c:1,alt:"Maille cubique simple"})+bioLeg(1)+`<p>8 sommets : N = 8 × 1/8 = <b>1</b> atome.</p>`)+
+  fsec("Cubique centré (CC)",bioCube({c:1,m:1,bond:"cc",alt:"Maille cubique centrée"})+bioLeg(1,0,1)+`<p>N = 8 × 1/8 + 1 = 1 + 1 = <b>2</b> atomes.</p>`)+
+  fsec("Cubique à faces centrées (CFC)",bioCube({c:1,f:1,bond:"cfc",alt:"Maille cubique à faces centrées"})+bioLeg(1,1)+`<p>N = 8 × 1/8 + 6 × 1/2 = 1 + 3 = <b>4</b> atomes. (C’est le comptage de ton cours sur la maille.)</p>`)+
+  fsec("Maille avec deux sortes d’éléments : NaCl et MgO",`<p>Il faut compter <b>chaque sorte séparément</b>.</p>`+bioCube({c:1,f:1,m:1,e:1,bond:"ion",alt:"Maille du périclase : ions aux sommets et centres de faces, ions au centre et milieux d’arêtes"})+bioLeg(1,1,1,1)+
    `<ul><li>Anions (sommets + centres de faces, structure CFC) : 8 × 1/8 + 6 × 1/2 = <b>4</b>.</li><li>Cations (centre + milieux des arêtes) : 1 + 12 × 1/4 = 1 + 3 = <b>4</b>.</li></ul><p>4 anions et 4 cations : rapport 1 : 1, ce qui correspond bien à la formule <b>MgO</b> (ou <b>NaCl</b>).</p><p class="sub">Sur le dessin, les sommets et centres de faces sont bleus et jaunes ; les atomes du centre et des arêtes sont rouge et vert.</p>`)+
   fsec("Méthode",`<ol><li>Repère les <b>positions</b> : sommets, arêtes, faces, centre.</li><li>Associe chaque position à sa <b>fraction</b> (1/8 · 1/4 · 1/2 · 1).</li><li><b>Multiplie</b> le nombre d’atomes à cette position par la fraction.</li><li><b>Additionne</b> et compare à la formule chimique.</li></ol>`)},
 {g:"B",ic:"⚖️",t:"Volume et masse volumique de la maille",s:"mu",h:()=>{
@@ -13009,12 +13015,12 @@ function bioGen(){const r=Math.random.bind(Math),pick=a=>a[Math.floor(r()*a.leng
  for(let i=0;i<4;i++){const U=pick([["µm",[1,2,5,10,20]],["nm",[50,100,200,500]],["mm",[1,2,5]]]),v=pick(U[1]),bar=pick([2,2.5,3,4,5]),k=pick([2,3,4,5,6]),obj=bar*k,ans=v*k,u=U[0];
   const ds=uniq([v*obj,v/k,ans*10,ans/10,ans+v].filter(x=>fm(x)!==fm(ans)).map(x=>fm(x)+bioNB+u),3);
   out.push({k:"qcm",q:{id:"sv-g-ech-"+(i+1),q:`Sur le document, la barre d’échelle mesure ${bioN(bar)} cm et représente ${bioN(v)}${bioNB}${u}. L’objet mesure ${bioN(obj)} cm. Quelle est sa taille réelle ?`,a:fm(ans)+bioNB+u,d:ds,e:`${bioN(obj)} × ${bioN(v)} ÷ ${bioN(bar)} = ${fm(ans)} ${u}.`,p:1,sv:"ech",cl:"SVT · Calcul d’échelle",svg:bioScale(bar,obj,v,u,"objet")}})}
- const T=[["cubique simple",{c:1},1,"8 sommets × 1/8"],["cubique centrée",{c:1,m:1},2,"8 × 1/8 + 1"],["cubique à faces centrées",{c:1,f:1},4,"8 × 1/8 + 6 × 1/2"],["avec des atomes seulement au milieu des 12 arêtes",{e:1},3,"12 × 1/4"],["avec des atomes au centre et au milieu des 12 arêtes",{m:1,e:1},4,"1 + 12 × 1/4"]];
+ const T=[["cubique simple",{c:1},1,"8 sommets × 1/8"],["cubique centrée",{c:1,m:1,bond:"cc"},2,"8 × 1/8 + 1"],["cubique à faces centrées",{c:1,f:1,bond:"cfc"},4,"8 × 1/8 + 6 × 1/2"],["avec des atomes seulement au milieu des 12 arêtes",{e:1},3,"12 × 1/4"],["avec des atomes au centre et au milieu des 12 arêtes",{m:1,e:1},4,"1 + 12 × 1/4"]];
  for(let i=0;i<5;i++){const t=T[i],n=t[2],naive=(t[1].c?8:0)+(t[1].f?6:0)+(t[1].m?1:0)+(t[1].e?12:0),ds=uniq([naive,n+1,n*2,n+2,8,n-1].filter(x=>x!==n&&x>0).map(String),3);
-  out.push({k:"qcm",q:{id:"sv-g-mai-"+(i+1),q:`Combien d’atomes contient une maille ${t[0]} (schéma ci-dessous) ?`,a:String(n),d:ds,e:`N = ${t[3]} = ${n}.`,p:4,sv:"mai",cl:"SVT · La maille : compter",svg:bioCube({...t[1],lab:1,alt:"Maille "+t[0]})+bioLeg(t[1].c,t[1].f,t[1].m,t[1].e)}})}
+  out.push({k:"qcm",q:{id:"sv-g-mai-"+(i+1),q:`Combien d’atomes contient une maille ${t[0]} (schéma ci-dessous) ?`,a:String(n),d:ds,e:`N = ${t[3]} = ${n}.`,p:4,sv:"mai",cl:"SVT · La maille : compter",svg:bioCube({...t[1],alt:"Maille "+t[0]})+bioLeg(t[1].c,t[1].f,t[1].m,t[1].e)}})}
  for(let i=0;i<4;i++){const a=pick([.2,.25,.3,.35,.4,.45,.5,.6]),V=Math.pow(a*1e-9,3),A=bioSci(V,2)+bioNB+"m³",ds=uniq([bioSci(V*1000,2),bioSci(V/1000,2),bioSci(3*a*1e-9,2)].map(x=>x+bioNB+"m³"),3);
   out.push({k:"qcm",q:{id:"sv-g-v-"+(i+1),q:`Une maille cubique a une arête a = ${bioN(a)}${bioNB}nm. Quel est son volume V = a³ ?`,a:A,d:ds,e:`a = ${bioN(a)} nm = ${bioSci(a*1e-9,2)} m, donc V = a³ = ${A}. (Astuce : 1 nm³ = 10⁻²⁷ m³ ; ${bioN(a)}³ = ${bioN(+(a*a*a).toFixed(6))} nm³.)`,p:5,sv:"mu",cl:"SVT · Volume et masse volumique"}})}
- const S=[["cubique simple",{c:1},1],["cubique centrée",{c:1,m:1},2],["cubique à faces centrées",{c:1,f:1},4]];
+ const S=[["cubique simple",{c:1},1],["cubique centrée",{c:1,m:1,bond:"cc"},2],["cubique à faces centrées",{c:1,f:1,bond:"cfc"},4]];
  for(let i=0;i<5;i++){const s=pick(S),a=pick([.3,.35,.4,.45,.5]),m=pick([3,4,5,6])*1e-26,mu=bioMu(s[2],m,a*1e-9),A=bioSci(mu,2)+bioNB+"kg·m⁻³",
    ds=uniq([mu/s[2],mu*s[2],mu*1000,mu/1000,mu*2,mu/2].map(x=>bioSci(x,2)+bioNB+"kg·m⁻³").filter(x=>x!==A),3);
   out.push({k:"qcm",q:{id:"sv-g-mu-"+(i+1),q:`Un élément fictif de masse atomique ${bioSci(m,1)}${bioNB}kg cristallise dans une maille ${s[0]} d’arête a = ${bioN(a)}${bioNB}nm. Quelle est sa masse volumique ?`,a:A,d:ds,e:`N = ${s[2]} ; m = ${s[2]} × ${bioSci(m,1)} = ${bioSci(s[2]*m,2)} kg ; V = (${bioSci(a*1e-9,2)})³ = ${bioSci(Math.pow(a*1e-9,3),2)} m³ ; μ = m ÷ V = ${A}.`,p:5,sv:"mu",cl:"SVT · Volume et masse volumique",svg:bioCube({...s[1],alt:"Maille "+s[0]})}})}
