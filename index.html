@@ -1491,8 +1491,9 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.16";
+const VERSION="v10.17";
 const CHANGELOG=[
+["v10.17", "Accueil : « Mathématiques » devient « Jongler avec les automatismes » (parcours, automatismes, sujet type, fiches, progression). Le bouton « Spécialité » est ouvert : il contient « Mathématiques », avec les chapitres (second degré, probabilités, dérivées). Administration : onglets Géographie et SVT, et ces matières dans la fiche de chaque joueur. Suggestions : la réponse de l’administrateur fonctionne (script Supabase v10.17) et affiche un message clair en cas de refus."],
 ["v10.16", "Géographie : l’espace est simplifié en deux sections, « Cours » et « S’entraîner » (tu choisis les parties, le nombre de questions, le temps et le mélange, comme dans les langues). Nouvelle matière « Devenir un biologiste averti » (SVT) : théorie cellulaire avec schémas (procaryote, eucaryote), calcul d’une taille avec une échelle, roches et refroidissement des cristaux, maille et comptage des atomes (1/8, 1/4, 1/2), volume et masse volumique, problème type du périclase, QCM avec schémas, et ligue SVT. Mathématiques : mode « Sujet type » inspiré de la feuille d’automatismes. Français : fiche méthode du commentaire de théâtre et QCM associés."],
 ["v10.15", "Ligues : réparation de l’envoi des points (les révisions d’erreurs bloquaient l’envoi de l’anglais et de l’allemand). Les points des 40 derniers jours sont renvoyés automatiquement, et un message s’affiche dans la ligue si l’envoi échoue."], ["v10.14", "Nouvelle matière « Devenir un géographe aguerri » : cours sur la fiche méthode du croquis (règles, erreurs, figurés de surface, ponctuels et linéaires, couleurs, hiérarchie), cours sur le regard critique d’une carte (date, source, échelle, indicateurs, représentation) avec l’analyse des cinq cartes du diaporama, 45 questions de QCM, Quiz de la semaine (10 questions) qui renvoie à l’espace Géographie, points pour la ligue Géographie."], ["v10.13", "Taux de variation : h reste dans la formule (on calcule f(a + h), puis f(a + h) − f(a), puis on simplifie), comme dans ton cours."], ["v10.12", "Dérivation : le taux de variation s’écrit avec la formule en h, sans la notation r(h)."], ["v10.11", "Vraies barres de fraction dans les chapitres de maths et le quiz des dérivées (1/x, −b/a, P(A ∩ B) / P(A)…)."], ["v10.10", "Audit : sécurité (données reçues du serveur vérifiées, sauvegarde des chapitres filtrée), affichage sur petits écrans (boutons de navigation, titres des cases, étiquettes de page), écritures des corrections de maths (1x, + 0, signes doubles), mot « ouvrage » à la place de « livre »."], ["v10.9", "Mathématiques : trois chapitres complets, tous les niveaux ouverts. Chapitre 1 « Fonction polynôme du second degré » (8 niveaux), chapitre 2 « Probabilités » (8 niveaux, avec un atelier pour dessiner des arbres pondérés), chapitre 3 « Dérivation » (7 niveaux). Chaque niveau : cours, exemple, test, exercices d’application variés, éval blanche notée sur 20 (60 % pour valider). Fiches de révision avec accès direct au niveau, banque de trois évals différentes par notion, clavier de symboles. Les exercices sont tirés au hasard et leurs réponses sont vérifiées avec tolérance (fractions, décimaux, formes équivalentes). Correction du retour du quiz DNL."],
 ["v10.8", "Mathématiques : l’accueil devient une liste de chapitres (1 « Fonction polynôme du second degré » et 2 « Probabilités » indisponibles, 3 « Dérivées » ouvert) ; la préparation du bac est dans sa propre case. Chapitre 3 : le tableau des dérivées usuelles de ton cours, exercice à cases manquantes (3 niveaux), relier (3 modes), tableau blanc avec barre de symboles mathématiques (ℝ, √, ², ⁿ, ∞…), progression par colonne. Quiz de la semaine : les dérivées (10 questions tirées du tableau, différentes chaque semaine) ; le quiz DNL reste dans l’onglet DNL SES. Langues : chaque erreur corrigée en révision rapporte 0,5 point, ajouté aux points et aux statistiques (mode Révision)."],
@@ -8147,7 +8148,7 @@ const mtLeave=()=>{clearInterval(MTT);MTT=null;MTQ=null};
 /* --- accueil Mathématiques --- */
 function mtHubBac(){mtLoad();mtLeave();
   const tot=Object.values(MTS.n).reduce((a,s)=>a+s.tot,0);
-  pgOpen({title:"M’entraîner pour le bac de mathématiques",tag:"Mathématiques · "+TRK[MTK].t.toLowerCase(),sub:"Épreuve anticipée de première · sans calculatrice",backLabel:"Mathématiques",onBack:mtHub,mt:"hub",
+  pgOpen({title:"Jongler avec les automatismes",tag:"Mathématiques · "+TRK[MTK].t.toLowerCase(),sub:"Épreuve anticipée de première · sans calculatrice",backLabel:"Accueil",mt:"hub",
    html:`<h3 class="fgh">Ton parcours</h3><div class="seg lg mtk" role="group" aria-label="Parcours">${["sans","spe"].map(k=>`<button type="button" class="${MTK===k?"on":""}" data-mt="trk" data-v="${k}">${TRK[k].ic} ${TRK[k].t}</button>`).join("")}</div><p class="sub" style="margin:0 0 12px">${MTK==="sans"?"Tu ne suis pas la spécialité mathématiques : seuls les thèmes de l’épreuve sans spécialité sont proposés (automatismes, probabilités, suites).":"Tu suis la spécialité mathématiques : les thèmes de l’épreuve sans spécialité, plus second degré, dérivation, exponentielle, vecteurs et trigonométrie."}</p><div class="mtg"><button type="button" class="tile big" data-mt="launch"><span class="ic">🧮</span><b>Automatismes</b><small>Questions courtes, avec ou sans QCM</small></button>
    <button type="button" class="tile" data-mt="fiches"><span class="ic">📖</span><b>Fiches</b><small>Méthode et exemples pour chaque notion</small></button>
    <button type="button" class="tile" data-mt="prog"><span class="ic">📊</span><b>Ma progression</b><small>${tot?tot+" question"+(tot>1?"s":"")+" traitée"+(tot>1?"s":""):"Par notion"}</small></button></div>
@@ -8158,9 +8159,9 @@ function mtLaunch(){mtLoad();mtLeave();
   MTC.sel=MTC.sel.filter(id=>mtAll().some(x=>x.id===id));
   const grp=(g,t,sub)=>`<h3 class="fgh">${t}</h3><p class="sub" style="margin:0 0 6px">${sub}</p><div class="mtn">${mtGrp(g==="A"?1:2).map(x=>{const p=mtPct(x.id);return `<label class="mtc"><input type="checkbox" data-mt="nt" value="${x.id}" ${MTC.sel.includes(x.id)?"checked":""}><span class="mti" aria-hidden="true">${x.ic}</span><span class="mtt">${esc(x.t)}</span>${p===null?"":`<small>${p} %</small>`}</label>`}).join("")}</div>`;
   const seg=(k,vals,cur)=>`<div class="seg mts" role="group">${vals.map(v=>`<button type="button" class="${cur===v[0]?"on":""}" data-mt="${k}" data-v="${v[0]}">${v[1]}</button>`).join("")}</div>`;
-  pgOpen({title:"Automatismes",tag:"Mathématiques",sub:"Choisis les notions à travailler, le mode et le nombre de questions.",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"launch",
+  pgOpen({title:"Automatismes",tag:"Mathématiques",sub:"Choisis les notions à travailler, le mode et le nombre de questions.",backLabel:"Automatismes",onBack:mtHubBac,mt:"launch",
    html:`<div class="mtbar"><button type="button" class="small" data-mt="all">Tout cocher</button><button type="button" class="small" data-mt="none">Tout décocher</button><button type="button" class="small" data-mt="p1">Automatismes seulement</button></div>
-   <p class="sub" style="margin:0 0 8px"><b>${TRK[MTK].ic} ${TRK[MTK].t}</b> (tu peux changer de parcours dans l’accueil Mathématiques).</p>${grp("A","Partie 1 · automatismes","Les notions de la première partie du sujet (6 points, QCM).")}
+   <p class="sub" style="margin:0 0 8px"><b>${TRK[MTK].ic} ${TRK[MTK].t}</b> (tu peux changer de parcours dans l’accueil « Jongler avec les automatismes »).</p>${grp("A","Partie 1 · automatismes","Les notions de la première partie du sujet (6 points, QCM).")}
    ${grp("B",TRK[MTK].s2,TRK[MTK].d2)}
    <h3 class="fgh">Mode de réponse</h3>${seg("mode",[["qcm","Avec QCM"],["free","Sans QCM"]],MTC.qcm?"qcm":"free")}
    <p class="sub" style="margin:6px 0 0">« Sans QCM » : tu écris la réponse, comme à l’épreuve. Fractions : 3/4 · racines : √ ou racine( ) · puissances : ^ ou ².</p>
@@ -8209,7 +8210,7 @@ function mtEnd(){const Q=MTQ;if(!Q)return;clearInterval(MTT);MTT=null;mtLoad();Q
   MTS.h.push({t:Date.now(),ok:Q.ok,n});MTS.h=MTS.h.slice(-40);mtSaveS();
   const bad=Q.qs.filter((q,i)=>Q.res[i]&&!Q.res[i].ok);const pc=Math.round(100*Q.ok/n);
   const verdict=pc===100?"Sans faute !":pc>=80?"Très bien.":pc>=60?"Bien, continue.":"À retravailler : relis les fiches puis recommence.";
-  pgOpen({title:"Résultat",tag:"Automatismes",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"end",
+  pgOpen({title:"Résultat",tag:"Automatismes",backLabel:"Automatismes",onBack:mtHubBac,mt:"end",
    html:`<div class="mtscore"><b>${Q.ok} / ${n}</b><span>${pc} %</span></div><p class="sub" style="text-align:center">${verdict}</p>
    <h3 class="fgh">Par notion</h3><div class="mtrs">${Object.keys(by).map(id=>{const b=by[id],nt=mtNT(id);return `<div class="mtr"><span>${nt.ic} ${esc(nt.t)}</span><b class="${b.ok===b.tot?"gd":b.ok===0?"bd":""}">${b.ok} / ${b.tot}</b><button type="button" class="link" data-mt="fich" data-n="${id}">Fiche</button></div>`}).join("")}</div>`,
    actions:`${bad.length?`<button type="button" class="main" data-mt="redo">Refaire les ${bad.length} question${bad.length>1?"s":""} ratée${bad.length>1?"s":""}</button>`:""}<button type="button" ${bad.length?"":'class="main"'} data-mt="again">Nouvelle série</button>`});
@@ -8219,7 +8220,7 @@ function mtEnd(){const Q=MTQ;if(!Q)return;clearInterval(MTT);MTT=null;mtLoad();Q
 function mtProg(){mtLoad();mtLeave();
   const h=MTS.h.slice(-8).reverse();
   const row=x=>{const s=MTS.n[x.id],p=mtPct(x.id);return `<div class="mtp"><span>${x.ic} ${esc(x.t)}</span><div class="ldbar" aria-hidden="true"><span style="display:block;height:100%;width:${p||0}%;background:${p===null?"transparent":p>=80?"var(--ok)":p>=50?"#e0a100":"var(--ko)"}"></span></div><b>${p===null?"—":p+" %"}</b><small>${s?s.ok+" / "+s.tot:"jamais travaillé"}</small></div>`};
-  pgOpen({title:"Ma progression",tag:"Mathématiques",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"prog",
+  pgOpen({title:"Ma progression",tag:"Mathématiques",backLabel:"Automatismes",onBack:mtHubBac,mt:"prog",
    html:`<h3 class="fgh">Partie 1 · automatismes</h3>${mtGrp(1).map(row).join("")}<h3 class="fgh">${TRK[MTK].s2}</h3>${mtGrp(2).map(row).join("")}
    ${h.length?`<h3 class="fgh">Dernières séries</h3><div class="mtrs">${h.map(x=>`<div class="mtr"><span>${new Date(x.t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</span><b>${x.ok} / ${x.n}</b></div>`).join("")}</div>`:""}
    <p class="sub">Les pourcentages comptent toutes tes réponses depuis le début. En dessous de 50 %, relis la fiche de la notion.</p>`,
@@ -8228,7 +8229,7 @@ function mtProg(){mtLoad();mtLeave();
 /* --- fiches --- */
 function mtFiches(){mtLoad();mtLeave();
   const grp=(g,t)=>`<h3 class="fgh">${t}</h3><div class="fcl">${mtAll().map((x,i)=>({x,i})).filter(o=>mtGrp(g==="A"?1:2).includes(o.x)).map(({x,i})=>`<button type="button" class="fcc" data-mt="fiche" data-i="${i}"><span class="fci" aria-hidden="true">${x.ic}</span><span class="fct"><b>${esc(x.t)}</b><small>${MATH.FICHE[x.id].r.length} points · ${MATH.EX[x.id].length} exemples</small></span><span class="fcg" aria-hidden="true">›</span></button>`).join("")}</div>`;
-  pgOpen({title:"Fiches de maths",tag:"Mathématiques",sub:"À retenir, exemples corrigés et pièges, notion par notion.",backLabel:"Préparer le bac",onBack:mtHubBac,mt:"fiches",html:grp("A","Partie 1 · automatismes")+grp("B",TRK[MTK].s2)})}
+  pgOpen({title:"Fiches de maths",tag:"Mathématiques",sub:"À retenir, exemples corrigés et pièges, notion par notion.",backLabel:"Automatismes",onBack:mtHubBac,mt:"fiches",html:grp("A","Partie 1 · automatismes")+grp("B",TRK[MTK].s2)})}
 function mtFicheId(id){mtLoad();if(!mtAll().some(x=>x.id===id)){MTK=MTK==="sans"?"spe":"sans";try{localStorage.setItem(MT_TK,MTK)}catch(e){}}mtFiche(mtAll().findIndex(x=>x.id===id))}
 function mtFiche(i){const L=mtAll();if(i<0||i>=L.length)return;const x=L[i],F=MATH.FICHE[x.id];
   const ex=MATH.EX[x.id].map(([g,P],k)=>{const q=MATH.make(g,MATH.rng(1),P);return `<div class="mex"><h4>Exemple ${k+1}</h4><div class="mtq">${q.qf||q.q}</div><p class="mans"><b>Réponse :</b> ${q.a.h}</p><p class="mmet">${q.s}</p></div>`}).join("");
@@ -8317,7 +8318,7 @@ const HM_TILES=()=>{const L=!!USER;
   let dn=0;try{dn=typeof agDueCount==="function"?agDueCount():0}catch(e){}
   return [
    L?T('data-a="fr"',"📝","M’entraîner pour le bac de français","Oral · écrit · analyses linéaires · méthodes","c-fr"):lock("📝","M’entraîner pour le bac de français","Oral · écrit","c-fr"),
-   L?T('data-mt="hub"',"🧮","Mathématiques","Chapitres · dérivées · probabilités · bac","c-ma"):lock("🧮","Mathématiques","Chapitres · bac","c-ma"),
+   L?T('data-mt="hub"',"🧮","Jongler avec les automatismes","Questions courtes · sujet type · fiches","c-ma"):lock("🧮","Jongler avec les automatismes","Questions courtes · fiches","c-ma"),
    T('data-a="tile" data-t="langs"',"🌍","Maîtriser les langues vivantes","Allemand · anglais · espagnol","c-la"),
    L?T('data-a="hist"',"🏛️","Devenir infaillible en histoire","Frise · cours · méthodes · QCM","c-hi"):lock("🏛️","Devenir infaillible en histoire","Frise · cours","c-hi"),
    L?T('data-geo="hub"',"🗺️","Devenir un géographe aguerri","Croquis · figurés · regard critique · QCM","c-ge"):lock("🗺️","Devenir un géographe aguerri","Croquis · figurés","c-ge"),
@@ -8325,7 +8326,7 @@ const HM_TILES=()=>{const L=!!USER;
    L?T('data-ag="open"',"📅","Programmer mes séances de révision","Agenda et programme de révision"+(dn?" · "+dn+" 📌":""),"c-ag"):`<button type="button" class="ht9 lk agl c-ag" data-a="guest-lock"><span class="hi9" aria-hidden="true">📅</span><span class="ht9t"><b>Programmer mes séances de révision</b><small>Agenda 🔒</small></span></button>`,
    T('data-a="tile" data-t="lig"',"🏆","Ligues","Classements de la semaine et du mois","c-li"),
    T('data-a="tile" data-t="set"',"⚙️","Paramètres","Compte · apparence · ligues · suggestions","c-se"),
-   `<button type="button" class="ht9 soon c-sp" disabled aria-disabled="true"><span class="hi9" aria-hidden="true">⭐</span><span class="ht9t"><b>Spécialité</b><small>À venir</small></span></button>`].join("")};
+   L?T('data-sp="hub"',"⭐","Spécialité","Mathématiques · chapitres","c-sp"):lock("⭐","Spécialité","Mathématiques","c-sp")].join("")};
 (()=>{const m=menu;menu=function(){const r=m.apply(this,arguments);try{
   const bx=$("mBox");if(!bx)return r;const nav=bx.querySelector(".homenav");if(!nav)return r;
   const grid=document.createElement("div");grid.className="hgrid9";grid.innerHTML=HM_TILES();
@@ -8335,7 +8336,7 @@ const HM_TILES=()=>{const L=!!USER;
   const t=bx.querySelector(".hacc");if(t)t.textContent="Accueil";
   if(typeof nwDraw==="function")nwDraw()}catch(e){console.error(e)}return r}})();
 (()=>{const s=show;show=function(id){const r=s.apply(this,arguments);document.body.classList.toggle("homew",id==="menu"||id==="ff");return r}})();
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-mt="hub"]');if(b&&!b.closest("#pg"))mtHub()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-mt="hub"]');if(b&&!b.closest("#pg"))mtHubBac()});
 
 /* ===== Histoire (v8.1) : la frise « La Révolution française » sur un globe ===== */
 const HPART={
@@ -10161,13 +10162,13 @@ hisHub=function(){show("hh");HV.run=false;
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-hi="rev"]');if(!b)return;e.stopImmediatePropagation();const z=hiRev();if(z.length)hqStart(Math.min(10,Math.max(5,z.length*2)),null,z,"À revoir")},true);
 
 /* ===== v9.9 : Agenda — une séance programmée mène directement à la page à réviser ===== */
-PL_TASKS.mat=["Automatismes : une série de 10 questions (Mathématiques → Automatismes)","Relire une fiche de maths puis refaire ses exemples (Mathématiques → Fiches)","Automatismes sans calculatrice : refais la notion où tu as le moins réussi (Mathématiques → Ma progression)"];
+PL_TASKS.mat=["Automatismes : une série de 10 questions (Jongler avec les automatismes → Automatismes)","Relire une fiche de maths puis refaire ses exemples (Jongler avec les automatismes → Fiches)","Automatismes sans calculatrice : refais la notion où tu as le moins réussi (Jongler avec les automatismes → Ma progression)"];
 function agTaskGo(e){
   const t=(e.t||"").toLowerCase(),m=e.m;
   const lang=l=>{LANG=l;hub()};
   const nm=(re)=>re.test(t);
   if(e.fin||nm(/^révision finale/)){
-    if(m==="his")return()=>hisHub();if(m==="fra")return()=>frHub();if(m==="mat")return()=>mtHub();
+    if(m==="his")return()=>hisHub();if(m==="fra")return()=>frHub();if(m==="mat")return()=>mtHubBac();
     if(m==="ang")return()=>lang("en");if(m==="esp")return()=>lang("es");if(m==="all")return()=>lang("de");return null}
   if(m==="all"||m==="ang"||m==="esp"){const l=m==="ang"?"en":m==="esp"?"es":"de";
     if(nm(/^fiches/))return()=>{lang("de");fichesOpen()};
@@ -13154,5 +13155,58 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 (()=>{const f=frHub;frHub=function(){f.apply(this,arguments);try{const g=$("ffGrid");if(!g||g.querySelector('[data-fr="mpage"][data-g="ecrit"][data-k="'+THEA_IDX+'"]'))return;
   const b=g.querySelector('[data-fr="mpage"][data-g="ecrit"][data-k="1"]');
   if(b)b.insertAdjacentHTML("afterend",`<button class="ht" data-fr="mpage" data-g="ecrit" data-k="${THEA_IDX}"><span class="hti" aria-hidden="true">🎭</span><b>Le commentaire de théâtre</b><small>Vocabulaire, figures, procédés, registres, plan</small></button><button class="ht" data-th="qcm"><span class="hti" aria-hidden="true">🎯</span><b>QCM de théâtre</b><small>${THEA_Q.length} questions · parties, nombre et temps au choix</small></button>`)}catch(e){console.error(e)}}})();
+
+/* ===== v10.17 : Maths = automatismes ; Spécialité > Mathématiques = chapitres ; admin toutes matières ; réponses aux suggestions ===== */
+mtHub=function(){mtLoad();mtLeave();
+ pgOpen({title:"Mathématiques",tag:"Spécialité",sub:"Les chapitres de ton cours de spécialité : fiches, niveaux et évals blanches.",backLabel:"Spécialité",onBack:()=>spHub(),mt:"hub0",
+  html:`<h3 class="fgh">Chapitres</h3><div class="mtg">${mxHubTiles()}</div><p class="sub" id="drMsg" role="status"></p>`})};
+function spHub(){
+ pgOpen({title:"Spécialité",tag:"Accueil",sub:"Tes cours de spécialité.",backLabel:"Accueil",mt:"sp",
+  html:`<div class="mtg"><button type="button" class="tile big" data-sp="maths"><span class="ic" aria-hidden="true">📐</span><b>Mathématiques</b><small>Chapitres · second degré · probabilités · dérivées</small></button></div>`})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sp]");if(!b)return;
+ if(b.dataset.sp==="hub"&&!b.closest("#pg"))spHub();else if(b.dataset.sp==="maths")mtHub()});
+/* ----- administration : Géographie, SVT ----- */
+ADT.splice(ADT.findIndex(x=>x[0]==="hi")+1,0,["ge","Géographie"],["sv","SVT"]);
+const _admO=admOpen;
+admOpen=async function(t){
+  await _admO.apply(this,arguments);
+  try{
+    if(AT==="ge"||AT==="sv"){await admSaves();admRender()}
+    if(AT==="sug"&&!SGE&&sb){const sg=await sb.from("suggestions").select("id,user_id,body,created_at,done,reply,replied_at").order("created_at",{ascending:false}).limit(100);
+      if(!sg.error){SG=sg.data||[];admRender()}}
+  }catch(e){}};
+const _admR=admRender;
+admRender=function(){
+  if(AT==="ge"||AT==="sv"){const A=AVS;if(!A){$("adList").innerHTML='<p class="sub">Chargement…</p>';return}
+    if(A.err){$("adList").innerHTML='<p class="sub">Données indisponibles.</p>';return}
+    const k=AT,N=k==="ge"?(typeof GEO_PAGES!=="undefined"?GEO_PAGES.length:0):(typeof BIO_PAGES!=="undefined"?BIO_PAGES.length:0),L=[];
+    A.d.forEach(s=>{const u=AU.find(x=>x.id===s.user_id);if(!u||!u.pseudo)return;const d=s.data&&typeof s.data==="object"?s.data:{},G=d[k];if(!G||typeof G!=="object")return;
+      const rd=G.read&&typeof G.read==="object"?Object.keys(G.read).length:0,g=+G.games||0,p=+G.pts||0;
+      if(rd||g||p)L.push({u,at:s.updated_at,k:g+rd,h:`${rd} / ${N} page${rd>1?"s":""} lue${rd>1?"s":""} · ${g} partie${g>1?"s":""} · ${admN(p)} pts · meilleur score ${admN(G.best)}`})});
+    L.sort((a,b)=>b.k-a.k);const nm=k==="ge"?"Géographie":"SVT";
+    $("adList").innerHTML=`<p class="sub">${nm} : ${L.length} compte${L.length>1?"s":""} actif${L.length>1?"s":""}. Triés par activité.</p>`+(L.length?L.map(x=>`<div class="lr adsb"><span class="pn"><b>${esc(x.u.pseudo)}</b><br><small>${x.h}</small></span><small>${fd(x.at)}</small></div>`).join(""):'<p class="sub">Personne n’a encore de données dans cette matière.</p>');return}
+  return _admR.apply(this,arguments)};
+/* ----- fiche joueur : Géographie, SVT, théâtre ----- */
+const _accO=accOpen;
+accOpen=async function(id){
+  await _accO.apply(this,arguments);
+  try{const A=await admSaves(),row=A.d.find(s=>s.user_id===id),d=row&&row.data&&typeof row.data==="object"?row.data:{},box=document.querySelector("#acBox .adcs");if(!box)return;
+    const card=(t,s)=>`<div class="stat adc"><b>${t}</b><small>${s}</small></div>`;let h="";
+    [["ge","Géographie",typeof GEO_PAGES!=="undefined"?GEO_PAGES.length:0],["sv","SVT",typeof BIO_PAGES!=="undefined"?BIO_PAGES.length:0]].forEach(a=>{const G=d[a[0]];if(!G||typeof G!=="object")return;
+      const rd=G.read&&typeof G.read==="object"?Object.keys(G.read).length:0;h+=card(rd+" / "+a[2],a[1]+" · pages lues · "+(+G.games||0)+" partie(s) · "+admN(G.pts)+" pts")});
+    const F=d.fr;if(F&&F.q&&typeof F.q==="object"){let ok=0,t=0;Object.keys(F.q).forEach(k=>{if(/^th-/.test(k)){const q=F.q[k];if(q){ok+=+q.ok||0;t+=(+q.ok||0)+(+q.ko||0)}}});if(t)h+=card(Math.round(100*ok/t)+" %","Théâtre · QCM ("+t+")")}
+    if(h)box.insertAdjacentHTML("beforeend",h)}catch(e){}};
+/* ----- suggestions : réponse de l’administrateur, avec message d’erreur explicite ----- */
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-x="sgrep"]');if(!b)return;
+  e.stopImmediatePropagation();
+  const id=b.dataset.id,t=document.getElementById("sr_"+id),txt=t?t.value.trim():"";
+  const msg=m=>{let s=b.parentNode.querySelector(".sgmsg");if(!s){s=document.createElement("small");s.className="sgmsg";s.setAttribute("role","status");s.style.cssText="display:block;margin-top:4px";b.parentNode.appendChild(s)}s.textContent=m};
+  if(!sb){msg("Connexion à la base indisponible.");return}
+  if(!txt){msg("Écris d’abord une réponse.");return}
+  b.disabled=true;msg("Envoi…");
+  try{const r=await sb.from("suggestions").update({reply:txt.slice(0,500),replied_at:new Date().toISOString(),done:true}).eq("id",id).select("id");
+    if(r.error){b.disabled=false;msg("Échec : "+(r.error.message||"erreur")+" — lance le script « supabase-maj-v10-17.sql » dans Supabase.");return}
+    if(!r.data||!r.data.length){b.disabled=false;msg("Refusé par la base (aucune ligne modifiée) : ton compte n’est pas reconnu comme administrateur. Lance « supabase-maj-v10-17.sql ».");return}
+    admOpen("sug")}catch(x){b.disabled=false;msg("Échec réseau : réessaie.")}},true);
 
 </script></body></html>
