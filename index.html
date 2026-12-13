@@ -1309,6 +1309,8 @@ body.hisfull main::before{display:none}
 .blg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:2px 0 8px}.blg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .c-sv{border-left:8px solid #2f9e44}
 .fsh2{margin:12px 0 4px;font-size:16px}
+
+@media (max-width:600px){table.ttde{font-size:11px}table.ttde th,table.ttde td{padding:4px 3px}}
 </style></head>
 <body><div id="ld" role="status" aria-live="polite"><div class="ldi"><svg viewBox="-50 -50 100 100" aria-hidden="true" style="color:var(--ink)"><clipPath id="ldc"><circle r="44"/></clipPath><circle r="46" fill="#62bdf8" stroke="currentColor" stroke-width="3"/><g clip-path="url(#ldc)" stroke="#fff" stroke-width="7" fill="none"><path d="M-28,47 L-4,-48"/><path d="M28,47 L4,-48"/></g></svg><b>L’école des élèves</b><div class="ldbar"><i id="ldb"></i></div><em id="ldp">0 %</em></div></div>
 <script>(function(){var t=8,v=0,el=document.getElementById("ld"),b=document.getElementById("ldb"),p=document.getElementById("ldp");window.ldSet=function(x){if(x>t)t=x};
@@ -1322,8 +1324,8 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 <section id="weeks" class="hide">
 <div class="tb"><button class="small" data-a="menu">Retour</button></div>
 <h2>Deutsch</h2>
-<p class="sub">Choisis une semaine. Pour en réviser plusieurs, active « Mélanger », puis touche les semaines ou glisse le doigt dessus. Les verbes sont tirés au hasard dans la sélection.</p>
-<div class="weeks" id="wGrid"></div><div class="seg"><button id="wkMix" data-a="wk-mix" aria-pressed="false">🔀 Mélanger plusieurs semaines</button><button class="mixonly" data-a="wk-all">Toutes</button><button class="mixonly" data-a="wk-none">Effacer</button></div>
+<p class="sub">Choisis une semaine. Pour en réviser plusieurs, active « Mélanger », puis touche les semaines ou glisse le doigt dessus. Les verbes sont tirés au hasard dans la sélection. « Feuille 1 » sélectionne les semaines 1 à 11 et « Feuille 2 » les semaines 11 à 22 : la semaine 11 réunit la fin de la première feuille et le début de la seconde.</p>
+<div class="weeks" id="wGrid"></div><div class="seg"><button id="wkMix" data-a="wk-mix" aria-pressed="false">🔀 Mélanger plusieurs semaines</button><button class="mixonly" data-a="wk-all">Toutes</button><button class="mixonly" data-a="wk-none">Effacer</button><button data-a="wk-s1">Feuille 1</button><button data-a="wk-s2">Feuille 2</button></div>
 <p id="wInfo" class="sub"></p>
 <div class="acts" style="max-width:560px"><button class="main" id="bGo">Commencer</button></div>
 </section>
@@ -1491,8 +1493,9 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.17";
+const VERSION="v10.18";
 const CHANGELOG=[
+["v10.18", "Allemand : la deuxième feuille de verbes irréguliers (56 verbes, de « messen » à « zwingen »), soit 109 verbes en tout. Les semaines passent à 22 (semaine 11 : fin de la feuille 1 et début de la feuille 2), avec les boutons « Feuille 1 » et « Feuille 2 » pour les mélanger. Le présent (du / er) est donné pour tous les verbes. Tableau : onglets Feuille 1, Feuille 2, A → Z, Par semaine et Par spécificité, tous mis à jour. Évaluation et Memory : une traduction partagée par deux verbes (tirer, couler, voler) n’est plus donnée comme seul indice. Classement, administration, recherche et agenda tiennent compte des 109 verbes."],
 ["v10.17", "Accueil : « Mathématiques » devient « Jongler avec les automatismes » (parcours, automatismes, sujet type, fiches, progression). Le bouton « Spécialité » est ouvert : il contient « Mathématiques », avec les chapitres (second degré, probabilités, dérivées). Administration : onglets Géographie et SVT, et ces matières dans la fiche de chaque joueur. Suggestions : la réponse de l’administrateur fonctionne (script Supabase v10.17) et affiche un message clair en cas de refus."],
 ["v10.16", "Géographie : l’espace est simplifié en deux sections, « Cours » et « S’entraîner » (tu choisis les parties, le nombre de questions, le temps et le mélange, comme dans les langues). Nouvelle matière « Devenir un biologiste averti » (SVT) : théorie cellulaire avec schémas (procaryote, eucaryote), calcul d’une taille avec une échelle, roches et refroidissement des cristaux, maille et comptage des atomes (1/8, 1/4, 1/2), volume et masse volumique, problème type du périclase, QCM avec schémas, et ligue SVT. Mathématiques : mode « Sujet type » inspiré de la feuille d’automatismes. Français : fiche méthode du commentaire de théâtre et QCM associés."],
 ["v10.15", "Ligues : réparation de l’envoi des points (les révisions d’erreurs bloquaient l’envoi de l’anglais et de l’allemand). Les points des 40 derniers jours sont renvoyés automatiquement, et un message s’affiche dans la ligue si l’envoi échoue."], ["v10.14", "Nouvelle matière « Devenir un géographe aguerri » : cours sur la fiche méthode du croquis (règles, erreurs, figurés de surface, ponctuels et linéaires, couleurs, hiérarchie), cours sur le regard critique d’une carte (date, source, échelle, indicateurs, représentation) avec l’analyse des cinq cartes du diaporama, 45 questions de QCM, Quiz de la semaine (10 questions) qui renvoie à l’espace Géographie, points pour la ligue Géographie."], ["v10.13", "Taux de variation : h reste dans la formule (on calcule f(a + h), puis f(a + h) − f(a), puis on simplifie), comme dans ton cours."], ["v10.12", "Dérivation : le taux de variation s’écrit avec la formule en h, sans la notation r(h)."], ["v10.11", "Vraies barres de fraction dans les chapitres de maths et le quiz des dérivées (1/x, −b/a, P(A ∩ B) / P(A)…)."], ["v10.10", "Audit : sécurité (données reçues du serveur vérifiées, sauvegarde des chapitres filtrée), affichage sur petits écrans (boutons de navigation, titres des cases, étiquettes de page), écritures des corrections de maths (1x, + 0, signes doubles), mot « ouvrage » à la place de « livre »."], ["v10.9", "Mathématiques : trois chapitres complets, tous les niveaux ouverts. Chapitre 1 « Fonction polynôme du second degré » (8 niveaux), chapitre 2 « Probabilités » (8 niveaux, avec un atelier pour dessiner des arbres pondérés), chapitre 3 « Dérivation » (7 niveaux). Chaque niveau : cours, exemple, test, exercices d’application variés, éval blanche notée sur 20 (60 % pour valider). Fiches de révision avec accès direct au niveau, banque de trois évals différentes par notion, clavier de symboles. Les exercices sont tirés au hasard et leurs réponses sont vérifiées avec tolérance (fractions, décimaux, formes équivalentes). Correction du retour du quiz DNL."],
@@ -1654,7 +1657,65 @@ leihen|du leihst, er leiht|er lieh|er hat geliehen|prêter
 lesen|du liest, er liest|er las|er hat gelesen|lire
 liegen|du liegst, er liegt|er lag|er hat gelegen|être couché
 lügen|du lügst, er lügt|er log|er hat gelogen|mentir
-meiden|du meidest, er meidet|er mied|er hat gemieden|éviter`);
+meiden|du meidest, er meidet|er mied|er hat gemieden|éviter
+messen|du misst, er misst|er maß|er hat gemessen|mesurer
+nehmen|du nimmst, er nimmt|er nahm|er hat genommen|prendre
+pfeifen|du pfeifst, er pfeift|er pfiff|er hat gepfiffen|siffler
+preisen|du preist, er preist|er pries|er hat gepriesen|louer
+raten|du rätst, er rät|er riet|er hat geraten|conseiller / deviner
+reißen|du reißt, er reißt|er riss|er hat gerissen|arracher
+reiten|du reitest, er reitet|er ritt|er ist geritten|faire du cheval
+riechen|du riechst, er riecht|er roch|er hat gerochen|sentir
+rufen|du rufst, er ruft|er rief|er hat gerufen|appeler
+schaffen|du schaffst, er schafft|er schuf|er hat geschaffen|créer
+scheinen|du scheinst, er scheint|er schien|er hat geschienen|sembler / briller
+schieben|du schiebst, er schiebt|er schob|er hat geschoben|pousser
+schießen|du schießt, er schießt|er schoss|er hat geschossen|tirer
+schlafen|du schläfst, er schläft|er schlief|er hat geschlafen|dormir
+schlagen|du schlägst, er schlägt|er schlug|er hat geschlagen|frapper
+schließen|du schließt, er schließt|er schloss|er hat geschlossen|fermer
+schmeißen|du schmeißt, er schmeißt|er schmiss|er hat geschmissen|lancer
+schreiben|du schreibst, er schreibt|er schrieb|er hat geschrieben|écrire
+schreien|du schreist, er schreit|er schrie|er hat geschrien|crier
+schreiten|du schreitest, er schreitet|er schritt|er ist geschritten|marcher
+schweigen|du schweigst, er schweigt|er schwieg|er hat geschwiegen|se taire
+schwimmen|du schwimmst, er schwimmt|er schwamm|er ist geschwommen|nager
+sehen|du siehst, er sieht|er sah|er hat gesehen|voir
+singen|du singst, er singt|er sang|er hat gesungen|chanter
+sinken|du sinkst, er sinkt|er sank|er ist gesunken|couler
+sitzen|du sitzt, er sitzt|er saß|er hat gesessen|être assis
+sprechen|du sprichst, er spricht|er sprach|er hat gesprochen|parler
+springen|du springst, er springt|er sprang|er ist gesprungen|sauter
+stechen|du stichst, er sticht|er stach|er hat gestochen|piquer
+stehen|du stehst, er steht|er stand|er hat gestanden|être debout
+stehlen|du stiehlst, er stiehlt|er stahl|er hat gestohlen|voler
+steigen|du steigst, er steigt|er stieg|er ist gestiegen|monter
+sterben|du stirbst, er stirbt|er starb|er ist gestorben|mourir
+stinken|du stinkst, er stinkt|er stank|er hat gestunken|sentir mauvais
+stoßen|du stößt, er stößt|er stieß|er hat gestoßen|heurter
+streichen|du streichst, er streicht|er strich|er hat gestrichen|peindre, rayer, étaler
+streiten|du streitest, er streitet|er stritt (sich)|er hat (sich) gestritten|se disputer
+tragen|du trägst, er trägt|er trug|er hat getragen|porter
+treffen|du triffst, er trifft|er traf|er hat getroffen|rencontrer
+treiben|du treibst, er treibt|er trieb|er hat getrieben|faire avancer
+treten|du trittst, er tritt|er trat|er ist getreten|marcher, avancer
+trinken|du trinkst, er trinkt|er trank|er hat getrunken|boire
+tun|du tust, er tut|er tat|er hat getan|faire
+verderben|du verdirbst, er verdirbt|er verdarb|er hat verdorben|gâter
+vergessen|du vergisst, er vergisst|er vergaß|er hat vergessen|oublier
+verlieren|du verlierst, er verliert|er verlor|er hat verloren|perdre
+verschwinden|du verschwindest, er verschwindet|er verschwand|er ist verschwunden|disparaître
+verstehen|du verstehst, er versteht|er verstand|er hat verstanden|comprendre
+verzeihen|du verzeihst, er verzeiht|er verzieh|er hat verziehen|pardonner
+wachsen|du wächst, er wächst|er wuchs|er ist gewachsen|grandir
+waschen|du wäscht, er wäscht|er wusch|er hat gewaschen|laver
+werben|du wirbst, er wirbt|er warb|er hat geworben|faire de la publicité
+werfen|du wirfst, er wirft|er warf|er hat geworfen|jeter
+wiegen|du wiegst, er wiegt|er wog|er hat gewogen|peser
+ziehen|du ziehst, er zieht|er zog|er hat gezogen|tirer
+zwingen|du zwingst, er zwingt|er zwang|er hat gezwungen|obliger`);
+const DE1N=53,WKN=Math.ceil(DE.length/5);
+function deSheetStats(seen){const k=new Set(seen.map(x=>x[0])),n=(a,b)=>DE.slice(a,b).filter(r=>k.has(r[0])).length;return[[n(0,DE1N)+" / "+DE1N,"feuille 1"],[n(DE1N,DE.length)+" / "+(DE.length-DE1N),"feuille 2"]]}
 const ES=cut(`ser|soy, eres|fui, fue|sido|être
 estar|estoy, estás|estuve, estuvo|estado|être (état), se trouver
 ir|voy, vas|fui, fue|ido|aller
@@ -1822,29 +1883,31 @@ function load(k){let s=null;try{s=JSON.parse(localStorage.getItem(k))}catch(e){}
 const ST={};LANGS.forEach(l=>ST[l]=load(CFG[l].key));cleanDv();
 const save=l=>{try{localStorage.setItem(CFG[l].key,JSON.stringify(ST[l]))}catch(e){}sync()};
 let G=null,tm=null,et=null,WK=1,PM='classic',RL='en',R=null,E=null,FM=null;
-try{WK=Math.min(11,Math.max(1,+localStorage.getItem("vi-de-week")||1))}catch(e){}
+try{WK=Math.min(WKN,Math.max(1,+localStorage.getItem("vi-de-week")||1))}catch(e){}
 const sep=s=>s.replace(/\s*[,;\/]\s*/g,", ").replace(/\s+/g," ").trim();
 const nf=(s,fr)=>{s=s.toLowerCase().normalize("NFC").replace(/ß/g,"ss").replace(/[’']/g,"'").replace(/[?!¡¿]/g,"").replace(/\s*\.$/,"");if(fr)s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC");return sep(s)};
 function accepted(raw,fr){
+  const sich=!fr&&/\(sich\)/.test(raw),raw0=raw;
   raw=raw.replace(/\s*\([^)]*\)/g,"");
   const m=raw.match(/^(.*?)ist \/ hat (.*)$/);
   const vs=m?[m[1]+"ist "+m[2],m[1]+"hat "+m[2]]:[raw],out=[];
   vs.forEach(v=>{out.push(v);v.split(/\s*[,;\/]\s*/).forEach(p=>{out.push(p);const q=p.replace(/^(du|er|es) /,"");out.push(q);out.push(q.replace(/^(hat|ist) /,""))})});
   let r=out.map(x=>nf(x,fr));
   if(fr)r=r.concat(r.map(x=>x.replace(/^(le|la|l'|les|un|une|des|du|de la|d')\s*/,"").trim()).filter(Boolean));
+  if(sich)[raw0.replace(/\(sich\)/g,"sich"),raw0].forEach(t=>{const a=t.replace(/^(er|du|es) /,""),b=a.replace(/^(hat|ist) /,"");[t,a,b].forEach(x=>r.push(nf(x,fr)))});
   return r;
 }
 function show(id){clearInterval(tm);clearInterval(et);["menu","hub","auth","lig","adm","acc","weeks","game","end","rank","rev","evs","evl","frm","set","tab","memo","lvl","rel","lvs","hh","his","hq","ff","ft","fv","fq"].forEach(x=>$(x).classList.toggle("hide",x!==id));document.body.classList.toggle("hisfull",id==="his");document.body.classList.toggle("wide",id==="hub");document.body.classList.toggle("wide2",id==="lvs"||id==="hq");closeModal();if(id==="menu")menu();window.scrollTo(0,0)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-let WKS=(()=>{try{const a=JSON.parse(localStorage.getItem("vi-de-weeks"));if(Array.isArray(a))return a.filter(n=>n>=1&&n<=11)}catch(e){}return Array.from({length:WK},(_,i)=>i+1)})(),WD=null,MIX=false;MIX=WKS.length>1;
+let WKS=(()=>{try{const a=JSON.parse(localStorage.getItem("vi-de-weeks"));if(Array.isArray(a))return a.filter(n=>n>=1&&n<=WKN)}catch(e){}return Array.from({length:WK},(_,i)=>i+1)})(),WD=null,MIX=false;MIX=WKS.length>1;
 const wkRows=w=>DE.slice((w-1)*5,w*5);
 function wkLabel(){const a=WKS.slice().sort((x,y)=>x-y),o=[];let i=0;while(i<a.length){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;o.push(j>i?a[i]+"–"+a[j]:""+a[i]);i=j+1}return o.join(", ")}
 function wkInfo(){const n=WKS.reduce((a,w)=>a+wkRows(w).length,0);$("wInfo").textContent=WKS.length?"Semaine"+(WKS.length>1?"s":"")+" "+wkLabel()+" : tirage parmi "+n+" verbes"+(n<10?". Il y en a moins de 10 : certains reviendront avec une autre case à remplir.":"."):"Choisis au moins une semaine.";$("bGo").disabled=!WKS.length}
 function wkSet(w,on){const i=WKS.indexOf(w);if(on&&i<0)WKS.push(w);if(!on&&i>=0)WKS.splice(i,1);const b=$("wGrid").querySelector('[data-w="'+w+'"]');if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}}
 function wkSave(){try{localStorage.setItem("vi-de-weeks",JSON.stringify(WKS))}catch(e){}wkInfo()}
 function weeks(){
-  $("wGrid").innerHTML=Array.from({length:11},(_,i)=>`<button class="wk${WKS.includes(i+1)?" on":""}" aria-pressed="${WKS.includes(i+1)}" data-w="${i+1}"><b>S${i+1}</b><small>${wkRows(i+1).length} verbes</small></button>`).join("");
+  $("wGrid").innerHTML=Array.from({length:WKN},(_,i)=>`<button class="wk${WKS.includes(i+1)?" on":""}" aria-pressed="${WKS.includes(i+1)}" data-w="${i+1}"><b>S${i+1}</b><small>${wkRows(i+1).length} verbes</small></button>`).join("");
   wkMixUI();wkInfo();show("weeks");
 }
 function wkMixUI(){if(!MIX&&WKS.length!==1)WKS=[WKS.length?Math.min(...WKS):1];$("wkMix").setAttribute("aria-pressed",MIX);$("wkMix").classList.toggle("on",MIX);document.querySelectorAll(".mixonly").forEach(x=>x.classList.toggle("hide",!MIX));$("wGrid").querySelectorAll(".wk").forEach(b=>{const on=WKS.includes(+b.dataset.w);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
@@ -1909,7 +1972,7 @@ function ranking(lang){
   $("rTabs").innerHTML=[["sum","Résumé"],["det","Détail"]].map(x=>`<button class="${x[0]===RT?"on":""}" data-a="rt" data-t="${x[0]}">${x[1]}</button>`).join("");
   $("rSum").classList.toggle("hide",RT!=="sum");$("rDet").classList.toggle("hide",RT!=="det");
   const box=a=>a.map(x=>`<div class="stat"><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
-  $("rStats").innerHTML=box([[String(S.points).replace(".",","),"points cumulés"],[S.games,"parties jouées"],[avg.toFixed(1).replace(".",","),"points en moyenne par partie"],[seen.length+" / "+c.rows.length,nm(RL)+" vus"]].concat(S.rv&&(S.rv.n||S.rv.ko)?[[String(S.rv.pts).replace(".",","),"points de révision ("+S.rv.n+" erreur"+(S.rv.n>1?"s":"")+" corrigée"+(S.rv.n>1?"s":"")+")"]]:[]).concat(RL==="en"?enSheetStats(seen):[]));
+  $("rStats").innerHTML=box([[String(S.points).replace(".",","),"points cumulés"],[S.games,"parties jouées"],[avg.toFixed(1).replace(".",","),"points en moyenne par partie"],[seen.length+" / "+c.rows.length,nm(RL)+" vus"]].concat(S.rv&&(S.rv.n||S.rv.ko)?[[String(S.rv.pts).replace(".",","),"points de révision ("+S.rv.n+" erreur"+(S.rv.n>1?"s":"")+" corrigée"+(S.rv.n>1?"s":"")+")"]]:[]).concat(RL==="en"?enSheetStats(seen):RL==="de"?deSheetStats(seen):[]));
   rankExtra(RL);
   $("rMm").previousElementSibling.textContent=RL==="dv"?"Relier":"Memory";$("rMm").innerHTML=box([[S.mm.games,"parties"],[S.mm.pts,"points cumulés"],[S.mm.best+" / 10","meilleur score"]]);
   seen.sort((a,b)=>a[1].c/a[1].s-b[1].c/b[1].s||a[0].localeCompare(b[0]));
@@ -1977,8 +2040,9 @@ document.addEventListener("click",async e=>{
   else if(a==="sel-clear"){const y=scrollY;SEL[TL].clear();tableau();scrollTo(0,y)}
   else if(a==="sel-play"){if(!SEL[TL].size)return;RULE={l:TL,k:"sel",v:[...SEL[TL]]};persistRule();SELM=false;if(TL!=="dv"){LANG=TL;RL=ML=LANG;P.lang=LANG;saveP()}else{LANG="de";RL=ML="dv";P.lang="de";saveP()}hub();playModal(TL==="dv")}
   else if(a==="wk-mix"){MIX=!MIX;wkMixUI();wkSave()}
-  else if(a==="wk-all"){WKS=Array.from({length:11},(_,i)=>i+1);wkSave();weeks()}
+  else if(a==="wk-all"){WKS=Array.from({length:WKN},(_,i)=>i+1);wkSave();weeks()}
   else if(a==="wk-none"){WKS=[];wkSave();weeks()}
+  else if(a==="wk-s1"||a==="wk-s2"){const a0=a==="wk-s1"?1:Math.floor(DE1N/5)+1,a1=a==="wk-s1"?Math.ceil(DE1N/5):WKN;MIX=true;WKS=Array.from({length:a1-a0+1},(_,i)=>a0+i);wkSave();weeks()}
   else if(a==="sugg"){const ta=$("sgT"),tx=ta.value.trim();if(tx.length<3||!sb||!USER)return;b.disabled=true;
     const r=await sb.from("suggestions").insert({user_id:USER.id,body:tx.slice(0,1000)});
     $("sgM").className="msg "+(r.error?"ko":"ok");
@@ -2067,9 +2131,11 @@ function evSetup(lang){
   $("esGrid").innerHTML=sizes.map(n=>`<button class="wk" data-a="eval-go" data-l="${lang}" data-n="${n}"><b>${n}</b><small>${evMin(n,lang)} min</small></button>`).join("");
   show("evs");
 }
+function trDup(lang,v){const c=CFG[lang];if(!c||lang==="dv")return false;const k=c.cols.length-1,mine=new Set(accepted(v[k],true));return c.rows.some(r=>r!==v&&accepted(r[k],true).some(x=>mine.has(x)))}
+function evF(lang,v,k){let f=Math.floor(Math.random()*k);if(f===k-1&&trDup(lang,v))f=Math.floor(Math.random()*(k-1));return f}
 function evStart(lang,n){
   const c=CFG[lang],k=c.cols.length,min=evMin(n,lang);
-  const q=shuffle(poolOf(lang)).slice(0,n).map(v=>({v,f:Math.floor(Math.random()*k)}));
+  const q=shuffle(poolOf(lang)).slice(0,n).map(v=>({v,f:evF(lang,v,k)}));
   E={lang,n,min,q,end:Date.now()+min*60000,done:false};
   $("evRes").innerHTML="";
   $("evBar").innerHTML='<span id="evT"></span><button class="main" id="evOk">Valider</button>';
@@ -2167,15 +2233,15 @@ en:[
 {k:"e10",t:"Participe passé en -en",d:"Le participe se termine par -en ou -n : eat, ate, eaten ; give, gave, given.",v:"beat bite drive eat fall forgive give hide"},
 {k:"e11",t:"Cas à part",d:"Trois verbes très fréquents aux formes uniques : be, do, go.",v:"be do go"}],
 de:[
-{k:"d1",t:"ei – ie/i – ie/i",d:"Le ei devient ie ou i : bleiben, blieb, geblieben ; beißen, biss, gebissen.",v:"beißen bleiben gleichen greifen leiden leihen meiden"},
-{k:"d2",t:"ie / ü / e – o – o",d:"Le o domine au prétérit et au participe : fliegen, flog, geflogen.",v:"betrügen biegen bieten fliegen fliehen fließen frieren genießen gießen heben kriechen lügen"},
-{k:"d3",t:"i – a – u / o",d:"La série i, a, u (ou o) : finden, fand, gefunden ; beginnen, begann, begonnen.",v:"beginnen binden finden gelingen gewinnen klingen"},
-{k:"d4",t:"e / i – a – o",d:"e devient a puis o : helfen, half, geholfen. Au présent, e devient i ou ie (du hilfst).",v:"befehlen brechen empfehlen erschrecken gelten helfen"},
-{k:"d5",t:"e – a – e",d:"Le e revient au participe : geben, gab, gegeben. Au présent, e devient i ou ie (du gibst).",v:"bitten essen fressen geben geschehen lesen liegen"},
-{k:"d6",t:"a – u – a",d:"a, puis u, puis a : fahren, fuhr, gefahren. Au présent, a devient ä (du fährst).",v:"fahren graben laden"},
-{k:"d7",t:"Prétérit en -ie / -ief",d:"Le prétérit prend ie ou ief, le participe retrouve la voyelle de départ : halten, hielt, gehalten.",v:"blasen braten fallen halten lassen laufen heißen"},
+{k:"d1",t:"ei – ie/i – ie/i",d:"Le ei devient ie ou i : bleiben, blieb, geblieben ; beißen, biss, gebissen ; schreiben, schrieb, geschrieben.",v:"beißen bleiben gleichen greifen leiden leihen meiden pfeifen preisen reißen reiten scheinen schmeißen schreiben schreien schreiten schweigen steigen streichen streiten treiben verzeihen"},
+{k:"d2",t:"ie / ü / e – o – o",d:"Le o domine au prétérit et au participe : fliegen, flog, geflogen.",v:"betrügen biegen bieten fliegen fliehen fließen frieren genießen gießen heben kriechen lügen riechen schieben schießen schließen verlieren wiegen ziehen"},
+{k:"d3",t:"i – a – u / o",d:"La série i, a, u (ou o) : finden, fand, gefunden ; beginnen, begann, begonnen.",v:"beginnen binden finden gelingen gewinnen klingen schwimmen singen sinken springen stinken trinken verschwinden zwingen"},
+{k:"d4",t:"e / i – a – o",d:"e devient a puis o : helfen, half, geholfen. Au présent, e devient i ou ie (du hilfst).",v:"befehlen brechen empfehlen erschrecken gelten helfen nehmen sprechen stechen stehlen sterben treffen verderben werben werfen"},
+{k:"d5",t:"e – a – e",d:"Le e revient au participe : geben, gab, gegeben. Au présent, e devient le plus souvent i ou ie (du gibst, du siehst), sauf sitzen.",v:"bitten essen fressen geben geschehen lesen liegen messen sehen sitzen treten vergessen"},
+{k:"d6",t:"a – u – a",d:"a, puis u, puis a : fahren, fuhr, gefahren. Au présent, a devient ä (du fährst, du schlägst), sauf schaffen (du schaffst).",v:"fahren graben laden schaffen schlagen tragen wachsen waschen"},
+{k:"d7",t:"Prétérit en -ie / -ief",d:"Le prétérit prend ie ou ief, le participe retrouve la voyelle de départ : halten, hielt, gehalten.",v:"blasen braten fallen halten lassen laufen heißen raten rufen schlafen stoßen"},
 {k:"d8",t:"a – i – a",d:"Prétérit en -ing, participe en -angen : fangen, fing, gefangen ; gehen, ging, gegangen.",v:"fangen hängen gehen"},
-{k:"d9",t:"Cas à part",d:"Formes qui sortent des séries : backen (backte, gebacken), kommen (kam, gekommen).",v:"backen kommen"}]};
+{k:"d9",t:"Cas à part",d:"Formes qui sortent des séries : backen (backte, gebacken), kommen (kam, gekommen), stehen (stand, gestanden), tun (tat, getan).",v:"backen kommen stehen tun verstehen"}]};
 RULES.es=[
 {k:"s1",t:"e → ie au présent",d:"Le e du radical devient ie quand il est accentué : pensar, pienso, piensas.",v:"empezar entender pensar perder querer"},
 {k:"s2",t:"o → ue au présent",d:"Le o du radical devient ue : contar, cuento, cuentas ; jugar, juego (u → ue).",v:"contar encontrar jugar mostrar mover poder recordar resolver volver"},
@@ -2456,15 +2522,15 @@ function playModal(v){if(v!==undefined)PV=!!v;const MI=PV?MODEINFO_V:MODEINFO;MO
   Object.entries(MI).map(([m,t])=>`<div class="mrow"><button class="main mname" data-a="mode" data-v="${PV?1:0}" data-m="${m}">${t[0]}</button><button class="minfo" data-a="info" data-m="${m}">En savoir plus</button></div>`).join(""))}
 function infoModal(m){const t=(PV?MODEINFO_V:MODEINFO)[m];MODAL="info";openModal(`<button class="x" data-a="info-close" aria-label="Retour aux modes">✕</button><button class="mtitle" data-a="mode" data-v="${PV?1:0}" data-m="${m}">▶ ${t[0]}</button>`+(!PV&&SHOTS[m]?`<img class="shot" src="${SHOTS[m]}" alt="Aperçu du mode ${t[0]}">`:"")+`<p>${t[1]}</p><div class="acts"><button class="main" data-a="mode" data-v="${PV?1:0}" data-m="${m}">Jouer</button><button data-a="play">Retour</button></div>`)}
 function evalModal(){MODAL="evalw";openModal(`<button class="x" data-a="close" aria-label="Fermer">✕</button><h2>Évaluation</h2><p class="sub">Que veux-tu évaluer ?</p><div class="mrow"><button class="main mname" data-a="ev-pick" data-k="verbs">Évaluation de verbes</button></div><div class="mrow"><button class="main mname" data-a="ev-pick" data-k="vocab">Évaluation de vocabulaire</button></div><div class="mrow"><button class="mname" data-a="ev-pick" data-k="skill">Travailler une compétence</button></div>`)}
-function tableau(l,v){TL=l||TL;if(v)TV=v;if(TV==="list")TV="az";if(TV==="week"&&TL!=="de")TV="az";if((TV==="s1"||TV==="s2")&&TL!=="en")TV="az";const tvn=TL==="dv"?"Par thème":"Par spécificité";if(TV==="th"&&TL!=="eb")TV="az";
+function tableau(l,v){TL=l||TL;if(v)TV=v;if(TV==="list")TV="az";if(TV==="week"&&TL!=="de")TV="az";if((TV==="s1"||TV==="s2")&&TL!=="en"&&TL!=="de")TV="az";const tvn=TL==="dv"?"Par thème":"Par spécificité";if(TV==="th"&&TL!=="eb")TV="az";
   document.querySelector("#tab h2").textContent="Tableau : "+LN[TL];
-  const F=TL==="en"?[["s1","Feuille 1"],["s2","Feuille 2"],["az","A → Z"]]:[["az","A → Z"]];if(TL==="de")F.push(["week","Par semaine"]);if(TL==="eb")F.push(["th","Par thème"]);F.push(["rule",TL==="eb"?"Par règle":tvn]);
+  const F=TL==="en"||TL==="de"?[["s1","Feuille 1"],["s2","Feuille 2"],["az","A → Z"]]:[["az","A → Z"]];if(TL==="de")F.push(["week","Par semaine"]);if(TL==="eb")F.push(["th","Par thème"]);F.push(["rule",TL==="eb"?"Par règle":tvn]);
   $("tLang").innerHTML=F.map(x=>`<button class="${x[0]===TV?"on":""}" data-a="tv" data-v="${x[0]}">${x[1]}</button>`).join("");
-  const c=CFG[TL],S=SEL[TL],W={en:[22,22,24,28],eb:[22,22,24,28],de:[16,24,14,21,22],es:[14,24,24,16,22],dv:[48,52]}[TL];
-  let tbOff=0;const tb=rows=>`<table><colgroup><col style="width:${SELM?34:26}px">${W.map(w=>`<col style="width:${w}%">`).join("")}</colgroup><thead><tr><th>${SELM?"":"#"}</th>`+c.cols.map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+rows.map((r,i)=>`<tr data-n="${esc(r[0])}" class="${S.has(r[0])?"sl":""}"><td class="${SELM?"sh":""}">${SELM?(S.has(r[0])?"☑":"☐"):i+1+tbOff}</td>`+r.map(x=>`<td>${esc(x)}</td>`).join("")+"</tr>").join("")+"</tbody></table>";
+  const c=CFG[TL],S=SEL[TL],W={en:[22,22,24,28],eb:[22,22,24,28],de:[19,22,15,23,18],es:[14,24,24,16,22],dv:[48,52]}[TL];
+  let tbOff=0;const tb=rows=>`<table class="tt${TL}"><colgroup><col style="width:${SELM?34:26}px">${W.map(w=>`<col style="width:${w}%">`).join("")}</colgroup><thead><tr><th>${SELM?"":"#"}</th>`+c.cols.map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+rows.map((r,i)=>`<tr data-n="${esc(r[0])}" class="${S.has(r[0])?"sl":""}"><td class="${SELM?"sh":""}">${SELM?(S.has(r[0])?"☑":"☐"):i+1+tbOff}</td>`+r.map(x=>`<td>${esc(x)}</td>`).join("")+"</tr>").join("")+"</tbody></table>";
   let h;
-  if(TV==="s1"||TV==="s2"){tbOff=TV==="s2"?50:0;h=`<div class="tw">${tb(EN.slice(tbOff,tbOff+50))}</div>`}else if(TV==="th"&&TL==="eb")h=ebThHtml(tb);else if(TV==="az")h=`<div class="tw">${tb(c.rows.slice().sort((a,b)=>a[0].localeCompare(b[0],TL==="dv"?"de":TL)))}</div>`;
-  else if(TV==="week")h=Array.from({length:11},(_,i)=>i+1).map(w=>`<div class="rg"><h3>Semaine ${w} <small style="font:15px Georgia,serif;color:var(--mut)">· ${wkRows(w).length} verbes</small></h3><div class="tw">${tb(wkRows(w))}</div></div>`).join("");
+  if(TV==="s1"||TV==="s2"){const SR=TL==="de"?DE:EN,a1=TL==="de"?DE1N:50,sa=TV==="s1"?0:a1,sb2=TV==="s1"?a1:SR.length;tbOff=sa;h=`<div class="tw">${tb(SR.slice(sa,sb2))}</div>`}else if(TV==="th"&&TL==="eb")h=ebThHtml(tb);else if(TV==="az")h=`<div class="tw">${tb(c.rows.slice().sort((a,b)=>a[0].localeCompare(b[0],TL==="dv"?"de":TL)))}</div>`;
+  else if(TV==="week")h=Array.from({length:WKN},(_,i)=>i+1).map(w=>`<div class="rg"><h3>Semaine ${w} <small style="font:15px Georgia,serif;color:var(--mut)">· ${wkRows(w).length} verbes</small></h3><div class="tw">${tb(wkRows(w))}</div></div>`).join("");
   else h=RULES[TL].map(g=>{const rows=ruleRows(TL,g.k);return `<div class="rg"><h3>${esc(g.t)}</h3><p class="sub" style="margin-bottom:8px">${esc(g.d)}</p><div class="acts" style="max-width:560px;margin-bottom:8px"><button class="main small" data-a="rule-on" data-k="${g.k}">Jouer ${TL==="dv"?"ce thème":"cette règle"} (${rows.length})</button>${TL==="dv"&&/^n\d+$/.test(g.k)?`<button class="small" data-a="rule-tog" data-k="${g.k}">${RULE&&RULE.l==="dv"&&RULE.k===g.k?"✓ Actif : le désactiver":"Travailler ce vocabulaire"}</button>`:""}</div><div class="tw">${tb(rows)}</div></div>`}).join("");
   const n=S.size;
   $("tBox").innerHTML=`<div class="seg"><button class="${SELM?"on":""}" data-a="tsel">☑ ${SELM?"Sélection active":"Sélectionner"}</button>${n?`<button data-a="sel-clear">Effacer (${n})</button>`:""}</div>`+h+(SELM||n?`<div class="selbar"><span id="selN">${n} verbe${n>1?"s":""} sélectionné${n>1?"s":""}</span><button class="main small" id="selP" data-a="sel-play" ${n?"":"disabled"}>Jouer</button><button class="small" id="selC" data-a="sel-clear" ${n?"":"disabled"}>Effacer</button>${SELM?'<button class="small" data-a="tsel">Terminer</button>':""}</div>`:"");
@@ -2573,7 +2639,7 @@ function sumTab(){
 function memoStart(lang){
   if(lang==="dv"){relStart();return}
   const c=CFG[lang],k=c.cols.length-1,pool=shuffle(poolOf(lang)).slice(0,6),cards=[];
-  pool.forEach((v,pid)=>{const fs=c.cols.map((_,i)=>i).filter(i=>i>0&&nf(v[i],i===k)!==nf(v[0],false)),f=shuffle(fs.length?fs:[1])[0];
+  pool.forEach((v,pid)=>{const fs=c.cols.map((_,i)=>i).filter(i=>i>0&&nf(v[i],i===k)!==nf(v[0],false)&&!(i===k&&trDup(lang,v))),f=shuffle(fs.length?fs:[1])[0];
     cards.push({pid,t:v[0],l:c.cols[0]},{pid,t:v[f],l:c.cols[f]})});
   M={lang,cards:shuffle(cards),open:[],found:0,miss:0,pairs:pool.length,lock:false,done:false};
   $("mMsg").textContent="";$("mMsg").className="msg";$("mAct").innerHTML="";show("memo");memoDraw();
@@ -7049,7 +7115,7 @@ function plTodo(m){
   if(m==="fra")return n(()=>frMissed().length+GN.filter(g=>{const s=gnStat(g[0]);return s.pct!=null&&s.pct<70}).length,0);
   return 0}
 const PL_TASKS={
- all:["Fiches : relis la fiche du niveau où tu as le moins réussi (Langues → Allemand → Fiches)","Vocabulaire : un jeu avec ta règle active (Langues → Allemand → Vocabulaire)","Refaire les étapes les moins réussies d’un niveau","Évaluation de vocabulaire ou de verbes (Allemand → Évaluation)"],
+ all:["Fiches : relis la fiche du niveau où tu as le moins réussi (Langues → Allemand → Fiches)","Vocabulaire : un jeu avec ta règle active (Langues → Allemand → Vocabulaire)","Refaire les étapes les moins réussies d’un niveau","Évaluation de vocabulaire ou de verbes (Allemand → Évaluation)","Jeu de verbes irréguliers : une semaine de la feuille 2 (Langues → Allemand)"],
  ang:["Verbes irréguliers : mode Révision (Langues → Anglais)","Évaluation de verbes (Anglais → Évaluation)","Jeu de verbes : un mode que tu aimes"],
  esp:["Verbes : mode Révision (Langues → Espagnol)","Évaluation de verbes (Espagnol → Évaluation)","Jeu de verbes : un mode que tu aimes"],
  his:["Exercices mêlés de la frise (Histoire → Exercices)","QCM sur la zone de la frise de ton prochain cours (Histoire → QCM)","Relire une fiche d’histoire ou le cours écrit","À revoir : tes dates ratées ou à réviser (Histoire → À revoir)"],
@@ -8291,6 +8357,7 @@ const HS_IDX=()=>{
   add("Devenir un biologiste averti","SVT","svt biologiste biologie cellule theorie cellulaire procaryote eucaryote echelle cristaux maille masse volumique periclase refroidissement granite rhyolite qcm",()=>trnHub("sv"),1);add("Le commentaire de théâtre","Français","francais theatre commentaire methode ecrit vocabulaire figures de style registres problematique plan introduction conclusion aparte tirade monologue",()=>methPage("ecrit",2),1);add("QCM de théâtre","Français","francais theatre qcm vocabulaire figures registres methode",()=>trnTrain("th"),1);add("Théorie cellulaire","SVT","svt theorie cellulaire cellule procaryote eucaryote noyau membrane plasmique",()=>trnPage("sv",0),1);add("Calculer une taille avec une échelle","SVT","svt echelle barre d echelle taille reelle grossissement produit en croix",()=>trnPage("sv",1),1);add("Roches et cristaux : le refroidissement","SVT","svt granite rhyolite roche grenue microlitique refroidissement cristaux",()=>trnPage("sv",2),1);add("Compter les atomes d’une maille","SVT","svt maille cfc cubique face centree cc cs compter atomes huitieme quart demi",()=>trnPage("sv",4),1);add("Masse volumique d’une maille","SVT","svt masse volumique maille a au cube volume mu kg m3",()=>trnPage("sv",5),1);add("Problème type : le périclase","SVT","svt periclase mgo nacl exercice probleme brique refractaire",()=>trnPage("sv",6),1);
   add("Anglais : verbes irréguliers","Langues","anglais english verbes irreguliers",()=>{LANG="en";hub()});
   add("Allemand : verbes","Langues","allemand deutsch verbes",()=>{LANG="de";hub()});
+  add("Allemand : verbes irréguliers, feuille 2 (semaines 11 à 22)","Langues","allemand deutsch verbes irreguliers feuille 2 semaine "+DE.slice(DE1N).map(r=>hsNorm(r[0])).join(" "),()=>{LANG="de";hub()});
   add("Allemand : chapitre 1, carte des niveaux","Langues","allemand chapitre niveaux carte kuechenkultur cuisine",()=>{LANG="de";hub();chapOpen()});
   add("Allemand : vocabulaire","Langues","allemand vocabulaire mots theme",()=>{LANG="de";hub()});
   add("Allemand : fiches de niveau","Langues","allemand fiches niveau grammaire conjugaison",()=>fichesOpen());
@@ -10275,7 +10342,7 @@ function admSubj(){
   const rows=A.d.map(s=>{const u=AU.find(x=>x.id===s.user_id)||{},d=s.data&&typeof s.data==="object"?s.data:{};return{u,d,at:s.updated_at}}).filter(o=>o.u.pseudo);
   const L=[];
   const lang=l=>{rows.forEach(o=>{const S=fix(o.d[l]&&typeof o.d[l]==="object"?o.d[l]:null),n=Object.keys(S.seen).length;let extra="";
-    if(l==="de"){const V=fix(o.d.dv&&typeof o.d.dv==="object"?o.d.dv:null),lv=Array.isArray(V.lv)?V.lv.length:0;extra=` · niveaux ${lv} / ${CH_N} · ${Object.keys(V.seen).length} mots vus`}
+    if(l==="de"){const V=fix(o.d.dv&&typeof o.d.dv==="object"?o.d.dv:null),lv=Array.isArray(V.lv)?V.lv.length:0;extra=` · niveaux ${lv} / ${CH_N} · ${Object.keys(V.seen).length} mots vus`;if(n){const kk=new Set(Object.keys(S.seen));extra+=` · feuille 1 : ${DE.slice(0,DE1N).filter(r=>kk.has(r[0])).length} / ${DE1N}, feuille 2 : ${DE.slice(DE1N).filter(r=>kk.has(r[0])).length} / ${DE.length-DE1N}`}}
     if(l==="en"){const B=fix(o.d.eb&&typeof o.d.eb==="object"?o.d.eb:null);if(Object.keys(B.seen).length||B.games)extra+=` · Brunel : ${Object.keys(B.seen).length} / ${CFG.eb.rows.length} vus, ${admN(B.points)} pts`}
     if(n||S.games||extra.indexOf("niveaux 0")<0&&extra)L.push({u:o.u,at:o.at,k:n+S.games,h:`${n} / ${CFG[l].rows.length} verbes vus · ${admN(S.points)} pts · ${S.games} partie${S.games>1?"s":""} · ${(S.evals||[]).length} évaluation${(S.evals||[]).length>1?"s":""}${extra}`})})};
   if(AT==="en"||AT==="es"||AT==="de")lang(AT);
