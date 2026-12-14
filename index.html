@@ -1322,7 +1322,7 @@ body.hisfull main::before{display:none}
 .bfc p{margin:4px 0;font-size:.95rem}
 .bfc .bfh{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .bfc .bfh button{font-size:.9rem;padding:6px 12px}
-.bfc.go{border-color:var(--ko);box-shadow:0 3px 0 var(--ko)}
+
 .bfcl{background:none;border:0;color:var(--acc);text-decoration:underline;font:inherit;font-size:.9rem;padding:4px 0;cursor:pointer;min-height:0}
 .ht9.hot{border-color:var(--ko);box-shadow:0 3px 0 var(--ko)}
 .bf-new{position:absolute;top:-10px;left:14px;background:var(--ko);color:#fff;font:700 .72rem/1 system-ui,sans-serif;padding:4px 8px;border-radius:999px;letter-spacing:.03em}
@@ -1393,6 +1393,10 @@ body.hisfull main::before{display:none}
 .bf-tk.bf-sel{outline:2px solid var(--ink);outline-offset:1px}
 .bf-mask .bf-tk:not(.bf-rv){background:transparent;border-bottom:2px dotted var(--mut)}
 .bf-chk.on{border-color:var(--ok)}
+.bf-fast,.bf-lnk{width:100%;box-sizing:border-box}
+.bf-h{margin:10px 0 2px;font-size:.95rem}.bf-h span{padding:1px 8px;border-radius:6px;display:inline-block}
+.bf-df{background:var(--bg);border-radius:8px;padding:6px 8px}
+.bf-box p{margin:6px 0}
 </style></head>
 <body><div id="ld" role="status" aria-live="polite"><div class="ldi"><svg viewBox="-50 -50 100 100" aria-hidden="true" style="color:var(--ink)"><clipPath id="ldc"><circle r="44"/></clipPath><circle r="46" fill="#62bdf8" stroke="currentColor" stroke-width="3"/><g clip-path="url(#ldc)" stroke="#fff" stroke-width="7" fill="none"><path d="M-28,47 L-4,-48"/><path d="M28,47 L4,-48"/></g></svg><b>L’école des élèves</b><div class="ldbar"><i id="ldb"></i></div><em id="ldp">0 %</em></div></div>
 <script>(function(){var t=8,v=0,el=document.getElementById("ld"),b=document.getElementById("ldb"),p=document.getElementById("ldp");window.ldSet=function(x){if(x>t)t=x};
@@ -1575,9 +1579,12 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.19";
+const VERSION="v10.22";
 const CHANGELOG=[
-["v10.19", "Bac de français, jeudi 17 décembre (13 h à 17 h) : compteur à rebours sur l’accueil (masquable), tuile « À la une » jusqu’à vendredi, quiz de la semaine en français, et l’entrée Français arrive directement sur « Écrit » avec deux grands choix : commentaire ou dissertation. Pour chacun : un parcours dernière minute avec cases à cocher, la méthode, la problématique, le plan (exercices à classer), les amorces, une banque de citations couvrant tout Le Menteur (51 citations) et les 22 poèmes du Cahier de Douai (53 citations), le paragraphe, des copies types cliquables (citation en vert, procédé en bleu, effet en rouge), les procédés, le contexte, les sujets et les parcours, et des QCM. L’agenda prépare maintenant le bac du 17 décembre, théâtre et poésie."],
+["v10.22", "Bac de français : « Parcours dernière minute » devient « Parcours essentiel », et le compteur est plus doux : jours et heures seulement, avec un message encourageant."],
+["v10.21", "Bac de français : la dissertation et le commentaire ont chacun leur accueil, plus clair : Méthode, Citations (ou Procédés et citations), S’entraîner, et les copies types. Les couleurs n’apparaissent plus que lorsqu’on touche un mot souligné."],
+["v10.20", "Bac de français : correction des QCM, dont les réponses s’affichaient lettre par lettre ; les 222 questions ont été revérifiées une à une (quatre choix distincts, bonne explication). Une citation répétée en III,5 et V,6 n’est plus posée en question de scène."],
+["v10.19", "Bac de français, jeudi 17 décembre (13 h à 17 h) : compteur à rebours sur l’accueil (masquable), tuile « À la une » jusqu’à vendredi, quiz de la semaine en français, et l’entrée Français arrive directement sur « Écrit » avec deux grands choix : commentaire ou dissertation. Pour chacun : un parcours essentiel avec cases à cocher, la méthode, la problématique, le plan (exercices à classer), les amorces, une banque de citations couvrant tout Le Menteur (51 citations) et les 22 poèmes du Cahier de Douai (53 citations), le paragraphe, des copies types cliquables (citation en vert, procédé en bleu, effet en rouge), les procédés, le contexte, les sujets et les parcours, et des QCM. L’agenda prépare maintenant le bac du 17 décembre, théâtre et poésie."],
 ["v10.18", "Allemand : la deuxième feuille de verbes irréguliers (56 verbes, de « messen » à « zwingen »), soit 109 verbes en tout. Les semaines passent à 22 (semaine 11 : fin de la feuille 1 et début de la feuille 2), avec les boutons « Feuille 1 » et « Feuille 2 » pour les mélanger. Le présent (du / er) est donné pour tous les verbes. Tableau : onglets Feuille 1, Feuille 2, A → Z, Par semaine et Par spécificité, tous mis à jour. Évaluation et Memory : une traduction partagée par deux verbes (tirer, couler, voler) n’est plus donnée comme seul indice. Classement, administration, recherche et agenda tiennent compte des 109 verbes."],
 ["v10.17", "Accueil : « Mathématiques » devient « Jongler avec les automatismes » (parcours, automatismes, sujet type, fiches, progression). Le bouton « Spécialité » est ouvert : il contient « Mathématiques », avec les chapitres (second degré, probabilités, dérivées). Administration : onglets Géographie et SVT, et ces matières dans la fiche de chaque joueur. Suggestions : la réponse de l’administrateur fonctionne (script Supabase v10.17) et affiche un message clair en cas de refus."],
 ["v10.16", "Géographie : l’espace est simplifié en deux sections, « Cours » et « S’entraîner » (tu choisis les parties, le nombre de questions, le temps et le mélange, comme dans les langues). Nouvelle matière « Devenir un biologiste averti » (SVT) : théorie cellulaire avec schémas (procaryote, eucaryote), calcul d’une taille avec une échelle, roches et refroidissement des cristaux, maille et comptage des atomes (1/8, 1/4, 1/2), volume et masse volumique, problème type du périclase, QCM avec schémas, et ligue SVT. Mathématiques : mode « Sujet type » inspiré de la feuille d’automatismes. Français : fiche méthode du commentaire de théâtre et QCM associés."],
@@ -13774,15 +13781,15 @@ P:[
 ["an","Nous verrons d’abord que Dorante théorise le mensonge comme une méthode, puis qu’il ridiculise le discours des savants au profit du prestige militaire, enfin que ce discours fait rire parce qu’il est dit à un valet et à un public complices.","Annonce des axes, dans l’ordre du commentaire."],
 ["ar","Dorante présente d’abord le mensonge comme une technique, presque comme un métier.","Axe I : l’idée, sous forme de phrase."],
 ["pr","Il l’énonce sans détour : [c1|« Tout le secret ne gît qu’en un peu de grimace, / À mentir à propos, jurer de bonne grâce »] (v. 13-14).","Une citation courte, dans le texte."],
-["an2","[p1|L’énumération d’infinitifs (« mentir », « jurer », « étaler », « faire sonner », « nommer », « avoir »)] [e1|donne à la tirade l’allure d’un mode d’emploi]. Le mot « grimace » [e2|rapproche le menteur d’un acteur].","Procédé → effet → sens : ici le sens est que mentir est un jeu de scène."],
+["an2","[p1|L’énumération d’infinitifs (« mentir », « jurer », « étaler », « faire sonner », « nommer », « avoir »)] [e1|donne à la tirade l’allure d’un mode d’emploi]. Le mot « grimace » [e1|rapproche le menteur d’un acteur].","Procédé → effet → sens : ici le sens est que mentir est un jeu de scène."],
 ["tr","Cette méthode ne vaut que par son public : il faut persuader les dames.","Transition."],
 ["ar","Dorante ridiculise ensuite les savoirs de la justice et fait de l’apparence militaire l’argument de la séduction.","Axe II."],
 ["pr","Il imagine un autre prétendant qui dirait : [c2|« J’apporte à vos beautés / Un coeur nouveau venu des universités »] (v. 3-4). Il conclut : [c3|« Qu’un homme à paragraphe est un joli galant ! »] (v. 11).","Deux citations : le discours imaginé, puis le jugement."],
-["an2","[p2|L’énumération pédante des autorités juridiques (« Le Digeste nouveau, le vieux, l’Infortiat… »)] [e3|rend le jargon ridicule]. [p3|L’exclamation ironique] [e4|fait rire aux dépens du juriste et montre que Dorante a quitté « la robe » pour « l’épée »].","Le rapprochement avec I,1 montre une cohérence."],
+["an2","[p2|L’énumération pédante des autorités juridiques (« Le Digeste nouveau, le vieux, l’Infortiat… »)] [e2|rend le jargon ridicule]. [p3|L’exclamation ironique] [e3|fait rire aux dépens du juriste et montre que Dorante a quitté « la robe » pour « l’épée »].","Le rapprochement avec I,1 montre une cohérence."],
 ["tr","Ce portrait du séducteur est dit à un valet : c’est là que naît le comique.","Transition vers l’axe III."],
 ["ar","Ce discours fait enfin rire parce que le spectateur et le valet en voient l’absurdité.","Axe III : le public."],
 ["pr","Dorante décrit le procédé jusqu’au bout : [c4|« Et tel, à la faveur d’un semblable débit, / Passe pour homme illustre, et se met en crédit »] (v. 23-24).","Le dernier mouvement résume l’effet recherché."],
-["an2","[p4|La chute en forme de maxime] [e5|donne une portée générale à ce qui n’est qu’un mensonge de séducteur]. Le spectateur, qui sait Dorante menteur, [e6|rit de sa franchise avec Cliton : l’ironie dramatique est au service du rire].","Interprétation : le théâtre dévoile le mensonge au public."],
+["an2","[p4|La chute en forme de maxime] [e4|donne une portée générale à ce qui n’est qu’un mensonge de séducteur]. Le spectateur, qui sait Dorante menteur, [e4|rit de sa franchise avec Cliton : l’ironie dramatique est au service du rire].","Interprétation : le théâtre dévoile le mensonge au public."],
 ["co","Dans cet extrait, Dorante fait du mensonge un art : méthode (axe I), arme de séduction contre le jargon des savants (axe II), source de comique grâce à la complicité du valet et du public (axe III). Le mensonge est ainsi la matière même de la comédie, comme le souligne le parcours « Mensonge et comédie ». On pourrait rapprocher cette scène de II,6 (« Oh ! L’utile secret que mentir à propos ! »), qui reprend la même formule.","Bilan, réponse à la question de lecture, ouverture."]],
 G:{
 1:{ref:"I,6",c:"Deux vers qui résument la théorie de Dorante.",p:"Énumération d’infinitifs, maxime.",e:"Le mensonge devient un art ; « grimace » le rapproche du jeu d’acteur."},
@@ -13803,11 +13810,11 @@ P:[
 ["tr","Cette autosatisfaction débouche sur un éloge du mensonge.","Transition."],
 ["ar","Le mensonge devient une habileté utile, que Dorante élève au rang de principe.","Axe II."],
 ["pr","Il s’exclame : [c3|« Oh ! L’utile secret que mentir à propos ! »].","Citation clé de la scène."],
-["an2","[p3|L’exclamation et l’adjectif « utile »] [e3|présentent le mensonge comme une technique efficace, non comme une faute]. La reprise de la formule de I,6 [e4|renforce l’idée d’un art maîtrisé].","L’analyse lie la formule à la scène I,6."],
+["an2","[p3|L’exclamation et l’adjectif « utile »] [e3|présentent le mensonge comme une technique efficace, non comme une faute]. La reprise de la formule de I,6 [e3|renforce l’idée d’un art maîtrisé].","L’analyse lie la formule à la scène I,6."],
 ["tr","Reste la réaction du valet.","Transition."],
 ["ar","La scène devient enfin comique par la révélation faite à Cliton, et par ricochet au public.","Axe III."],
 ["pr","À la question de Cliton, Dorante répond : [c4|« Pas deux mots ; / Et tu ne viens d’ouïr qu’un trait de gentillesse »], puis par un seul mot : [c5|« Industrie. »]","Deux citations qui marquent la brièveté."],
-["an2","[p4|La réplique brève et coupée] [e5|donne un rythme de dialogue vif]. [p5|Le mot unique « Industrie »] [e6|ramène l’imposture à une habileté, avec un aplomb comique].","Les valets et le public sont complices."],
+["an2","[p4|La réplique brève et coupée] [e4|donne un rythme de dialogue vif]. [p5|Le mot unique « Industrie »] [e5|ramène l’imposture à une habileté, avec un aplomb comique].","Les valets et le public sont complices."],
 ["co","Cette scène montre un mensonge assumé, revendiqué comme une ruse (axes I et II) et révélé au valet avec franchise (axe III). Elle illustre le parcours « Mensonge et comédie » : le mensonge est la matière même du comique. On pourrait la rapprocher de la scène I,6, qui en pose la théorie.","Réponse et ouverture."]],
 G:{
 1:{ref:"II,6",c:"Début de la scène.",p:"Question rhétorique.",e:"Dorante réclame l’admiration de son valet, comme un acteur."},
@@ -13829,11 +13836,11 @@ P:[
 ["tr","Cette marche conduit à un abandon plus radical.","Transition."],
 ["ar","Le poète abandonne ensuite le langage et la pensée pour être pur sensation.","Axe II."],
 ["pr","Il l’affirme : [c3|« Je ne parlerai pas, je ne penserai rien »] (v. 5).","Vers central du poème."],
-["an2","[p3|Les négations parallèles] [e3|expriment un désir de fusion avec la nature]. Le paradoxe, pour un poème, est de [e4|dire le refus de parler : Rimbaud s’émancipe du langage conventionnel].","Le paradoxe fait la richesse du vers."],
+["an2","[p3|Les négations parallèles] [e3|expriment un désir de fusion avec la nature]. Le paradoxe, pour un poème, est de [e3|dire le refus de parler : Rimbaud s’émancipe du langage conventionnel].","Le paradoxe fait la richesse du vers."],
 ["tr","Cet abandon débouche sur une errance heureuse.","Transition."],
 ["ar","Le poème s’achève sur une errance amoureuse, qui est un bonheur.","Axe III."],
 ["pr","Les deux derniers vers l’annoncent : [c4|« Et j’irai loin, bien loin, comme un bohémien »], puis [c5|« heureux comme avec une femme »].","Deux citations : errance, bonheur."],
-["an2","[p4|La répétition « loin, bien loin » et la comparaison au bohémien] [e5|disent le désir de partir]. [p5|La comparaison finale] [e6|unit la nature et le désir : l’émancipation est aussi sensuelle].","Lien avec Ma Bohême."],
+["an2","[p4|La répétition « loin, bien loin » et la comparaison au bohémien] [e4|disent le désir de partir]. [p5|La comparaison finale] [e5|unit la nature et le désir : l’émancipation est aussi sensuelle].","Lien avec Ma Bohême."],
 ["co","« Sensation » fait de la marche une émancipation : projet de liberté (axe I), abandon du langage (axe II), bonheur d’errer (axe III). Le poème annonce « Ma Bohême », à la fin du recueil, où l’errance devient création.","Bilan et ouverture vers un autre poème du recueil."]],
 G:{
 1:{ref:"Sensation",c:"Premier vers du poème.",p:"Futur de l’indicatif, couleur « bleus ».",e:"Promesse de liberté, ton de rêverie."},
@@ -13859,7 +13866,7 @@ P:[
 ["tr","La chute rend explicite ce que le texte laissait entendre.","Transition."],
 ["ar","La chute révèle la mort et dénonce la guerre, sans commentaire.","Axe III."],
 ["pr","Le dernier vers énonce : [c5|« Il a deux trous rouges au côté droit. »]","Dernier vers."],
-["an2","[p5|La chute, qui reprend le mot « trou » du premier vers,] [e5|renverse l’image : le « trou de verdure » devient un lieu de mort]. Le poète [e6|dénonce la guerre par un simple fait, sans un mot de commentaire].","La forme du sonnet renforce l’effet de chute."],
+["an2","[p5|La chute, qui reprend le mot « trou » du premier vers,] [e5|renverse l’image : le « trou de verdure » devient un lieu de mort]. Le poète [e5|dénonce la guerre par un simple fait, sans un mot de commentaire].","La forme du sonnet renforce l’effet de chute."],
 ["co","Le poème, par un paysage idyllique (axe I) mêlé de signes inquiétants (axe II), conduit à une chute qui dénonce la guerre (axe III). Ce sonnet s’inscrit dans la révolte du recueil contre la guerre, comme « Le Mal ». Il illustre le parcours « Émancipations créatrices » : Rimbaud détourne la douceur pastorale pour en faire une arme.","Réponse et ouverture sur « Le Mal »."]],
 G:{
 1:{ref:"Le Dormeur du val",c:"Premier vers du sonnet.",p:"Personnification, métaphore « trou de verdure ».",e:"Cadre idyllique, qui rendra la chute plus brutale."},
@@ -13957,6 +13964,226 @@ const BF_PR=[
   ["Strophe, refrain","Groupe de vers ; reprise.","Structure et insistance.","« On n’est pas sérieux, quand on a dix-sept ans » (Roman)"],
   ["Registres","Lyrique, satirique, pathétique, épique, burlesque.","Colorent le ton.","satirique (À la musique), épique (Le Forgeron), burlesque (Bal des pendus)"]]}];
 
+/* Explications détaillées des copies types (dissertations) */
+const BF_EX={};
+BF_EX.d1={
+ intro:"<p>Le sujet commence par <b>« dans quelle mesure »</b> : la réponse n’est ni « oui » ni « non », elle montre <b>jusqu’où</b> l’affirmation est juste. D’où un plan en trois temps : I. Dorante est acteur (il joue des rôles) ; II. il est auteur et metteur en scène (il invente et organise des spectacles) ; III. il ne maîtrise pas tout (limites).</p><p>Chaque partie suit le même moule : <b>argument</b> (l’idée), <b>preuve</b> (la citation), <b>analyse</b> (le procédé, son effet, le lien avec le sujet), puis une <b>transition</b>.</p>",
+ parts:{
+ 0:"L’amorce va du général au particulier en deux phrases. Elle utilise la clé « genre et représentation » : le théâtre est écrit pour être joué, ce qui prépare l’expression « homme de théâtre ». La dernière phrase est le pont vers <i>Le Menteur</i>. À copier : une phrase générale précise, puis une phrase qui cite l’œuvre et sa date.",
+ 1:"On redit le sujet avec ses mots-clés (« dans quelle mesure », « véritable homme de théâtre ») sans le recopier, et on donne un repère précis de l’intrigue (Poitiers, soldat d’Allemagne, festin, mariage). Le correcteur voit que tu as compris le sujet et que tu connais l’œuvre.",
+ 2:"C’est la phrase la plus importante de l’introduction. « En quoi… » reprend la première moitié du sujet (acteur, auteur, metteur en scène) ; « jusqu’où cette image est-elle juste ? » traduit « dans quelle mesure » et annonce une réponse nuancée. Ce n’est pas une question à laquelle on répond par oui ou par non.",
+ 3:"On annonce les trois parties dans l’ordre, avec « d’abord… puis… enfin ». Chaque partie répond à un morceau de la problématique. Si ton annonce ne ressemble pas à ta problématique, c’est ton plan qu’il faut revoir.",
+ 4:"L’argument est une phrase affirmative qui donne l’idée de la partie : Dorante est acteur. Il reprend le mot « acteur » de la problématique. On n’y met pas de citation : l’argument <i>dit</i>, la preuve <i>montre</i>.",
+ 5:"La preuve est une citation courte, introduite par une phrase qui la situe (devant Clarice, en soldat) et suivie de sa référence (I,3). Courte, elle se recopie sans erreur et s’analyse mot par mot.",
+ 6:"Trois citations sont analysées avec le même geste : nommer le procédé, expliquer l’effet, relier à l’idée « acteur ». Elles viennent de trois scènes différentes (I,3 ; III,5 ; III,4), ce qui montre que l’idée vaut sur toute la pièce. Repère les expressions de lien avec le sujet : « campe un héros », « comme un comédien assume son emploi », « décrit le métier d’acteur ».",
+ 7:"La transition clôt la partie I (« pas seulement un acteur ») et ouvre la partie II (« il compose lui-même les récits »). Une phrase suffit.",
+ 8:"Nouvel argument : on passe de l’acteur (qui joue un rôle) à l’auteur et au metteur en scène (qui invente et organise le spectacle). L’expression « véritables spectacles » fait le lien avec le mot « théâtre » du sujet.",
+ 9:"Deux preuves : une citation de Dorante lui-même (le festin, I,5) et une d’un autre personnage (Cliton, I,6). Varier les voix montre que l’idée ne dépend pas d’un seul moment.",
+ 10:"Pour le festin, on analyse une accumulation de détails dont l’effet est de remplacer la représentation. Pour Cliton, une hyperbole ironique qui nomme Dorante « auteur ». Chaque phrase se termine par le sens (« c’est-à-dire un auteur »).",
+ 11:"Une question de transition ouvre la partie III : elle fait attendre la nuance sans la dire déjà. C’est un bon moyen d’annoncer le « mais » d’un plan dialectique.",
+ 12:"L’argument de la partie III retourne l’idée : « Pourtant », le théâtre dont Dorante se croit l’auteur lui échappe. C’est ici que la réponse à « dans quelle mesure » devient nuancée.",
+ 13:"Trois preuves de trois personnages différents : Géronte (le père), Clarice (une didascalie) et Cliton (la dernière réplique). Elles montrent trois façons dont Dorante n’est pas maître du jeu : la morale, la concurrence d’autres « comédiens », la conclusion confiée au valet.",
+ 14:"Chaque procédé est relié à une limite : l’antithèse donne une gravité morale, la didascalie révèle une autre comédienne, l’impératif adressé au public donne le dernier mot au valet. Remarque la progression : du plus sérieux (le père) au plus ironique (le valet).",
+ 15:"La conclusion a trois temps : réponse claire (« bien un homme de théâtre… mais »), bilan qui reprend les trois idées sans répéter les phrases, ouverture vers le parcours « Mensonge et comédie ». C’est la dernière chose que lit le correcteur : elle doit être nette."},
+ g:{
+ 1:{r:"Cherche le mot « comme » : il introduit une comparaison. Le comparé est le soldat Dorante, le comparant est le tonnerre.",x:"Le tonnerre est bruyant et redoutable : Dorante se fait plus impressionnant qu’il n’est. L’exagération fait rire, car le spectateur sait qu’il revient de Poitiers.",l:"Dorante invente un personnage de soldat et le joue : c’est le travail d’un acteur, qui prend un rôle devant un public."},
+ 2:{r:"Deux noms coordonnés par « et » (« grand fourbe », « grand donneur de bourdes ») après un verbe à l’impératif.",x:"Dorante ne se défend pas : il se donne lui-même les insultes, avec défi. Le menteur démasqué garde sa fierté, et cela fait rire.",l:"Un acteur peut assumer un « emploi » (le traître, le valet) : le menteur assume le sien. L’aplomb est une attitude de scène."},
+ 3:{r:"Une liste de noms séparés par des virgules (promptitude, esprit, mémoire, soins) : c’est une énumération, suivie d’une tournure négative (« rougir encore moins »).",x:"La liste donne l’impression d’un savoir-faire complet, comme dans un manuel. « Mémoire » et « ne se brouiller jamais » sont aussi les qualités nécessaires pour jouer une pièce.",l:"Dorante décrit le menteur, mais ces qualités (vivacité, mémoire, aplomb) sont celles de l’acteur : c’est la preuve la plus directe pour le sujet."},
+ 4:{r:"« Cinq bateaux » et « ajuster » : le vocabulaire est celui de l’organisation d’un spectacle. Autour de ce vers, le récit accumule les détails (musique, décor, feu d’artifice).",x:"Le public imagine la fête comme si elle avait lieu. Le récit remplace la représentation : on « voit » un spectacle qui n’a jamais existé.",l:"Dorante règle sa fête comme un metteur en scène règle décor et musique : il invente (auteur) et organise (metteur en scène)."},
+ 5:{r:"« Grand maître » est exagéré : c’est une hyperbole, dite avec ironie. Le mot « romans » désigne la fiction.",x:"Cliton félicite en apparence mais critique en réalité : son maître invente des histoires. L’ironie fait rire et rend le public complice du valet.",l:"Un auteur invente des fictions : Cliton, qui connaît la vérité, présente Dorante comme un créateur d’histoires."},
+ 6:{r:"Le vers oppose le titre de gentilhomme à un lien de sang (« sorti de moi ») : deux idées qui s’opposent.",x:"Le ton est sévère : pour un instant, le rire s’arrête. Le mensonge devient une faute contre l’honneur.",l:"Dorante, jusque-là maître de ses rôles, doit sortir du jeu : son père ne joue pas, il sanctionne. Cela limite son pouvoir de metteur en scène."},
+ 7:{r:"Un texte entre parenthèses qui décrit un geste est une didascalie. Les mots « comme se laissant » montrent que la chute est feinte.",x:"La didascalie est une indication pour l’acteur : ici elle précise que Clarice fait semblant de tomber. Le spectateur voit un jeu dans le jeu.",l:"Clarice utilise la ruse du théâtre : Dorante n’est ni le seul à jouer, ni le seul à mener l’action."},
+ 8:{r:"Un verbe à l’impératif (« apprenez ») et l’adjectif « rare » : le valet s’adresse au public.",x:"Une comédie est censée apprendre à ne pas mentir ; ici on dit l’inverse. Ce paradoxe fait sourire et laisse le spectateur libre de conclure.",l:"C’est Cliton qui termine la pièce, pas Dorante : le dernier mot, donc la dernière mise en scène, revient au valet."}},
+ tips:["Un sujet en « dans quelle mesure » demande une partie III qui nuance, pas qui répète.","Trois citations bien expliquées valent mieux que dix citations seulement nommées.","Termine chaque analyse par une phrase qui revient au sujet (acteur, auteur, metteur en scène).","Indique toujours l’acte et la scène : c’est un signe que tu connais la pièce."]};
+BF_EX.d2={
+ intro:"<p>Le sujet contient <b>« seulement »</b> : la réponse est « non, pas seulement, mais aussi… ». Le plan avance du rire vers le social, puis vers la morale : plus on avance, plus le sérieux grandit.</p><p>Dans chaque partie : un argument, deux preuves, une analyse qui associe <b>procédé → effet → sens</b>.</p>",
+ parts:{
+ 0:"L’amorce part d’une citation de l’auteur, tirée de l’épître. C’est efficace : elle est exacte, courte, vérifiable, et annonce tout de suite le thème du rire. Corneille veut divertir, ce qui prépare la question du sujet : le mensonge ne sert-il qu’à cela ?",
+ 1:"Le mot « seulement » est repris sous la forme d’une question (« n’est-il que cela ? »). Le correcteur vérifie que tu as vu ce mot : il oriente toute la dissertation.",
+ 2:"La problématique pose deux directions : le rire d’un côté, les enjeux sociaux et moraux de l’autre. Ces deux moitiés deviennent les trois parties.",
+ 3:"L’annonce suit l’ordre exact de la problématique : rire, société, morale.",
+ 4:"L’argument donne deux causes du rire : l’aplomb de Dorante et la logique absurde où il s’enferme. Il se découpe en deux preuves.",
+ 5:"Deux preuves de deux actes différents (II,5 et IV,3). La première illustre la logique absurde, la seconde l’aplomb. Chaque preuve répond à une moitié de l’argument.",
+ 6:"« Donc… puisque » imite un raisonnement alors que Dorante s’enfonce ; « dix langues » exagère. Dans les deux cas, le rire vient du décalage entre ce que dit Dorante et ce que le spectateur sait.",
+ 7:"La transition dit que le rire « n’est pas gratuit » : elle prépare le glissement vers le social.",
+ 8:"Deuxième idée : le mensonge révèle la société, à travers deux thèmes (la hiérarchie et l’argent). L’argument annonce déjà les deux preuves qui suivent.",
+ 9:"Une preuve par personnage (Cliton, Sabine) et par thème (hiérarchie, argent). Les citations sont les plus courtes possible.",
+ 10:"L’euphémisme adoucit un mot gênant : Cliton n’ose pas dire « menteries » à son maître. La chute oppose les paroles (qu’on ne croit pas) aux pistoles (qu’on croit). Dans les deux cas, le comique devient une critique de la société.",
+ 11:"Une question de transition annonce la partie sur la morale.",
+ 12:"Troisième idée : la comédie doit-elle corriger ou seulement divertir ? On revient au mot « seulement » du sujet : la dissertation boucle.",
+ 13:"Deux preuves opposées : la sévérité du père (V,3) et l’ironie du valet (V,7). C’est le contraste, plus que chaque citation, qui sert l’argument.",
+ 14:"L’antithèse donne de la gravité ; l’adresse au public renverse la leçon. En les mettant face à face, on montre que la pièce hésite entre morale et plaisir : c’est la réponse nuancée au sujet.",
+ 15:"Réponse claire : le mensonge est d’abord comique, mais pas seulement. Le bilan reprend les trois idées sans répéter les citations. L’ouverture renvoie au parcours « Mensonge et comédie »."},
+ g:{
+ 1:{r:"La citation vient du paratexte (l’épître), pas de la pièce : la référence « Épître » le signale.",x:"Le comparatif « plus enjoué » dit que Corneille a voulu un ton plus léger que dans ses œuvres graves, « qui ne servît qu’à les divertir ».",l:"Elle prouve l’intention de faire rire, mais elle sert aussi de point de départ : si tout se réduisait au rire, le sujet ne dirait pas « seulement »."},
+ 2:{r:"« Donc » et « puisque » forment un raisonnement, mais la prémisse (il est marié) est fausse.",x:"Le spectateur sait que Dorante ment : il rit de voir le menteur obligé de poursuivre pour que son mensonge reste cohérent. C’est un comique de situation.",l:"Première cause du rire : le mensonge enferme Dorante dans une logique absurde."},
+ 3:{r:"« Dix langues » est un nombre exagéré : c’est une hyperbole.",x:"Dorante exagère pour se sortir d’un mauvais pas ; l’exagération trop grosse fait rire, d’autant plus que le public connaît la vérité.",l:"Deuxième cause du rire : l’aplomb de Dorante."},
+ 4:{r:"Cliton remplace « menteries » par « rêveries » : un mot doux pour un mot dur, c’est un euphémisme.",x:"Le valet n’ose pas nommer le mensonge de son maître. Le spectateur voit la peur derrière la politesse.",l:"Partie II : le rire révèle une société où les valets mesurent leurs mots devant un maître."},
+ 5:{r:"Deux « croire » reliés par « mais » opposent ce qu’elle ne croit pas (les paroles) à ce qu’elle croit (les pistoles, pièces d’or). Le mot final « pistoles » fait chute.",x:"La fin de phrase est une pointe : le rire naît de l’aveu intéressé de Sabine.",l:"Le mensonge révèle que l’argent convainc plus que les paroles : critique sociale à l’intérieur de la comédie."},
+ 6:{r:"Le vers oppose le titre de gentilhomme et le lien de sang : deux idées contraires.",x:"Le ton devient grave : le rire s’arrête un instant.",l:"Face à la comédie, Géronte incarne l’ordre moral : la pièce pose la question de la sanction du mensonge."},
+ 7:{r:"Un impératif (« apprenez ») adressé au public.",x:"La leçon attendue (ne pas mentir) est inversée : le valet invite à « apprendre à mentir ».",l:"La comédie ne punit pas vraiment le menteur : c’est la réponse à « seulement »."}},
+ tips:["Le mot « seulement » appelle un plan « d’abord… mais aussi… ».","Retourner dans la partie III l’idée de la partie I donne la nuance.","Une transition en question est un moyen simple d’annoncer la suite.","Mets l’acte et la scène après chaque citation."]};
+BF_EX.d3={
+ intro:"<p>Le sujet « est-ce <b>seulement</b> par la révolte… ? » demande d’abord de montrer que la révolte compte (I), puis que Rimbaud s’émancipe aussi autrement : par la nature et le corps (II), par la création (III).</p><p>Chaque partie utilise deux ou trois <b>poèmes différents</b> : c’est ainsi qu’on couvre tout le recueil et qu’on montre qu’on le connaît.</p>",
+ parts:{
+ 0:"L’amorce utilise le contexte biographique : fugue, Mazas, Douai. Les faits viennent du dossier de Marc. Ils expliquent pourquoi le recueil est né d’une première liberté. Pas de détail inutile : une phrase, des dates utiles.",
+ 1:"Le parcours « Émancipations créatrices » est rappelé et le mot « seulement » est repris sous forme de question. C’est ce qui relie l’introduction au sujet précis.",
+ 2:"La problématique nomme déjà les autres voies (nature, désir, création) : elle annonce le plan sans le dire encore. La question est ouverte.",
+ 3:"Trois mots-clés : révolte, nature et corps, création. Ils deviennent les titres des parties.",
+ 4:"Le plan commence par ce que le sujet propose (la révolte) : c’est la thèse. L’argument donne trois domaines (politique, social, religieux) qui annoncent trois preuves.",
+ 5:"Trois citations de trois poèmes (« Le Forgeron », « Morts de Quatre-vingt-douze », « Le Mal ») : peuple, empire, religion. Une citation par domaine annoncé dans l’argument : c’est le bon réflexe.",
+ 6:"Chaque analyse a la même forme : procédé, effet, sens. Répétition et apostrophe renversent la hiérarchie ; la chute ironique dénonce ; l’antithèse fait de la religion une cible. À la fin de chaque phrase, on revient à l’idée de contestation.",
+ 7:"La transition dit « pourtant, la révolte n’est pas la seule voie » : elle répond au mot « seulement ».",
+ 8:"Trois mots dans l’argument (nature, sensualité, errance) : ils permettraient d’ajouter d’autres poèmes de marche, comme « Ma Bohême », si le temps le permet.",
+ 9:"Deux poèmes de 1870 : « Sensation » (mars) et « Soleil et chair » (mai). Donner la date montre que tu situes les poèmes dans le recueil.",
+ 10:"Les négations parallèles disent le contraire d’un discours : le poète renonce à parler pour sentir. La répétition du credo parodie la prière chrétienne : la foi est déplacée vers Vénus. Dans les deux cas, l’émancipation passe par le corps et la nature.",
+ 11:"« Enfin » annonce la dernière étape, la plus originale : l’écriture elle-même.",
+ 12:"La création poétique est elle-même un lieu d’émancipation : le poème est l’acte de liberté. C’est la partie qui va le plus loin dans la réponse.",
+ 13:"Deux poèmes : « Ma Bohême » (la lyre devient dérisoire) et « Roman » (invention d’un verbe). Les dates sont données : second cahier, automne 1870 ; 29 septembre 1870.",
+ 14:"La comparaison burlesque rabaisse puis réinvente l’instrument de la poésie ; le néologisme prouve qu’on invente sa langue. Les deux procédés montrent un poète libre de ses modèles.",
+ 15:"La réponse reprend « seulement » : la révolte est un moteur, mais pas le seul. L’ouverture renvoie au parcours, vers d’autres poètes qui libèrent la poésie."},
+ g:{
+ 1:{r:"Majuscule à « Ouvriers », mot répété, et « Sire » qui interpelle un roi : répétition et apostrophe.",x:"L’ouvrier élève la voix devant le roi et donne à sa condition une fierté. La répétition martèle le mot.",l:"Première forme de la révolte : politique et sociale. Le peuple prend la parole."},
+ 2:{r:"C’est la dernière ligne du poème : une chute. Elle s’adresse par ironie aux « Messieurs de Cassagnac ».",x:"La chute retourne le poème : les morts de 92 sont revendiqués par ceux qui soutiennent l’Empire.",l:"La révolte vise aussi la mémoire politique : on s’émancipe en dénonçant les récupérations."},
+ 3:{r:"Le vers oppose un Dieu de luxe (« nappes damassées ») aux soldats morts dont parle la suite du poème. Les mots de luxe sont concrets.",x:"Le Dieu « rit » pendant que d’autres meurent : le contraste choque.",l:"La révolte atteint la religion alliée aux puissants : troisième domaine de l’argument (religieux)."},
+ 4:{r:"Deux propositions négatives parallèles : « ne… pas », « ne… rien ».",x:"Le poète se promet de se taire et de ne rien penser : il veut sentir plutôt que parler.",l:"Émancipation par la nature : il se libère du langage et de la pensée, loin de la révolte."},
+ 5:{r:"Le vers répète « je crois en toi » et s’adresse à « Divine mère » : répétition et apostrophe, dans un vocabulaire religieux.",x:"On reconnaît le ton d’un credo, mais adressé à Vénus : c’est une parodie.",l:"L’émancipation est aussi religieuse et sensuelle : il change l’objet de sa foi."},
+ 6:{r:"Le mot « comme » introduit une comparaison entre des élastiques et des lyres.",x:"Rapprocher un instrument noble et des élastiques de chaussures est burlesque : on ramène la poésie à la réalité.",l:"Rimbaud détourne un symbole traditionnel de la poésie : il s’émancipe des modèles."},
+ 7:{r:"Le verbe « Robinsonne » est formé sur le nom Robinson : c’est un mot inventé, un néologisme.",x:"Le suffixe verbal donne un air amusant : le cœur « fait le Robinson ». On sent l’ironie envers les lectures romanesques.",l:"Inventer un mot, c’est inventer sa langue : la poésie devient un acte de liberté."}},
+ tips:["Pour un sujet en « seulement », la dernière partie doit apporter une voie nouvelle.","Cite des poèmes différents dans chaque partie : cela montre que tu connais tout le recueil.","Donne la date quand tu la connais (mars 1870, mai 1870…).","Un procédé se nomme, se montre dans la citation, puis se relie à l’idée."]};
+BF_EX.d4={
+ intro:"<p>Le sujet commence par <b>« dans quelle mesure »</b> et parle de <b>création poétique</b> : on cherche en quoi écrire est un acte de liberté, et où cette liberté s’arrête.</p><p>Le plan : I. détourner les modèles ; II. dire ce que les conventions interdisent ; III. une liberté inachevée (le poète doute et se moque de lui-même).</p>",
+ parts:{
+ 0:"L’amorce utilise l’étymologie (<i>poiein</i>, « faire »). C’est la clé « genre » : on part de ce qu’est la poésie. Elle prépare un sujet qui parle de création.",
+ 1:"On présente l’œuvre (22 poèmes, 1870) et on reformule le sujet avec ses mots : modèles, détournement, liberté.",
+ 2:"« En quoi… et est-elle complète ? » : la deuxième moitié annonce la nuance attendue par « dans quelle mesure ».",
+ 3:"Trois étapes : s’affranchir des modèles, dire l’interdit, constater que la liberté est inachevée.",
+ 4:"Première idée : détourner les modèles reçus. L’argument annonce deux modèles (Ophélie et Vénus).",
+ 5:"Deux preuves de deux poèmes (« Ophélie », « Vénus Anadyomène »). Chaque poème reprend un modèle traditionnel et le déforme.",
+ 6:"L’asyndète et l’exclamation donnent l’élan ; l’oxymore détruit l’image classique de la beauté. Dans les deux cas, le procédé est relié à l’idée d’émancipation poétique.",
+ 7:"La transition fait le lien : cette liberté sert à dire ce que les conventions interdisent.",
+ 8:"Deuxième idée : la poésie permet de dire l’interdit, c’est-à-dire la satire sociale et politique.",
+ 9:"Une satire sociale (« À la musique ») et une satire politique (« Rages de Césars ») : deux domaines, deux poèmes.",
+ 10:"Les mots péjoratifs dessinent une caricature physique ; la métaphore de l’ivresse ridiculise le pouvoir sans respect. Le langage libre, familier, est lui-même une forme d’émancipation.",
+ 11:"« Cependant » annonce la nuance : cette liberté reste fragile.",
+ 12:"Troisième idée : le jeune poète se moque de lui-même, le recueil garde ses hésitations. C’est la partie qui répond à « dans quelle mesure ».",
+ 13:"Deux preuves d’autodérision (« Roman », « Les reparties de Nina ») et une remarque sur le manuscrit, tirée du dossier de Marc. Mélanger preuves de texte et remarque sur l’œuvre montre une connaissance large.",
+ 14:"L’ironie tournée contre soi montre un poète qui doute ; la chute prosaïque ramène le rêve à la réalité. Ces procédés servent la nuance du sujet.",
+ 15:"La conclusion répond : oui, la création est un acte d’émancipation, mais ironique et inachevée. L’ouverture renvoie au parcours « Émancipations créatrices »."},
+ g:{
+ 1:{r:"Des mots juxtaposés (« Ciel ! Amour ! Liberté ! ») sans « et » entre eux : c’est une asyndète, avec des exclamations.",x:"L’enchaînement rapide donne un élan, comme un cri de joie. Le point d’exclamation exprime l’émotion.",l:"Un modèle littéraire (Ophélie) est transformé en figure de liberté : la poésie détourne ses modèles."},
+ 2:{r:"Deux mots de sens contraire réunis : « belle » et « hideusement » : c’est un oxymore.",x:"On attend une beauté idéale, on reçoit une laideur : le choc détruit l’image classique de Vénus.",l:"La poésie s’autorise tous les sujets, même ceux que la tradition juge laids : c’est une émancipation poétique."},
+ 3:{r:"L’adjectif « poussifs » (essoufflés, ridicules) et le verbe « étranglent » sont des mots péjoratifs.",x:"Les notables sont dessinés comme des corps gênés par la chaleur : la caricature fait rire et critique.",l:"Dire la satire sociale est dire l’interdit : la poésie devient liberté de ton."},
+ 4:{r:"« Soûl » est un mot familier ; l’ivresse sert de métaphore au pouvoir de l’empereur.",x:"Le ton est irrespectueux : on ridiculise le pouvoir sans précaution.",l:"Satire politique : le langage libre est lui-même une émancipation."},
+ 5:{r:"Le vers ironise sur les sonnets et sur la poésie : l’auteur parle de lui-même (autodérision).",x:"Le poète se moque de sa propre poésie : le lecteur sent un doute.",l:"La liberté n’est pas triomphante : elle est mêlée de doute, donc inachevée."},
+ 6:{r:"La dernière réplique est courte et prosaïque : « Et mon bureau ? ». C’est une chute.",x:"Le rêve amoureux est brutalement ramené à une préoccupation matérielle : le lyrisme est dégonflé.",l:"Cette ironie envers le lyrisme montre une liberté qui s’exerce même contre la poésie amoureuse."}},
+ tips:["La partie III d’une dissertation en « dans quelle mesure » montre les limites.","Mélanger preuves de texte et informations sur l’œuvre (manuscrit, dates) enrichit la copie.","Nomme précisément le procédé : asyndète, oxymore, chute…","Termine chaque analyse par le mot du sujet (création, émancipation)."]};
+
+/* Explications détaillées des copies types (commentaires) */
+BF_EX.c1={
+ intro:"<p>Un commentaire ne résume pas l’extrait : il répond à une <b>question de lecture</b> (le projet de lecture) en suivant des <b>axes</b>, c’est-à-dire des idées qui regroupent plusieurs procédés. Ici, la question est : comment Dorante fait-il du mensonge un art de la séduction ?</p><p>Axe I : le mensonge est une méthode. Axe II : Dorante ridiculise le discours des savants au profit du prestige militaire. Axe III : ce discours fait rire parce qu’il est dit à un valet complice, sous les yeux du public. Le texte est affiché au-dessus : retrouve-y chaque citation.</p>",
+ parts:{
+ 0:"L’amorce utilise la clé « mouvement et époque » : on décrit le cadre du XVIIe siècle (séduire, bien parler, paraître) avant d’entrer dans l’extrait. Elle prépare l’idée que la parole est une arme.",
+ 1:"On présente le texte : œuvre, auteur, date, situation. Le lecteur doit comprendre qui parle à qui et pourquoi (Dorante explique à Cliton pourquoi la fiction est plus efficace que la vérité). Pas plus de trois phrases.",
+ 2:"Le projet de lecture a deux volets : « comment » (le moyen : le mensonge devient un art) et « que révèle » (le sens : ce que cela dit de la comédie). Les axes y répondent.",
+ 3:"On annonce les axes dans l’ordre du texte et de la progression : méthode, moquerie, comique.",
+ 4:"L’idée de l’axe I est une phrase affirmative : « le mensonge est une technique, presque un métier ».",
+ 5:"Une citation courte (v. 13-14), avec les numéros de vers : c’est le texte qui prouve l’idée.",
+ 6:"Ordre à imiter : procédé (énumération d’infinitifs), effet (allure de mode d’emploi), sens (mentir est un jeu de scène, grâce au mot « grimace »). Les trois éléments se suivent dans chaque phrase.",
+ 7:"La transition fait avancer l’idée : la méthode ne vaut que par son public, d’où l’axe II.",
+ 8:"Idée de l’axe II : Dorante ridiculise les savoirs de la justice et fait de l’apparence militaire l’argument de la séduction.",
+ 9:"Deux citations : le discours imaginaire du juriste (v. 3-4), puis le jugement de Dorante (v. 11). Les citations viennent de deux endroits du texte.",
+ 10:"L’énumération pédante rend le jargon ridicule ; l’exclamation ironique fait rire aux dépens du juriste. Le rapprochement avec I,1 (« la robe » contre « l’épée ») montre que la scène est cohérente avec le début de la pièce.",
+ 11:"La transition annonce que le comique naît de la situation : le discours est dit à un valet.",
+ 12:"Idée de l’axe III : le spectateur et le valet voient l’absurdité du discours. C’est l’axe qui touche à la représentation théâtrale.",
+ 13:"Une seule citation, les deux derniers vers de l’extrait (v. 23-24) : le dernier mouvement résume l’effet recherché.",
+ 14:"La chute en forme de maxime généralise ; l’ironie dramatique (le public sait que Dorante est menteur) explique le rire. On relie ainsi une notion de théâtre à l’effet sur le spectateur.",
+ 15:"Trois temps : bilan par axe, réponse à la question de lecture, ouverture vers une autre scène (II,6). Pas de nouvelle analyse."},
+ g:{
+ 1:{r:"Une suite de verbes à l’infinitif (« mentir », « jurer », « étaler », « faire sonner »…) : c’est une énumération d’infinitifs. Le vers 13 est formulé comme une règle générale.",x:"Les infinitifs se suivent comme les étapes d’un mode d’emploi. « Grimace » est un mot de théâtre : une mimique, un jeu de visage.",l:"Axe I : le mensonge est une technique. Le mot « grimace » rapproche le menteur d’un acteur."},
+ 2:{r:"Dorante imagine les paroles d’un autre, entre guillemets : c’est du discours rapporté, suivi d’une longue liste de noms de textes et d’auteurs de droit.",x:"La liste est trop longue et trop savante : elle devient ridicule. On s’amuse du jargon.",l:"Axe II : Dorante se moque du savoir des juristes pour valoriser l’allure du soldat."},
+ 3:{r:"Un point d’exclamation et l’adjectif « joli » : Dorante pense le contraire de ce qu’il dit, c’est une antiphrase. L’expression « homme à paragraphe » désigne le juriste.",x:"On entend la moquerie dans la voix de Dorante : l’éloge apparent est une critique.",l:"Axe II : il prend parti pour l’épée contre la robe (voir I,1)."},
+ 4:{r:"Les deux derniers vers sont une conclusion à valeur générale : « passe pour homme illustre » : c’est une chute en forme de maxime.",x:"La phrase généralise : celui qui parle ainsi « passe pour » illustre. L’apparence suffit à obtenir du crédit.",l:"Axe III : le spectateur sait que Dorante ment et l’entend dire en toute franchise sa technique à son valet : c’est l’ironie dramatique, source de rire."}},
+ tips:["Dans un commentaire, chaque phrase d’analyse suit l’ordre : procédé, effet, sens.","Les citations sont courtes et accompagnées des numéros de vers.","Les axes répondent au projet de lecture : relis-le avant d’écrire la conclusion.","Ne raconte pas l’extrait : explique ce qu’il fait."]};
+BF_EX.c2={
+ intro:"<p>Même méthode : une question de lecture à deux volets (un mensonge revendiqué comme une habileté ; la complicité entre le menteur, son valet et le public). Les trois axes forment une progression : <b>se féliciter</b> (I), <b>théoriser</b> (II), <b>avouer</b> (III).</p><p>Le texte est affiché au-dessus : retrouve chaque citation et son contexte.</p>",
+ parts:{
+ 0:"L’amorce utilise la clé « thème ou citation » : une citation célèbre peut ouvrir un commentaire si elle mène au sujet. Ici, sur scène, la feinte est un pacte : cela prépare le mensonge. La source exacte de cette formule est discutée : on écrit « formule de Hugo ».",
+ 1:"On présente la situation : Dorante vient d’inventer un mariage pour échapper à celui qu’on lui propose. Resté seul avec Cliton, il se vante de son habileté, puis avoue la vérité.",
+ 2:"Deux volets : « comment cette scène fait-elle du mensonge une habileté revendiquée » (le moyen) et « que montre-t-elle de la complicité » (le sens).",
+ 3:"Annonce : autosatisfaction, éloge du mensonge, révélation au valet.",
+ 4:"Idée de l’axe I : Dorante se félicite comme un acteur qui sort de scène.",
+ 5:"Deux citations de questions et de comparaison : « mon artifice » (mot de théâtre) et « quelque sot » (comparaison avec un autre).",
+ 6:"Les questions rhétoriques montrent un personnage qui cherche l’applaudissement ; le portrait du sot valorise sa ruse. Les deux procédés servent la même idée : Dorante se met en valeur.",
+ 7:"Transition : l’autosatisfaction mène à un éloge général du mensonge.",
+ 8:"Idée de l’axe II : le mensonge devient une habileté utile, élevée au rang de principe.",
+ 9:"Une seule citation, la plus célèbre de la scène : on peut faire un paragraphe avec un seul vers s’il est bien expliqué.",
+ 10:"L’exclamation et l’adjectif « utile » présentent le mensonge comme une technique, pas comme une faute. La reprise de la formule de I,6 prouve que l’idée est constante dans la pièce.",
+ 11:"Transition : reste la réaction du valet.",
+ 12:"Idée de l’axe III : la scène devient comique par la révélation faite à Cliton, et par ricochet au public.",
+ 13:"Deux citations très courtes : une réplique brève et un seul mot (« Industrie »). La brièveté est ici le procédé.",
+ 14:"Le rythme vif d’un dialogue de théâtre, puis un mot unique qui ramène l’imposture à une habileté. Le comique naît de l’aplomb.",
+ 15:"Bilan par axes, réponse à la question de lecture, ouverture vers I,6 qui pose la théorie du mensonge."},
+ g:{
+ 1:{r:"Une phrase interrogative : Dorante interroge Cliton, mais il attend des compliments plus qu’une réponse : question rhétorique.",x:"Il réclame l’admiration de son valet comme un acteur attend les applaudissements. « Artifice » est un mot de théâtre.",l:"Axe I : un personnage qui se félicite d’abord."},
+ 2:{r:"Le mot « sot » désigne un autre homme moins habile : Dorante se compare pour se valoriser.",x:"En montrant l’échec d’un autre, il fait briller sa propre ruse.",l:"Axe I : autosatisfaction ; il se pose en meilleur menteur."},
+ 3:{r:"Un point d’exclamation et l’adjectif « utile » : une exclamation. Le mot « secret » évoque une recette.",x:"Dorante présente le mensonge comme un outil efficace, pas comme une faute.",l:"Axe II : éloge du mensonge, qui reprend la formule de I,6 (« mentir à propos »)."},
+ 4:{r:"Une réplique brève, coupée par un point-virgule : la phrase avance par petits blocs.",x:"Le rythme est vif, comme dans un dialogue de théâtre où les répliques s’enchaînent.",l:"Axe III : Dorante dit la vérité à son valet ; le spectateur est déjà complice."},
+ 5:{r:"Une réplique d’un seul mot, avec une majuscule et un point : « Industrie. »",x:"Un mot suffit à résumer ; il adoucit l’idée de mensonge en celle d’habileté. L’aplomb est comique.",l:"Axe III : un seul mot ramène l’imposture à un savoir-faire."}},
+ tips:["Un seul vers bien expliqué peut suffire à un paragraphe.","La brièveté d’une réplique est aussi un procédé : sa forme a un effet.","Appuie chaque axe sur une citation différente de la scène.","Termine par une ouverture vers une autre scène ou une autre œuvre du parcours."]};
+BF_EX.c3={
+ intro:"<p>Un commentaire de poème regroupe les procédés par idée. Ici, trois axes suivent la progression de « Sensation » : la promenade rêvée (I), l’abandon de la parole et de la pensée (II), l’errance heureuse (III).</p><p>Le poème est affiché au-dessus. Les numéros de vers aident à retrouver les citations.</p>",
+ parts:{
+ 0:"L’amorce utilise la clé « mouvement et époque » : du romantisme au symbolisme, la nature est un miroir de l’âme. Elle prépare l’idée que le poète cherche une expérience plus qu’une description.",
+ 1:"On présente le poème : titre, date (mars 1870), âge de l’auteur, place dans le recueil et parcours. Quelques repères suffisent.",
+ 2:"Le projet de lecture est lié au parcours : en quoi la marche rêvée est-elle une émancipation ? Les deux adjectifs « sensuelle » et « poétique » annoncent deux sens à découvrir.",
+ 3:"Annonce : promenade libre, abandon de la parole et de la pensée, errance amoureuse.",
+ 4:"L’idée de l’axe I : le poème commence par une promenade tournée vers l’avenir (le futur).",
+ 5:"Deux citations des vers 1 et 2. Les citations suivent l’ordre du poème, ce qui rend l’analyse facile à suivre.",
+ 6:"Le futur transforme la marche en projet de liberté ; le participe « picoté » rend le contact physique de la nature. Chaque procédé a son effet.",
+ 7:"Transition : la marche conduit à un abandon plus radical.",
+ 8:"L’idée de l’axe II : le poète abandonne le langage et la pensée pour être « pure sensation ».",
+ 9:"Une citation centrale (v. 5), situant le vers au milieu du poème : c’est le pivot du commentaire.",
+ 10:"Les négations parallèles expriment un désir de fusion ; le paradoxe est qu’un poème dit son refus de parler. On y voit que Rimbaud s’émancipe du langage conventionnel.",
+ 11:"Transition : l’abandon débouche sur une errance heureuse.",
+ 12:"L’idée de l’axe III : le poème s’achève sur une errance amoureuse, présentée comme un bonheur.",
+ 13:"Deux citations des deux derniers vers : l’errance (« loin, bien loin ») puis le bonheur (« comme avec une femme »).",
+ 14:"Répétition et comparaison disent le désir de partir ; la comparaison finale unit nature et désir : l’émancipation est aussi sensuelle.",
+ 15:"Bilan par axes, puis ouverture vers « Ma Bohême », à la fin du recueil, où l’errance devient création."},
+ g:{
+ 1:{r:"Des verbes au futur (« j’irai ») et la couleur « bleus » qui teinte les soirs.",x:"Le futur transforme la marche en promesse : elle n’a pas encore lieu, c’est un rêve. « Bleus » installe une ambiance douce et irréelle.",l:"Axe I : la marche rêvée est déjà une liberté."},
+ 2:{r:"Un participe passé, « picoté », qui exprime une sensation tactile : le poète subit la piqûre des blés.",x:"On sent la piqûre légère des épis : le corps est en contact avec la nature.",l:"Axe I : la liberté est sensuelle, pas seulement imaginée."},
+ 3:{r:"Deux propositions négatives qui se répondent : « ne… pas », « ne… rien » : c’est un parallélisme.",x:"Le poète se promet de se taire et de ne rien penser. Le rythme régulier ressemble à un refus calme.",l:"Axe II : le paradoxe est qu’un poème dit le refus de parler : Rimbaud s’émancipe du langage habituel."},
+ 4:{r:"La répétition de « loin » et la comparaison introduite par « comme » (« comme un bohémien »).",x:"La répétition allonge la distance ; le bohémien est un vagabond libre.",l:"Axe III : l’errance est un désir de partir, qui annonce « Ma Bohême »."},
+ 5:{r:"Le mot « comme » introduit une comparaison entre le bonheur de la nature et celui que l’on éprouve avec une femme.",x:"La nature devient sensuelle : le bonheur est comparé à un bonheur amoureux.",l:"Axe III : l’émancipation est aussi sensuelle."}},
+ tips:["Cite les vers dans l’ordre du poème : cela rend le commentaire facile à suivre.","Un paradoxe (dire le refus de parler) est une idée riche : fais-en le cœur d’un paragraphe.","Appuie l’ouverture sur un autre poème du recueil.","Précise la date quand elle est connue (mars 1870)."]};
+BF_EX.c4={
+ intro:"<p>« Le Dormeur du val » est un sonnet. Le commentaire suit la progression du poème : un tableau idyllique (I), des signes inquiétants (II), la chute qui dénonce la guerre (III).</p><p>L’effet vient de la <b>chute</b> : tout le poème prépare le dernier vers. Le poème est affiché au-dessus.</p>",
+ parts:{
+ 0:"L’amorce utilise la clé « contexte historique » : la guerre de 1870. Elle conduit du contexte vers le poème : un paysage paisible qui cache une mort.",
+ 1:"On présente le sonnet : titre, recueil, auteur, circonstances (deuxième fugue, automne 1870) et ce qu’il décrit, sans révéler plus que nécessaire.",
+ 2:"Question de lecture : comment un paysage paisible fait-il émerger la dénonciation de la guerre ? Elle contient le chemin (de la douceur à la dénonciation).",
+ 3:"Annonce : tableau idyllique, signes inquiétants, chute.",
+ 4:"Idée de l’axe I : le poème s’ouvre sur un paysage plein de vie et de lumière.",
+ 5:"Deux citations : le premier vers (la nature) et le vers 8 (le soldat qui paraît dormir).",
+ 6:"La personnification rend la nature vivante ; la métaphore « lit vert » et la lumière qui « pleut » installent la douceur du sommeil, sans mention de la mort.",
+ 7:"Transition : quelques détails inquiètent déjà.",
+ 8:"Idée de l’axe II : des signes inquiétants se glissent dans le tableau.",
+ 9:"Deux citations des vers 11 et 12 : l’apostrophe à la Nature, puis la négation sur les parfums.",
+ 10:"L’apostrophe et l’impératif laissent entendre la pitié ; la négation signale l’absence de vie sans la nommer. Le lecteur comprend avant le texte.",
+ 11:"Transition : la chute rend explicite ce que le texte laissait entendre.",
+ 12:"Idée de l’axe III : la chute révèle la mort et dénonce la guerre, sans commentaire.",
+ 13:"Une seule citation, le dernier vers : tout le poème y converge.",
+ 14:"La chute reprend le mot « trou » du premier vers pour retourner l’image ; le poète dénonce la guerre par un simple fait. La forme du sonnet renforce l’effet.",
+ 15:"Bilan par axes, réponse à la question de lecture, ouverture vers « Le Mal » : le poème s’inscrit dans la révolte du recueil contre la guerre."},
+ g:{
+ 1:{r:"Le verbe « chante » est attribué à une rivière : c’est une personnification. L’expression « trou de verdure » est une image : une métaphore.",x:"La nature est vivante et accueillante : le val est un refuge. Le mot « trou » reviendra à la fin.",l:"Axe I : paysage idyllique, qui rendra la chute plus brutale."},
+ 2:{r:"« Lit vert » compare l’herbe à un lit : c’est une métaphore. La lumière qui « pleut » est une image.",x:"L’herbe devient un lit, la lumière une pluie douce : le soldat semble dormir.",l:"Axe I : douceur du sommeil, sans mention de la mort."},
+ 3:{r:"« Nature » interpelle la Nature : c’est une apostrophe. « Berce-le » est un impératif ; « chaudement » s’oppose à « froid ».",x:"Le poète parle à la Nature comme on parle à une mère : il demande de la tendresse. Le mot « froid » trahit déjà la mort.",l:"Axe II : un signe inquiétant, mêlé de pitié."},
+ 4:{r:"Une négation (« ne… pas ») : le poète dit ce qui n’est pas.",x:"On comprend l’absence de vie sans qu’elle soit nommée.",l:"Axe II : le lecteur comprend avant le texte."},
+ 5:{r:"C’est le dernier vers : une chute. Le mot « trou » reprend celui du premier vers ; « rouges » est une couleur vive.",x:"Le « trou de verdure » devient la blessure du corps : l’image est retournée. Le fait est dit simplement, sans commentaire.",l:"Axe III : la guerre est dénoncée par un simple fait."}},
+ tips:["Dans un sonnet, la chute (dernier vers) est souvent le sommet : prépare-la dans les axes précédents.","Ce que le poème ne dit pas (la mort, nommée à la fin seulement) peut être un procédé.","Un procédé qui revient (le mot « trou ») crée un effet de retournement.","Relie la dernière analyse au projet de lecture."]};
+
 /* ===== v10.19 : bac de français — écrit (théâtre et poésie) ===== */
 const BFX={k:"dis",from:"",w:"men",th:"all",ax:"all",cl:null,pw:"men"};
 const BF_START=Date.UTC(2026,11,17,12,0,0),BF_END=Date.UTC(2026,11,17,16,0,0),BF_HOT=Date.UTC(2026,11,18,22,59,59);
@@ -13969,8 +14196,8 @@ const BF_PD={am:"Amorce",su:"Présentation du sujet",pb:"Problématique",an:"Ann
 const BF_PDC={am:"Amorce",su:"Présentation du texte",pb:"Problématique (projet de lecture)",an:"Annonce du plan",ar:"Idée",pr:"Citation",an2:"Procédé et effet",tr:"Transition",co:"Conclusion"};
 const BF_PW={am:"Une ou deux phrases qui mènent doucement vers le sujet.",su:"On redit le sujet avec ses mots-clés et on situe l’œuvre.",pb:"La question à laquelle tout le devoir répond.",an:"On annonce les parties, dans l’ordre.",ar:"Une phrase qui énonce l’idée du paragraphe et se relie à la problématique.",pr:"Une citation courte ou un exemple précis, avec sa référence.",an2:"On explique le procédé, son effet, puis le lien avec le sujet.",tr:"Une phrase qui relie ce qui précède à ce qui suit.",co:"Bilan, réponse claire à la problématique, ouverture."};
 const bfLs=(k,d)=>{try{return JSON.parse(lsg(k)||"")||d}catch(e){return d}};
-const bfBack=()=>BFX.from==="fast"?bfFast(BFX.k):bfHub(BFX.k);
-const bfBackL=()=>BFX.from==="fast"?"Parcours express":BF_KN[BFX.k];
+const bfBack=()=>BFX.from==="fast"?bfFast(BFX.k):BFX.grp?bfGroup(BFX.k,BFX.grp):bfHub(BFX.k);
+const bfBackL=()=>BFX.from==="fast"?"Parcours essentiel":BFX.grp?BF_GR[BFX.k][BFX.grp][1]:BF_KN[BFX.k];
 const bfPg=o=>pgOpen(Object.assign({tag:"Français · écrit · "+BF_KN[BFX.k].toLowerCase(),backLabel:bfBackL(),onBack:bfBack},o));
 const bfSec=(t,h)=>`<h2 class="mxh2">${t}</h2>${h}`;
 const bfBox=(h,w)=>`<div class="bf-box${w?" w":""}">${h}</div>`;
@@ -13980,15 +14207,15 @@ const bfMenu=h=>`<div class="bf-menu">${h}</div>`;
 
 /* ---------- compteur et tuile « à la une » ---------- */
 function bfcPart(){const n=Date.now();
-  if(n<BF_START){let d=BF_START-n;const j=Math.floor(d/864e5);d-=j*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);
-    return{s:"avant",j,h,m,t:"Jusqu’à l’épreuve : jeudi 17 décembre 2026, de 13 h à 17 h."}}
-  if(n<BF_END){let d=BF_END-n;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);return{s:"pendant",j:0,h,m,t:"L’épreuve est en cours. Il reste :"}}
+  if(n<BF_START){let d=BF_START-n;const j=Math.floor(d/864e5);d-=j*864e5;const h=Math.floor(d/36e5);
+    return{s:"avant",j,h,m:0,t:"Tu as le temps de bien te préparer, une étape à la fois. Épreuve : jeudi 17 décembre, de 13 h à 17 h."}}
+  if(n<BF_END)return{s:"pendant",j:0,h:0,m:0,t:"C’est le moment : tu es prêt. Respire, lis bien les sujets."};
   return{s:"apres",j:0,h:0,m:0,t:"L’épreuve est passée. Bien joué : tu as fait le plus dur."}}
 function bfcHtml(){
   if(lsg("vi-bfc-hide")==="1")return`<button type="button" class="bfcl" data-bf="cshow">⏳ Afficher le compteur du bac</button>`;
   const p=bfcPart();
-  const num=p.s==="apres"?"":p.s==="avant"?`<div class="bfn"><div><b>${p.j}</b><small>jour${p.j>1?"s":""}</small></div><div><b>${p.h}</b><small>heure${p.h>1?"s":""}</small></div><div><b>${p.m}</b><small>minute${p.m>1?"s":""}</small></div></div>`:`<div class="bfn"><div><b>${p.h}</b><small>heure${p.h>1?"s":""}</small></div><div><b>${p.m}</b><small>minute${p.m>1?"s":""}</small></div></div>`;
-  return`<section class="bfc${p.s==="pendant"?" go":""}" aria-label="Compte à rebours du bac de français"><h3>🎓 Bac de français</h3>${num}<p>${p.t}</p><div class="bfh"><button type="button" class="main small" data-bf="hub" data-k="dis" data-from="">⚖️ Dissertation</button><button type="button" class="small" data-bf="hub" data-k="com" data-from="">✏️ Commentaire</button><button type="button" class="small" data-bf="fast" data-k="dis" data-from="">⚡ Dernière minute</button><button type="button" class="small" data-bf="chide">Masquer</button></div></section>`}
+  const num=p.s==="avant"?`<div class="bfn"><div><b>${p.j}</b><small>jour${p.j>1?"s":""}</small></div><div><b>${p.h}</b><small>heure${p.h>1?"s":""}</small></div></div>`:"";
+  return`<section class="bfc" aria-label="Compte à rebours du bac de français"><h3>🎓 Bac de français</h3>${num}<p>${p.t}</p><div class="bfh"><button type="button" class="main small" data-bf="hub" data-k="dis" data-from="">⚖️ Dissertation</button><button type="button" class="small" data-bf="hub" data-k="com" data-from="">✏️ Commentaire</button><button type="button" class="small" data-bf="fast" data-k="dis" data-from="">⭐ Essentiel</button><button type="button" class="small" data-bf="chide">Masquer</button></div></section>`}
 function bfcDraw(){const b=$("bfc");if(!b)return;b.innerHTML=bfcHtml()}
 setInterval(()=>{try{if($("bfc"))bfcDraw()}catch(e){}},30000);
 (()=>{const m=menu;menu=function(){const r=m.apply(this,arguments);try{
@@ -14005,30 +14232,29 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const g=$("ffGrid");if(!g||FRTAB!=="ecrit"||g.querySelector(".bf-two"))return r;
   const tabs=g.querySelector(".frtabs");if(!tabs)return r;
   const cd=bfHot()?`<p class="bf-mini" id="bfMini"></p>`:"";
-  tabs.insertAdjacentHTML("afterend",`${cd}<div class="bf-two"><button type="button" class="bf-big" data-bf="hub" data-k="com" data-from=""><span aria-hidden="true">✏️</span><b>Commentaire</b><small>Textes, procédés, copies types, citations</small></button><button type="button" class="bf-big" data-bf="hub" data-k="dis" data-from=""><span aria-hidden="true">⚖️</span><b>Dissertation</b><small>Banque de citations, problématique, plan</small></button></div><button type="button" class="bf-fast" data-bf="fast" data-k="dis" data-from=""><b>⚡ Parcours dernière minute</b><small>Le chemin le plus court pour être prêt : méthode, citations, exercices</small></button><a class="bf-lnk" href="https://commentairecompose.fr/theatre-francais/" target="_blank" rel="noopener noreferrer"><b>🔗 Commentaire composé : le théâtre français</b><small>Site externe : fiches de méthode sur le théâtre</small></a>`);
-  const mi=$("bfMini");if(mi){const p=bfcPart();mi.textContent=p.s==="avant"?`⏳ Bac dans ${p.j} jour${p.j>1?"s":""}, ${p.h} h ${p.m} min (jeudi 17 décembre, 13 h).`:p.s==="pendant"?`L’épreuve est en cours : il reste ${p.h} h ${p.m} min.`:"L’épreuve est passée. Bien joué !"}
+  tabs.insertAdjacentHTML("afterend",`${cd}<div class="bf-two"><button type="button" class="bf-big" data-bf="hub" data-k="com" data-from=""><span aria-hidden="true">✏️</span><b>Commentaire</b><small>Textes, procédés, copies types, citations</small></button><button type="button" class="bf-big" data-bf="hub" data-k="dis" data-from=""><span aria-hidden="true">⚖️</span><b>Dissertation</b><small>Banque de citations, problématique, plan</small></button></div><button type="button" class="bf-fast" data-bf="fast" data-k="dis" data-from=""><b>⭐ Parcours essentiel</b><small>Les étapes qui comptent le plus, dans l’ordre, à ton rythme</small></button><a class="bf-lnk" href="https://commentairecompose.fr/theatre-francais/" target="_blank" rel="noopener noreferrer"><b>🔗 Commentaire composé : le théâtre français</b><small>Site externe : fiches de méthode sur le théâtre</small></a>`);
+  const mi=$("bfMini");if(mi){const p=bfcPart();mi.textContent=p.s==="avant"?`Bac dans ${p.j} jour${p.j>1?"s":""} : une étape à la fois, tu as le temps.`:p.s==="pendant"?"C’est le moment : tu es prêt.":"L’épreuve est passée. Bien joué !"}
   }catch(x){console.error(x)}return r}})();
 
 /* ---------- accueil de la dissertation / du commentaire ---------- */
-function bfHub(k){BFX.k=k;BFX.from="";const dis=k==="dis";
-  const mn=`<p class="sub">Œuvres : <b>Le Menteur</b> (Corneille, parcours « Mensonge et comédie ») et <b>le Cahier de Douai</b> (Rimbaud, parcours « Émancipation(s) créatrice(s) »). Objets d’étude : théâtre et poésie.</p>`;
-  const items=[
-   ["fast","⚡ Parcours dernière minute","Pas à pas, avec ta progression"],
-   ["meth","🧭 La méthode",dis?"Sujet, problématique, plan, paragraphe, 4 h":"Lire, projet de lecture, plan, paragraphe, 4 h"],
-   ["probl","❓ Formuler la problématique","Méthode, exemples, exercices"],
-   dis?["plan","🧱 Construire un plan","Méthode, classer des idées, QCM"]:["plan","🧱 Construire le plan des axes","Méthode, classer des idées, QCM"],
-   ["am","🎣 Les amorces","Quatre clés, des exemples, à éviter"],
-   ["bank","💬 Banque de citations : Le Menteur",BF_MEN.length+" citations, tout le texte","","men"],
-   ["bank","🌹 Banque de citations : Cahier de Douai",BF_DOU.length+" citations, les 22 poèmes","","dou"],
-   ["para","🧩 Le paragraphe : argument, preuve, analyse","Méthode et auto-évaluation"],
-   ["cops","📄 Copies types cliquables",dis?BF_COP.length+" dissertations rédigées":BF_COM.length+" commentaires rédigés"],
-   ["proc","🎨 Procédés et figures","Généraux, théâtre, poésie"],
-   ["ctx","🏛️ Contexte des œuvres","Théâtre, Le Menteur, poésie, Cahier de Douai"],
-   ["suj","🔗 Sujets et parcours","Comment relier un sujet au parcours"],
-   ["qcm","🎯 QCM","Citations, effets, œuvres, méthode"]];
+const BF_GR={
+ dis:{meth:["🧭","Méthode","Sujet, problématique, plan, amorces, paragraphe",[["meth","🧭 La méthode","Les étapes, de l’analyse du sujet à la conclusion"],["probl","❓ La problématique","Méthode, exemples, exercices"],["plan","🧱 Le plan","Méthode et idées à classer"],["am","🎣 Les amorces","Quatre clés, des exemples"],["para","🧩 Le paragraphe","Argument, preuve, analyse"]]],
+  cit:["💬","Citations et contexte","Banques sur toute l’œuvre, contexte, parcours",[["bank","💬 Citations : Le Menteur",BF_MEN.length+" citations, de l’épître à l’acte V","men"],["bank","🌹 Citations : Cahier de Douai",BF_DOU.length+" citations, les 22 poèmes","dou"],["ctx","🏛️ Contexte des œuvres","Théâtre, Le Menteur, poésie, Rimbaud"],["suj","🔗 Sujets et parcours","Relier un sujet au parcours"]]],
+  ent:["🏋️","S’entraîner","QCM et classement de citations",[["qcm","🎯 QCM","Choisis les parties, le nombre, le temps"],["cls","🎭 Classer des citations du Menteur","Le mensonge, le théâtre, l’amour","men"],["cls","🌹 Classer des citations de Rimbaud","Émancipation politique, poétique, personnelle","dou"]]]},
+ com:{meth:["🧭","Méthode","Lecture, projet de lecture, axes, amorces, paragraphe",[["meth","🧭 La méthode","Les étapes, de la lecture à la conclusion"],["probl","❓ Le projet de lecture","Méthode, exemples, exercices"],["plan","🧱 Les axes","Méthode et idées à classer"],["am","🎣 Les amorces","Quatre clés, des exemples"],["para","🧩 Le paragraphe","Idée, citation, procédé, effet"]]],
+  proc:["🎨","Procédés et citations","Figures, citations avec procédé et effet",[["proc","🎨 Procédés et figures","Généraux, théâtre, poésie"],["bank","💬 Le Menteur : procédé et effet",BF_MEN.length+" citations analysées","men"],["bank","🌹 Cahier de Douai : procédé et effet",BF_DOU.length+" citations analysées","dou"],["ctx","🏛️ Contexte des œuvres","Pour la présentation du texte"],["suj","🔗 Sujets et parcours","Relier un texte au parcours"]]],
+  ent:["🏋️","S’entraîner","QCM et classement de citations",[["qcm","🎯 QCM","Choisis les parties, le nombre, le temps"],["cls","🎭 Classer des citations du Menteur","Le mensonge, le théâtre, l’amour","men"],["cls","🌹 Classer des citations de Rimbaud","Émancipation politique, poétique, personnelle","dou"]]]}};
+function bfGroup(k,g){BFX.k=k;BFX.grp=g;BFX.from="";const G=BF_GR[k][g];
+  bfPg({title:G[1],sub:BF_KN[k],backLabel:BF_KN[k],onBack:()=>bfHub(k),
+   html:bfMenu(G[3].map(i=>`<button type="button" data-bf="${i[0]}" data-k="${k}" data-from="" data-grp="${g}"${i[3]?` data-w="${i[3]}"`:""}><b>${i[1]}</b><small>${i[2]}</small></button>`).join(""))})}
+function bfHub(k){BFX.k=k;BFX.from="";BFX.grp="";const dis=k==="dis",G=BF_GR[k];
+  const cards=Object.keys(G).map(g=>`<button type="button" class="bf-big" data-bf="grp" data-g="${g}" data-k="${k}"><span aria-hidden="true">${G[g][0]}</span><b>${G[g][1]}</b><small>${G[g][2]}</small></button>`).join("")
+   +(dis?`<button type="button" class="bf-big" data-bf="proc" data-k="${k}" data-from="" data-grp=""><span aria-hidden="true">🎨</span><b>Procédés</b><small>Figures et procédés, avec leur effet</small></button>`:"")+`<button type="button" class="bf-big" data-bf="cops" data-k="${k}" data-from="" data-grp=""><span aria-hidden="true">📄</span><b>${dis?"Dissertations types":"Commentaires types"}</b><small>Rédigées, à explorer en cliquant</small></button>`;
   bfPg({title:BF_KN[k],sub:dis?"Dissertation sur une œuvre au programme":"Commentaire d’un texte du programme",backLabel:"Français",onBack:()=>{FRTAB="ecrit";frHub()},
-   html:`${mn}${bfMenu(items.map(i=>`<button type="button" data-bf="${i[0]}" data-k="${k}" data-from=""${i[4]?` data-w="${i[4]}"`:""}><b>${i[1]}</b><small>${i[2]}</small></button>`).join(""))}
-   <a class="bf-lnk" href="https://commentairecompose.fr/theatre-francais/" target="_blank" rel="noopener noreferrer"><b>🔗 Commentaire composé : le théâtre français</b><small>Site externe (s’ouvre dans un nouvel onglet)</small></a>`})}
+   html:`<p class="sub">Œuvres : <b>Le Menteur</b> (parcours « Mensonge et comédie ») et <b>Cahier de Douai</b> (parcours « Émancipation(s) créatrice(s) »).</p>
+   <button type="button" class="bf-fast" data-bf="fast" data-k="${k}" data-from=""><b>⭐ Parcours essentiel</b><small>Les étapes qui comptent le plus, avec ta progression</small></button>
+   <div class="bf-two" style="margin-top:10px">${cards}</div>
+   <a class="bf-lnk" style="margin-top:10px" href="https://commentairecompose.fr/theatre-francais/" target="_blank" rel="noopener noreferrer"><b>🔗 Commentaire composé : le théâtre français</b><small>Site externe (s’ouvre dans un nouvel onglet)</small></a>`})}
 
 /* ---------- parcours dernière minute ---------- */
 function bfSteps(k){const dis=k==="dis";return dis?[
@@ -14052,10 +14278,10 @@ function bfSteps(k){const dis=k==="dis";return dis?[
  ["para","🧩 Le paragraphe : idée, citation, procédé, effet","10 min",""],
  ["cops","📄 Lire un commentaire type et cliquer sur chaque partie","20 min",""],
  ["qcm","🎯 Un QCM de 10 questions","10 min",""]]}
-function bfFast(k){BFX.k=k;BFX.from="fast";const dis=k==="dis",key="vi-bf-fast-"+k,done=bfLs(key,[]),S=bfSteps(k);
+function bfFast(k){BFX.k=k;BFX.from="fast";BFX.grp="";const dis=k==="dis",key="vi-bf-fast-"+k,done=bfLs(key,[]),S=bfSteps(k);
   const sw=`<div class="bf-chips" role="tablist" aria-label="Épreuve">${["dis","com"].map(x=>`<button type="button" role="tab" aria-selected="${x===k}" class="${x===k?"on":""}" data-bf="fast" data-k="${x}" data-from="">${BF_KN[x]}</button>`).join("")}</div>`;
   const n=done.filter(i=>i<S.length).length;
-  bfPg({title:"Parcours dernière minute",sub:BF_KN[k]+" · environ 2 h 30 pour tout faire",backLabel:BF_KN[k],onBack:()=>bfHub(k),
+  bfPg({title:"Parcours essentiel",sub:BF_KN[k]+" · environ 2 h 30 pour tout faire",backLabel:BF_KN[k],onBack:()=>bfHub(k),
    html:`${sw}<p class="sub">Fais les étapes dans l’ordre. Touche la case pour cocher, ou touche le titre pour ouvrir la page. Tu en as fait <b>${n} sur ${S.length}</b>.</p>
    ${S.map((s,i)=>`<div class="bf-step${done.includes(i)?" on":""}"><button type="button" class="bf-tick" data-bf="tick" data-i="${i}" aria-pressed="${done.includes(i)}" aria-label="Étape ${i+1} faite"><i>${done.includes(i)?"✓":i+1}</i></button><button type="button" class="bf-go" data-bf="${s[0]}" data-k="${k}" data-from="fast"${s[3]?` data-w="${s[3]}"`:""}><b>${s[1]}</b><small>${s[2]}</small></button></div>`).join("")}
    ${bfBox("<b>4 heures, comment les répartir ?</b> (repères indicatifs) : lire les sujets et choisir, 15 min · problématique et plan au brouillon, 40 min · introduction, 25 min · développement, 2 h · conclusion, 10 min · relecture, 20 min. Garde la dernière demi-heure pour relire : orthographe, accords, références des citations.")}`,
@@ -14126,9 +14352,9 @@ function bfAm(k){BFX.k=k;const o=BFX.ao||"th";BFX.ao=o;const A=BF_AM[o];
 
 /* ---------- banque de citations ---------- */
 function bfCard(e,w,k){const W=BF_W[w],ax=W.D[e[5]];
-  return`<div class="bf-cit"><blockquote class="bf-cq"><span class="bf-c">« ${esc(e[3])} »</span></blockquote>
+  return`<div class="bf-cit"><blockquote class="bf-cq"><b>« ${esc(e[3])} »</b></blockquote>
   <table class="bf-tb"><tbody><tr><th scope="row">${W.ref}</th><td>${esc(e[2])}</td></tr><tr><th scope="row">Enjeu</th><td>${esc(e[4])}</td></tr><tr><th scope="row">Ce qu’elle démontre</th><td><span class="bf-ax">${esc(ax)}</span>${esc(e[6])}</td></tr></tbody></table>
-  <details${k==="com"?" open":""}><summary>Procédé et effet</summary><p><b>Procédé :</b> <span class="bf-p">${esc(e[7])}</span></p><p><b>Effet :</b> <span class="bf-e">${esc(e[8])}</span></p></details></div>`}
+  <details${k==="com"?" open":""}><summary>Procédé et effet</summary><p><b>Procédé :</b> ${esc(e[7])}</p><p><b>Effet :</b> ${esc(e[8])}</p></details></div>`}
 function bfBank(w,k){k=k||BFX.k;BFX.k=k;BFX.w=w;BFX.th="all";BFX.ax="all";const W=BF_W[w];
   bfPg({title:"Banque de citations : "+W.t,sub:W.a+" · parcours « "+W.par+" »",html:`<div id="bfBH"></div><div id="bfBL"></div>`,
    actions:`<button type="button" class="main" data-bf="cls" data-w="${w}">Classer des citations</button><button type="button" data-bf="qcm" data-k="${k}" data-parts="${w}">🎯 QCM sur ces citations</button>`});bfBankDraw()}
@@ -14136,7 +14362,6 @@ function bfBankDraw(){const w=BFX.w,W=BF_W[w],h=$("bfBH"),l=$("bfBL");if(!h||!l)
   const L=W.E.filter(e=>(BFX.th==="all"||e[1]===BFX.th)&&(BFX.ax==="all"||e[5]===BFX.ax));
   const th=W.T.find(t=>t[0]===BFX.th);
   h.innerHTML=`<p class="sub">Chaque fiche suit le tableau du cours : <b>citation</b>, <b>${W.ref.toLowerCase()}</b>, <b>enjeu</b>, <b>ce qu’elle démontre</b>. Le procédé et l’effet se déplient.</p>
-  ${bfLeg()}
   <div class="bf-chips" aria-label="Thème"><button type="button" class="${BFX.th==="all"?"on":""}" data-bf="bth" data-v="all">Tous les thèmes</button>${W.T.map(t=>`<button type="button" class="${BFX.th===t[0]?"on":""}" data-bf="bth" data-v="${t[0]}">${t[2]} ${esc(t[1])}</button>`).join("")}</div>
   <div class="bf-chips" aria-label="Ce que la citation démontre"><button type="button" class="${BFX.ax==="all"?"on":""}" data-bf="bax" data-v="all">Tous les axes</button>${Object.keys(W.D).map(a=>`<button type="button" class="${BFX.ax===a?"on":""}" data-bf="bax" data-v="${a}">${esc(W.D[a])}</button>`).join("")}</div>
   ${th?`<p class="bf-box">${esc(th[3])}</p>`:""}<p class="sub"><b>${L.length}</b> citation${L.length>1?"s":""}</p>`;
@@ -14144,43 +14369,55 @@ function bfBankDraw(){const w=BFX.w,W=BF_W[w],h=$("bfBH"),l=$("bfBL");if(!h||!l)
 
 /* classer : citation → axe */
 function bfCls(w){BFX.w=w;const W=BF_W[w];BFX.cl={w,list:shuffle(W.E).slice(0,10),i:0,ok:0,a:-1};
-  bfPg({title:"Classer des citations",sub:W.t+" · "+Object.values(W.D).join(" · "),backLabel:"Banque",onBack:()=>bfBank(w,BFX.k),html:`<div id="bfCl" class="bf-cls"></div>`});bfClDraw()}
+  bfPg({title:"Classer des citations",sub:W.t+" · "+Object.values(W.D).join(" · "),backLabel:BFX.grp==="ent"?"S’entraîner":"Banque",onBack:()=>BFX.grp==="ent"?bfGroup(BFX.k,"ent"):bfBank(w,BFX.k),html:`<div id="bfCl" class="bf-cls"></div>`});bfClDraw()}
 function bfClDraw(){const C=BFX.cl,box=$("bfCl");if(!box)return;const W=BF_W[C.w],ax=Object.keys(W.D);
   if(C.i>=C.list.length){box.innerHTML=`<p class="bf-sc">Score : ${C.ok} sur ${C.list.length}</p>${bfBox("Plusieurs axes peuvent se défendre pour une même citation : on retient ici l’axe principal de la banque. Relis les fiches où tu t’es trompé.")}<div class="acts"><button type="button" class="main" data-bf="cls" data-w="${C.w}">Recommencer</button></div>`;return}
   const e=C.list[C.i],done=C.a>=0;
-  box.innerHTML=`<p class="sub">Citation ${C.i+1} sur ${C.list.length}</p><p class="bf-q"><span class="bf-c">« ${esc(e[3])} »</span></p><p class="sub">${W.ref} : ${esc(e[2])}. Que démontre-t-elle surtout ?</p>${ax.map((a,j)=>`<button type="button" class="bf-opt${done?(a===e[5]?" ok":j===C.a?" ko":""):""}" data-bf="clsa" data-j="${j}"${done?" disabled":""}>${esc(W.D[a])}</button>`).join("")}${done?`${bfBox(`<b>${ax[C.a]===e[5]?"Bien vu.":"Pas tout à fait."}</b> ${esc(e[6])}<br><b>Procédé :</b> ${esc(e[7])}<br><b>Effet :</b> ${esc(e[8])}`,ax[C.a]!==e[5])}<div class="acts"><button type="button" class="main" data-bf="clsn">${C.i+1<C.list.length?"Suivante":"Voir mon score"}</button></div>`:""}`}
+  box.innerHTML=`<p class="sub">Citation ${C.i+1} sur ${C.list.length}</p><p class="bf-q"><b>« ${esc(e[3])} »</b></p><p class="sub">${W.ref} : ${esc(e[2])}. Que démontre-t-elle surtout ?</p>${ax.map((a,j)=>`<button type="button" class="bf-opt${done?(a===e[5]?" ok":j===C.a?" ko":""):""}" data-bf="clsa" data-j="${j}"${done?" disabled":""}>${esc(W.D[a])}</button>`).join("")}${done?`${bfBox(`<b>${ax[C.a]===e[5]?"Bien vu.":"Pas tout à fait."}</b> ${esc(e[6])}<br><b>Procédé :</b> ${esc(e[7])}<br><b>Effet :</b> ${esc(e[8])}`,ax[C.a]!==e[5])}<div class="acts"><button type="button" class="main" data-bf="clsn">${C.i+1<C.list.length?"Suivante":"Voir mon score"}</button></div>`:""}`}
 
 /* ---------- le paragraphe ---------- */
 function bfPara(k){BFX.k=k;const dis=k==="dis",c=dis?BF_COP[0]:BF_COM[0],i0=c.P.findIndex(p=>p[0]==="ar");
   const seg=[c.P[i0],c.P[i0+1],c.P[i0+2]],names=dis?["Argument","Preuve","Analyse"]:["Idée","Citation","Procédé et effet"];
   const chk=dis?["L’argument énonce une idée, pas un fait.","L’argument se relie à la problématique.","La preuve est une citation courte, avec acte et scène.","L’analyse nomme un procédé précis.","L’analyse explique l’effet.","La dernière phrase revient au sujet."]:["L’idée dit ce que le texte fait.","La citation est courte, avec numéros de vers ou de lignes.","Le procédé est nommé précisément.","L’effet est expliqué (sur le lecteur ou le spectateur).","La dernière phrase revient au projet de lecture."];
   const ex=seg.map((p,i)=>`<p><span class="bf-ax">${names[i]}</span> ${bfTk(p[1])}</p>`).join("");
-  bfPg({title:"Le paragraphe",sub:dis?"Argument, preuve, analyse":"Idée, citation, procédé, effet",html:`<p>Un paragraphe est une <b>brique</b> : il défend une idée, la prouve avec le texte et l’explique. ${dis?"Dans la dissertation, on le construit en trois temps.":"Dans le commentaire, on le construit autour d’une citation et de son effet."}</p>${bfLeg()}<div class="bf-txt bf-cp">${ex}</div><p class="sub">Exemple tiré de la copie type « ${esc(c.t)} ».</p>${bfSec("Auto-évaluation",`<p class="sub">Relis un de tes paragraphes et coche ce qui est vrai.</p>${chk.map(x=>`<button type="button" class="bf-chk" data-bf="chk" aria-pressed="false"><i>·</i><span>${x}</span></button>`).join("")}`)}`,
+  bfPg({title:"Le paragraphe",sub:dis?"Argument, preuve, analyse":"Idée, citation, procédé, effet",html:`<p>Un paragraphe est une <b>brique</b> : il défend une idée, la prouve avec le texte et l’explique. ${dis?"Dans la dissertation, on le construit en trois temps.":"Dans le commentaire, on le construit autour d’une citation et de son effet."}</p><div class="bf-txt bf-cp bf-mask">${ex}</div><p class="sub">Touche un mot souligné pour voir ses couleurs. Exemple tiré de la copie type « ${esc(c.t)} ».</p>${bfSec("Auto-évaluation",`<p class="sub">Relis un de tes paragraphes et coche ce qui est vrai.</p>${chk.map(x=>`<button type="button" class="bf-chk" data-bf="chk" aria-pressed="false"><i>·</i><span>${x}</span></button>`).join("")}`)}`,
    actions:`<button type="button" class="main" data-bf="cops" data-k="${k}">📄 Voir une copie complète</button>`})}
 
 /* ---------- copies types ---------- */
 function bfCops(k){BFX.k=k;const L=bfCopList(k),dis=k==="dis";
   bfPg({title:dis?"Dissertations types":"Commentaires types",sub:"Touche une partie ou un mot coloré pour comprendre pourquoi cela rapporte des points",
    html:`<p>Chaque copie est entièrement rédigée. Les citations sont courtes et exactes.${dis?"":" Le texte commenté est affiché au-dessus."}</p>${bfMenu(L.map(c=>`<button type="button" data-bf="copy" data-id="${c.id}" data-k="${k}"><b>${esc(c.t)}</b><small>${dis?esc(c.sujet):c.texte.src}</small></button>`).join(""))}`})}
+const bfNorm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function bfDef(txt){const T=bfNorm(txt),out=[];
+  BF_PR.forEach(g=>g.l.forEach(r=>{if(/comique|phrases|pronoms|niveaux|connotation/i.test(r[0]))return;
+    const terms=r[0].split(/,|\/| et /).map(x=>bfNorm(x.trim())).filter(x=>x.length>=5&&x!=="pointe").map(x=>x.length>=9?x.slice(0,8):x.length>=6?x.slice(0,5):x);
+    if(terms.some(t=>new RegExp("\\b"+t).test(T))&&!out.includes(r))out.push(r)}));return out.slice(0,3)}
 function bfCopy(id){const c=bfCopGet(id);if(!c)return;const k=c.kind==="dis"?"dis":"com";BFX.k=k;BFX.cp=id;
-  const NM=k==="dis"?BF_PD:BF_PDC;
+  const NM=k==="dis"?BF_PD:BF_PDC,X=BF_EX[id]||{parts:{},g:{},tips:[]};
   const txt=c.texte?`<div class="bf-txt"><small>${c.texte.src}</small>${c.texte.l.map(l=>`<p>${l[0]?`<span class="bf-sp">${esc(l[0])}</span>`:""}${esc(l[1])}</p>`).join("")}</div>`:"";
-  const parts=c.P.map((p,i)=>`<div class="bf-part"><button type="button" class="bf-lb" data-bf="lb" data-i="${i}" aria-expanded="false">${NM[p[0]]||p[0]}</button><p class="bf-cp">${bfTk(p[1])}</p><div class="bf-box" id="bfW${i}" hidden>${p[2]?p[2]:BF_PW[p[0]]}</div></div>`).join("");
+  const parts=c.P.map((p,i)=>`<div class="bf-part"><button type="button" class="bf-lb" data-bf="lb" data-i="${i}" aria-expanded="false">${NM[p[0]]||p[0]} ❓</button><p class="bf-cp">${bfTk(p[1])}</p><div class="bf-box" id="bfW${i}" hidden><p><b>Son rôle.</b> ${p[2]?p[2]:BF_PW[p[0]]}</p>${X.parts[i]?`<p><b>En détail.</b> ${X.parts[i]}</p>`:""}</div></div>`).join("");
+  const tips=X.tips&&X.tips.length?bfSec("À retenir de cette copie","<ul>"+X.tips.map(t=>`<li>${t}</li>`).join("")+"</ul>"):"";
   bfPg({title:c.t,sub:k==="dis"?c.sujet:"Commentaire rédigé",backLabel:k==="dis"?"Dissertations types":"Commentaires types",onBack:()=>bfCops(k),
-   html:`${txt}${bfLeg()}<div class="bf-chips"><button type="button" data-bf="allx">Expliquer toutes les parties</button><button type="button" data-bf="mask" aria-pressed="false">Masquer les couleurs</button></div><p class="sub">Touche le nom d’une partie pour lire son rôle. Touche un mot coloré : la citation, le procédé et l’effet liés s’affichent en bas.</p><div id="bfCp">${parts}</div><div class="bf-pn" id="bfPn" hidden></div>`})}
+   html:`${X.intro?bfBox(X.intro):""}${txt}<div class="bf-chips"><button type="button" data-bf="allx">Expliquer toutes les parties</button><button type="button" data-bf="mask" aria-pressed="true">Afficher toutes les couleurs</button></div><p class="sub">Les mots soulignés sont à toucher : la citation, le procédé et l’effet liés s’affichent en bas, en couleur (vert : citation, bleu : procédé, rouge : effet). Touche le nom d’une partie (❓) pour comprendre son rôle.</p><div id="bfCp" class="bf-mask">${parts}</div><div class="bf-pn" id="bfPn" hidden></div>${tips}`})}
 function bfTok(t,n){const c=bfCopGet(BFX.cp),g=c&&c.G[n],root=$("bfCp");if(!g||!root)return;
+  const X=((BF_EX[BFX.cp]||{}).g||{})[n]||{},com=c.kind!=="dis";
   root.querySelectorAll(".bf-tk").forEach(x=>{const on=x.dataset.n===String(n);x.classList.toggle("bf-sel",on);if(on)x.classList.add("bf-rv")});
   const cq=[...root.querySelectorAll('.bf-tk[data-t="c"][data-n="'+n+'"]')].map(x=>x.textContent).join(" […] ");
-  const row=(tt,lab,txt)=>`<p${tt===t?' style="font-weight:700"':""}><span class="bf-${tt}">${lab}</span> ${esc(txt)}</p>`;
+  const defs=bfDef(g.p).map(r=>`<p class="bf-df"><b>Rappel de cours : ${esc(r[0])}.</b> ${esc(r[1])}</p>`).join("");
+  const h=(cl,tt)=>`<h4 class="bf-h"><span class="bf-${cl}">${tt}</span></h4>`;
   const pn=$("bfPn");pn.hidden=false;
-  pn.innerHTML=`<p><b>Citation :</b> <span class="bf-c">${cq}</span> <small>(${esc(g.ref)})</small></p>`+row("c","Pourquoi cette citation",g.c)+row("p","Le procédé",g.p)+row("e","L’effet",g.e)}
+  pn.innerHTML=`<p><b>Citation :</b> <span class="bf-c">${cq}</span> <small>(${esc(g.ref)})</small></p>`
+   +h("c","Pourquoi cette citation")+`<p>${esc(g.c)}</p>`
+   +h("p","Le procédé")+(X.r?`<p><b>Comment le repérer.</b> ${esc(X.r)}</p>`:"")+`<p>${esc(g.p)}</p>${defs}`
+   +h("e","L’effet")+`<p>${esc(g.e)}</p>`+(X.x?`<p><b>Comment il se produit.</b> ${esc(X.x)}</p>`:"")
+   +(X.l?h("c",com?"Lien avec le projet de lecture":"Lien avec le sujet")+`<p>${esc(X.l)}</p>`:"")}
 
 /* ---------- procédés ---------- */
 function bfProc(k){BFX.k=k;BFX.pf=BFX.pf||"all";bfPg({title:"Procédés et figures",sub:"Généraux, puis propres au théâtre et à la poésie",html:`<div id="bfPrH"></div><div id="bfPrL" class="bf-pr"></div>`});bfProcDraw()}
 function bfProcDraw(){const f=BFX.pf,h=$("bfPrH"),l=$("bfPrL");if(!h||!l)return;
   const F=[["all","Tous"],["gen","Généraux"],["the","Théâtre"],["poe","Poésie"]];
   h.innerHTML=`<div class="bf-chips">${F.map(x=>`<button type="button" class="${f===x[0]?"on":""}" data-bf="pf" data-v="${x[0]}">${x[1]}</button>`).join("")}</div>`;
-  l.innerHTML=BF_PR.map((g,gi)=>({g,t:gi<4?"gen":gi===4?"the":"poe"})).filter(x=>f==="all"||x.t===f).map(x=>`<h3>${esc(x.g.g)}</h3>`+x.g.l.map(r=>`<div class="bf-cit"><b>${esc(r[0])}</b><p style="margin:4px 0">${esc(r[1])}</p><p style="margin:4px 0"><span class="bf-e">Effet</span> ${esc(r[2])}</p><p style="margin:4px 0"><small>Exemple : ${esc(r[3])}</small></p></div>`).join("")).join("")}
+  l.innerHTML=BF_PR.map((g,gi)=>({g,t:gi<4?"gen":gi===4?"the":"poe"})).filter(x=>f==="all"||x.t===f).map(x=>`<h3>${esc(x.g.g)}</h3>`+x.g.l.map(r=>`<div class="bf-cit"><b>${esc(r[0])}</b><p style="margin:4px 0">${esc(r[1])}</p><p style="margin:4px 0"><b>Effet :</b> ${esc(r[2])}</p><p style="margin:4px 0"><small>Exemple : ${esc(r[3])}</small></p></div>`).join("")).join("")}
 
 /* ---------- contexte, sujets et parcours ---------- */
 function bfCtx(k){BFX.k=k;bfPg({title:"Contexte des œuvres",sub:"Les fiches à connaître avant d’écrire une amorce",html:BF_CTX.map(c=>`<h2 class="mxh2">${c.ic} ${esc(c.t)}</h2>${c.h}`).join("")+bfBox("Doute à vérifier : Corneille attribue la source espagnole à Lope de Vega, les spécialistes l’attribuent aujourd’hui à Ruiz de Alarcón. Dans une copie, écris plutôt « une comédie espagnole ».",true)})}
@@ -14197,7 +14434,7 @@ const BF_PARTS=[["men","Le Menteur : citations et scènes","🎭"],["dou","Cahie
 let BFQP=null;
 function bfPool(){if(BFQP)return BFQP;const out=[],cnt={};
   const add=(part,q,a,d,e)=>{const i=cnt[part]=(cnt[part]||0)+1;out.push({id:"bf-"+part+"-"+i,part,q,a,d,e})};
-  BF_Q1.concat(BF_Q2).forEach(r=>add(r[0],r[1],r[2],r[3].slice(),r[4]));
+  BF_Q1.concat(BF_Q2).forEach(r=>add(r[0],r[1],r[2],[r[3],r[4],r[5]],r[6]));
   const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
   const pick=(id,a,all)=>all.filter(x=>x!==a).sort((x,y)=>hs(id+x)-hs(id+y)).slice(0,3);
   const refs=[...new Set(BF_MEN.map(e=>bfCap(bfRefTxt(e[2]))))];
@@ -14216,7 +14453,7 @@ LECT.push({id:"bacfr",t:"Bac de français : Le Menteur et le Cahier de Douai",a:
 LQ_SETS.bacfr=bfPool().filter(q=>["men","dou","ome","odo"].includes(q.part)).map(q=>({id:q.id,c:"oeuvre",cl:"Bac de français",cat:"oeuvre",q:q.q,a:q.a,d:q.d,e:q.e}));
 const bfWkBest=()=>{const o=bfLs("vi-bfwk",null);return o&&Number.isFinite(o.ok)&&Number.isFinite(o.n)&&o.n>0?o:null};
 (()=>{const d=dashHtml;dashHtml=function(){if(!bfHot())return d.apply(this,arguments);const w=lwGet("bacfr"),b=bfWkBest(),fmt=x=>x.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
-  return`<section class="dash" id="dash" aria-label="Quiz de la semaine"><h3>🎯 Quiz de la semaine</h3><div class="dwk"><span class="dwi" aria-hidden="true">${w.ic}</span><div><small>Jusqu’au ${fmt(new Date(BF_HOT))}</small><b>${esc(w.t)}</b><small>${esc(w.a)}</small>${b?`<small class="dbest">Ton meilleur score : <b>${b.ok} / ${b.n}</b></small>`:`<small class="dbest">Pas encore tenté</small>`}</div></div><button class="main" data-bf="wk">${b?"Refaire le quiz":"Lancer le quiz"} <small>10 questions</small></button><button type="button" class="dlink" data-bf="fast" data-k="dis" data-from="">⚡ Parcours dernière minute</button></section>`}})();
+  return`<section class="dash" id="dash" aria-label="Quiz de la semaine"><h3>🎯 Quiz de la semaine</h3><div class="dwk"><span class="dwi" aria-hidden="true">${w.ic}</span><div><small>Jusqu’au ${fmt(new Date(BF_HOT))}</small><b>${esc(w.t)}</b><small>${esc(w.a)}</small>${b?`<small class="dbest">Ton meilleur score : <b>${b.ok} / ${b.n}</b></small>`:`<small class="dbest">Pas encore tenté</small>`}</div></div><button class="main" data-bf="wk">${b?"Refaire le quiz":"Lancer le quiz"} <small>10 questions</small></button><button type="button" class="dlink" data-bf="fast" data-k="dis" data-from="">⭐ Parcours essentiel</button></section>`}})();
 (()=>{const q=frQEnd;frQEnd=function(){try{if(FQ&&FQ.lect==="bacfr"&&FQ.qs.length>=5){const o=bfWkBest(),ok=FQ.ok,n=FQ.qs.length;if(!o||ok/n>o.ok/o.n)lss("vi-bfwk",JSON.stringify({ok,n}))}}catch(e){}q()}})();
 
 /* ---------- agenda : tâches du plan ---------- */
@@ -14227,8 +14464,8 @@ BAC_T["com-rom"]=["Méthode du commentaire (Français → Écrit → Commentaire
 
 /* ---------- gestionnaire de clics ---------- */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bf]");if(!b)return;
-  const a=b.dataset.bf;if(b.dataset.k)BFX.k=b.dataset.k;if(b.dataset.from!==undefined)BFX.from=b.dataset.from;if(b.dataset.w)BFX.w=b.dataset.w;const k=BFX.k;
-  if(a==="hub")bfHub(k);else if(a==="fast")bfFast(k);else if(a==="meth")bfMeth(k);else if(a==="probl")bfProbl(k);else if(a==="plan")bfPlan(k);else if(a==="am")bfAm(k);
+  const a=b.dataset.bf;if(b.dataset.k)BFX.k=b.dataset.k;if(b.dataset.from!==undefined)BFX.from=b.dataset.from;if(b.dataset.w)BFX.w=b.dataset.w;if(b.dataset.grp!==undefined)BFX.grp=b.dataset.grp;const k=BFX.k;
+  if(a==="hub")bfHub(k);else if(a==="grp")bfGroup(k,b.dataset.g);else if(a==="fast")bfFast(k);else if(a==="meth")bfMeth(k);else if(a==="probl")bfProbl(k);else if(a==="plan")bfPlan(k);else if(a==="am")bfAm(k);
   else if(a==="bank")bfBank(BFX.w,k);else if(a==="para")bfPara(k);else if(a==="cops")bfCops(k);else if(a==="proc")bfProc(k);else if(a==="ctx")bfCtx(k);else if(a==="suj")bfSuj(k);
   else if(a==="qcm")bfQcm(k,b.dataset.parts?b.dataset.parts.split(","):null);
   else if(a==="copy")bfCopy(b.dataset.id);
@@ -14250,7 +14487,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(a==="chk"){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.classList.toggle("on",on);b.querySelector("i").textContent=on?"✓":"·"}
   else if(a==="lb"){const w=$("bfW"+b.dataset.i);if(w){w.hidden=!w.hidden;b.setAttribute("aria-expanded",!w.hidden)}}
   else if(a==="allx"){const ws=[...document.querySelectorAll("#bfCp [id^=bfW]")],open=ws.some(x=>x.hidden);ws.forEach(x=>x.hidden=!open);document.querySelectorAll("#bfCp .bf-lb").forEach(x=>x.setAttribute("aria-expanded",open));b.textContent=open?"Masquer les explications":"Expliquer toutes les parties"}
-  else if(a==="mask"){const r=$("bfCp"),on=!r.classList.contains("bf-mask");r.classList.toggle("bf-mask",on);b.setAttribute("aria-pressed",on);b.textContent=on?"Afficher les couleurs":"Masquer les couleurs";if(!on)r.querySelectorAll(".bf-rv").forEach(x=>x.classList.remove("bf-rv"))}
+  else if(a==="mask"){const r=$("bfCp"),on=!r.classList.contains("bf-mask");r.classList.toggle("bf-mask",on);b.setAttribute("aria-pressed",on);b.textContent=on?"Afficher toutes les couleurs":"Masquer les couleurs";if(on)r.querySelectorAll(".bf-rv").forEach(x=>x.classList.remove("bf-rv"))}
   else if(a==="tok")bfTok(b.dataset.t,b.dataset.n);
   else if(a==="wk"){if(!frGate())return;lqLaunch("bacfr",10)}
   else if(a==="chide"){lss("vi-bfc-hide","1");bfcDraw()}
