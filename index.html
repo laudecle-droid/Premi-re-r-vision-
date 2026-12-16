@@ -1412,6 +1412,13 @@ body.hisfull main::before{display:none}
 .bf-wr{border:1.5px solid var(--line,#c7d0df);border-radius:14px;padding:12px;margin:12px 0}
 .bf-wr h3{margin:0 0 6px;font-size:1.02rem}
 .bf-ta{width:100%;box-sizing:border-box;min-height:96px;margin:6px 0;padding:10px;border-radius:10px;border:1.5px solid var(--line,#c7d0df);background:transparent;color:inherit;font:inherit;resize:vertical}
+
+.bf-step{flex-wrap:wrap}.bf-step .bf-go{flex:1 1 60%}
+.bf-trs{flex:0 0 auto;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:inherit;padding:8px 10px;font:inherit;font-size:.85rem;min-height:44px;cursor:pointer}
+.bf-trbtn{margin:18px 0 6px}
+.bf-rl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bf-rl>div{display:flex;flex-direction:column;gap:6px}
+.bf-rl .bf-opt{font-size:.88rem;text-align:left}.bf-rl .bf-opt.sel{outline:3px solid #e0a020}
+@media(max-width:340px){.bf-rl{grid-template-columns:1fr}}
 </style></head>
 <body><div id="ld" role="status" aria-live="polite"><div class="ldi"><svg viewBox="-50 -50 100 100" aria-hidden="true" style="color:var(--ink)"><clipPath id="ldc"><circle r="44"/></clipPath><circle r="46" fill="#62bdf8" stroke="currentColor" stroke-width="3"/><g clip-path="url(#ldc)" stroke="#fff" stroke-width="7" fill="none"><path d="M-28,47 L-4,-48"/><path d="M28,47 L4,-48"/></g></svg><b>L’école des élèves</b><div class="ldbar"><i id="ldb"></i></div><em id="ldp">0 %</em></div></div>
 <script>(function(){var t=8,v=0,el=document.getElementById("ld"),b=document.getElementById("ldb"),p=document.getElementById("ldp");window.ldSet=function(x){if(x>t)t=x};
@@ -1594,8 +1601,9 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.26";
+const VERSION="v10.27";
 const CHANGELOG=[
+["v10.27", "Bac de français : chaque rubrique (méthode, contexte, amorces, banques, problématique, plan, paragraphe, copies types, procédés) propose maintenant « S’entraîner » : un QCM, un exercice pour relier et un exercice pour compléter. Dans le parcours essentiel, un bouton « S’entraîner » se trouve à côté de chaque étape. Chaque bonne réponse rapporte 1 point à la ligue Français."],
 ["v10.26", "Bac de français : quatre dissertations rédigées de plus (Ponge : le sujet B officiel et « un recueil en chantier » ; Dorion : le sujet C officiel et « la nature et l’intime »), une page d’exercices d’écriture avec correction modèle (dissertation et commentaire), et un parcours essentiel mis en avant : 10 points par étape, 100 cette semaine (×10)."],
 ["v10.25", "Bac de français : le vrai sujet de la session 2026 (commentaire et dissertations) avec des pistes, les anciens QCM du Menteur et du Cahier de Douai relus et corrigés d’après le texte de la pièce et le dossier de Marc, le Français ouvert aux invités, une ligue Français (QCM et étapes du parcours essentiel), le parcours essentiel passé en option, et une invitation à participer à la ligue à la première connexion."],
 ["v10.24", "Audit : vérification de la sécurité, de l’affichage (écrans de 320 à 1440 px, modes clair et sombre) et des contenus ; harmonisation de quelques formulations dans des exercices et des fiches."],
@@ -14126,7 +14134,7 @@ function bfFast(k){BFX.k=k;BFX.from="fast";BFX.grp="";const dis=k==="dis",key="v
   const n=done.filter(i=>i<S.length).length;
   bfPg({title:"Parcours essentiel",sub:BF_KN[k]+" · facultatif · environ 2 h 30",backLabel:BF_KN[k],onBack:()=>bfHub(k),
    html:`${sw}<p class="sub">Ce parcours reprend des pages du site, dans l’ordre : il est <b>facultatif</b>, tout le reste reste ouvert à tout moment. Touche le titre pour ouvrir la page (l’étape se coche) ou la case pour cocher à la main. Tu en as fait <b>${n} sur ${S.length}</b>.</p><p class="sub bf-pts">${bfPtsTxt()}</p>
-   ${S.map((s,i)=>`<div class="bf-step${done.includes(i)?" on":""}"><button type="button" class="bf-tick" data-bf="tick" data-i="${i}" aria-pressed="${done.includes(i)}" aria-label="Étape ${i+1} faite"><i>${done.includes(i)?"✓":i+1}</i></button><button type="button" class="bf-go" data-bf="${s[0]}" data-k="${k}" data-from="fast" data-i="${i}"${s[3]?` data-w="${s[3]}"`:""}><b>${s[1]}</b><small>${s[2]}</small></button></div>`).join("")}
+   ${S.map((s,i)=>`<div class="bf-step${done.includes(i)?" on":""}"><button type="button" class="bf-tick" data-bf="tick" data-i="${i}" aria-pressed="${done.includes(i)}" aria-label="Étape ${i+1} faite"><i>${done.includes(i)?"✓":i+1}</i></button><button type="button" class="bf-go" data-bf="${s[0]}" data-k="${k}" data-from="fast" data-i="${i}"${s[3]?` data-w="${s[3]}"`:""}><b>${s[1]}</b><small>${s[2]}</small></button>${s[0]==="qcm"?"":`<button type="button" class="bf-trs" data-bf="tr" data-k="${k}" data-r="${bfRub(s)}" data-from="fast" aria-label="S’entraîner sur : ${bfRub(s)}">🎯 S’entraîner</button>`}</div>`).join("")}
    ${bfBox("<b>4 heures, comment les répartir ?</b> (repères indicatifs) : lire les sujets et choisir, 15 min · problématique et plan au brouillon, 40 min · introduction, 25 min · développement, 2 h · conclusion, 10 min · relecture, 20 min. Garde la dernière demi-heure pour relire : orthographe, accords, références des citations.")}`,
    actions:`<button type="button" data-bf="reset" data-k="${k}">Tout décocher</button>`})}
 
@@ -14381,5 +14389,71 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(a==="chide"){lss("vi-bfc-hide","1");bfcDraw()}
   else if(a==="cshow"){lss("vi-bfc-hide","0");bfcDraw()}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("bf-tk")){e.preventDefault();e.target.click()}});
+
+/* S'entraîner par rubrique : QCM, relier, compléter (v10.27) — chargé après bacfr.js */
+const BF_TRL={meth:"La méthode",ctx:"Le contexte des œuvres",am:"Les amorces","bk-men":"Banque : Le Menteur","bk-dou":"Banque : Cahier de Douai",probl:"La problématique",plan:"Le plan",para:"Le paragraphe",cops:"Les copies types",proc:"Les procédés"};
+const BF_TRQ={meth:["met"],ctx:["ome","odo"],am:["amo"],"bk-men":["men"],"bk-dou":["dou"],probl:["pro"],plan:["pla"],para:["met"],cops:["met"],proc:["met"]};
+const BF_TRA={
+ meth:{rel:[["Analyser le sujet","Souligner les mots-clés et reformuler"],["Problématiser","Poser une vraie question qui fait apparaître une tension"],["Construire le plan","Deux ou trois parties qui répondent à la problématique"],["Rédiger un paragraphe","Argument, preuve, analyse"],["Conclure","Bilan, réponse claire, ouverture"]],
+  cpl:[["« Dans quelle mesure… ? » appelle une réponse ___.","nuancée",["toujours oui","toujours non","hors sujet"]],["La problématique n’appelle pas un simple ___ ou non.","oui",["peut-être","chiffre","titre"]],["Un paragraphe suit l’ordre : argument, ___, analyse.","preuve",["conclusion","amorce","transition"]],["L’introduction comprend l’amorce, la présentation du sujet, la problématique et l’___ du plan.","annonce",["oubli","analyse","ouverture"]],["On garde la dernière ___ pour relire : orthographe, accords, références des citations.","demi-heure",["minute","journée","dizaine d’heures"]],["Les mots-clés du sujet se ___ avant de chercher des idées.","soulignent",["effacent","traduisent","oublient"]]]},
+ ctx:{rel:[["Auteur du Menteur","Pierre Corneille"],["Année de la pièce","1644"],["Lieu de représentation","Jeu de paume du Marais"],["Comédie espagnole dont Corneille s’inspire","La Verdad sospechosa"],["Professeur qui fait libérer Rimbaud et l’accueille à Douai","Izambard"],["Destinataire à qui Rimbaud confie ses copies","Demeny"],["Éditeur de la publication de 1891","Léon Genonceaux"]],
+  cpl:[["Le Menteur est joué en ___.","1644",["1637","1664","1684"]],["Le Menteur est une pièce en ___ actes.","cinq",["trois","quatre","sept"]],["Rimbaud a ___ ans quand il écrit ces poèmes.","16",["12","20","25"]],["Le Cahier de Douai compte ___ poèmes.","22",["10","15","30"]],["Les poèmes sont publiés en ___.","1891",["1870","1871","1900"]],["Le Menteur est écrit en ___.","vers",["prose","chansons","lettres"]]]},
+ am:{cpl:[["Une amorce compte une ou ___ phrases.","deux",["dix","trois pages","cent"]],["Elle mène ___ vers le sujet.","doucement",["brutalement","au hasard","en secret"]],["À éviter : les généralités ___, comme « Depuis la nuit des temps… ».","vides",["précises","datées","citées"]],["L’amorce resserre peu à peu vers l’___.","œuvre",["exemple","oubli","hasard"]],["Une clé d’amorce « par le genre » part de ce qu’est le ___.","théâtre",["roman","cinéma","journal"]]]},
+ probl:{rel:[["Dorante est-il un menteur ?","Trop simple : réponse oui ou non"],["Quelle est l’intrigue du Menteur ?","Hors sujet : on raconte l’histoire"],["Pourquoi Corneille a-t-il écrit une comédie ?","Hors sujet : on parle de l’auteur"],["En quoi Dorante agit-il comme un acteur et un auteur de théâtre, et jusqu’où cette image est-elle juste ?","Bonne : reprend le sujet avec une tension"]],
+  cpl:[["Une bonne problématique est une vraie ___.","question",["liste","date","citation"]],["Elle reprend les ___ du sujet.","mots",["notes","dates","pages"]],["Elle fait apparaître une ___.","tension",["date","rime","note"]],["Elle n’appelle pas un simple ___ ou non.","oui",["peut-être","chiffre","titre"]],["Le correcteur la cherche à la fin de l’___.","introduction",["conclusion","annonce","amorce"]]]},
+ plan:{rel:[["Partie I (citation à discuter)","En quoi la citation est juste"],["Partie II","Un autre aspect qui la confirme"],["Partie III","Une limite, une nuance"],["Annonce du plan","Les parties, dans l’ordre"]],
+  cpl:[["Un plan compte deux ou ___ parties.","trois",["sept","dix","zéro"]],["Chaque partie répond à la ___.","problématique",["date","rime","note"]],["L’annonce du plan suit l’___ des parties.","ordre",["oubli","hasard","désordre"]],["Dans la partie III, on cherche une ___.","limite",["date","rime","liste"]],["Les parties sont reliées par des ___.","transitions",["ratures","dates","notes"]]]},
+ para:{cpl:[["Un paragraphe est une ___ : il défend une idée.","brique",["page","liste","note"]],["L’argument énonce une ___, pas un fait.","idée",["date","rime","liste"]],["La preuve est une citation ___.","courte",["interminable","inventée","orale"]],["L’analyse nomme un procédé précis, puis explique l’___.","effet",["oubli","auteur","titre"]],["La dernière phrase du paragraphe revient au ___.","sujet",["hasard","passé","texte"]]]},
+ cops:{cpl:[["Une introduction commence par l’___.","amorce",["annonce","ouverture","transition"]],["La conclusion répond clairement à la ___.","problématique",["date","rime","note"]],["La transition relie ce qui ___ à ce qui suit.","précède",["gêne","manque","trompe"]],["Dans un commentaire, la citation est suivie du procédé et de l’___.","effet",["oubli","auteur","titre"]],["L’ouverture de la conclusion renvoie vers une autre ___.","œuvre",["page","date","ligne"]]]}};
+const bfRub=s=>s[0]==="bank"?"bk-"+s[3]:s[0];
+const bfSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function bfTrRel(k,r){let P;
+  if(r==="bk-men"||r==="bk-dou"){const w=r.slice(3),seen={};P=bfSh(BF_W[w].E).filter(e=>{const ref=w==="men"?bfCap(bfRefTxt(e[2])):e[2];if(seen[ref]||e[3].length>110)return false;seen[ref]=1;return true}).map(e=>["« "+e[3]+" »",w==="men"?bfCap(bfRefTxt(e[2])):e[2]])}
+  else if(r==="cops"||r==="para"&&false){P=Object.keys(k==="dis"?BF_PD:BF_PDC).map(x=>[BF_PW[x],(k==="dis"?BF_PD:BF_PDC)[x]])}
+  else if(r==="para"){const d=k==="dis";P=[[d?"Argument":"Idée",BF_PW.ar],[d?"Preuve":"Citation",BF_PW.pr],[d?"Analyse":"Procédé et effet",BF_PW.an2]]}
+  else if(r==="proc"){P=BF_PR.flatMap(g=>g.l.map(x=>[x[0],x[1]]))}
+  else if(r==="am"){P=Object.values(BF_AM).flatMap(o=>(o.keys||[]).map(x=>[x.t,x.how]))}
+  else P=(BF_TRA[r]||{}).rel||[];
+  return bfSh(P).slice(0,5)}
+function bfTrCpl(k,r){let P;
+  if(r==="bk-men"||r==="bk-dou"){const w=r.slice(3),E=BF_W[w].E,BAN=/^(quelque|toujours|pourquoi|puisque|comme|alors|encore|autres?|chaque|plusieurs|pendant|cependant|aujourd|jamais|avoir|avions|étions)$/i,words=e=>(e[3].match(/[A-Za-zÀ-ÿ]{7,}/g)||[]).filter(w=>!BAN.test(w));
+    P=bfSh(E).filter(e=>words(e).length&&e[3].length<130).slice(0,5).map(e=>{const ws=words(e).sort((a,b)=>b.length-a.length),a=ws[0],pool=bfSh(E.filter(x=>x!==e).flatMap(words).filter(x=>x.toLowerCase()!==a.toLowerCase()&&Math.abs(x.length-a.length)<=3)),d=[...new Set(pool)].slice(0,3);
+      return ["« "+e[3].replace(a,"_____")+" » ("+(w==="men"?bfCap(bfRefTxt(e[2])):e[2])+")",a,d]}).filter(x=>x[2].length===3)}
+  else if(r==="proc"){const all=BF_PR.flatMap(g=>g.l);P=bfSh(all).slice(0,5).map(x=>["« "+x[1]+" » : quel est ce procédé ?",x[0],bfSh(all.filter(y=>y[0]!==x[0])).slice(0,3).map(y=>y[0])])}
+  else P=((BF_TRA[r]||{}).cpl||[]).map(x=>[x[0].replace("___","_____"),x[1],x[2]]);
+  return bfSh(P).slice(0,5)}
+function bfTr(k,r){BFX.k=k;BFX.rub=r;const q=BF_TRQ[r]||["met"],nq=bfPool().filter(x=>q.includes(x.part)).length,hasR=bfTrRel(k,r).length>=3,hasC=bfTrCpl(k,r).length>=3;
+  bfPg({title:"S’entraîner",sub:(BF_TRL[r]||"")+" · "+BF_KN[k],html:`<p class="sub">Trois façons de s’exercer sur cette rubrique. Chaque bonne réponse rapporte <b>1 point</b> à la ligue Français.</p><div class="bf-menu">
+   <button type="button" class="bf-big" data-bf="trq" data-k="${k}" data-r="${r}"><span aria-hidden="true">🎯</span><b>QCM</b><small>${nq} questions sur cette rubrique, 10 par série</small></button>
+   ${hasR?`<button type="button" class="bf-big" data-bf="trr" data-k="${k}" data-r="${r}"><span aria-hidden="true">🔗</span><b>Relier</b><small>Associe chaque élément à sa réponse</small></button>`:""}
+   ${hasC?`<button type="button" class="bf-big" data-bf="trc" data-k="${k}" data-r="${r}"><span aria-hidden="true">✏️</span><b>Compléter</b><small>Choisis le mot qui manque</small></button>`:""}
+   ${r==="bk-men"||r==="bk-dou"?`<button type="button" class="bf-big" data-bf="cls" data-k="${k}" data-w="${r.slice(3)}"><span aria-hidden="true">🗂️</span><b>Classer</b><small>Quel axe démontre cette citation ?</small></button>`:""}</div>`})}
+function bfTrPts(ok,n){if(ok>0){hAdd("fr","classic",ok,ok,n);if(typeof sync==="function")sync();if(typeof lvToast==="function")lvToast("+"+ok+" point"+(ok>1?"s":"")+" pour la ligue Français 🏆")}}
+function bfTrRDraw(){const R=BFX.rl,box=$("bfRl");if(!box)return;
+  if(R.done.length>=R.P.length){box.innerHTML=`<p class="bf-sc">Score : ${R.ok} sur ${R.P.length}</p>${bfBox("Un point par association trouvée du premier coup. Relis la rubrique pour les erreurs.")}<div class="acts"><button type="button" class="main" data-bf="trr" data-k="${R.k}" data-r="${R.r}">Recommencer</button></div>`;return}
+  box.innerHTML=`<p class="sub">Touche un élément à gauche, puis sa réponse à droite. ${R.done.length} sur ${R.P.length} trouvés.</p><div class="bf-rl"><div>${R.P.map((p,i)=>`<button type="button" class="bf-opt${R.done.includes(i)?" ok":""}${R.sel===i?" sel":""}" data-bf="trl" data-i="${i}"${R.done.includes(i)?" disabled":""}>${esc(p[0])}</button>`).join("")}</div><div>${R.ord.map(i=>`<button type="button" class="bf-opt${R.done.includes(i)?" ok":""}${R.bad===i?" ko":""}" data-bf="trm" data-i="${i}"${R.done.includes(i)?" disabled":""}>${esc(R.P[i][1])}</button>`).join("")}</div></div>`}
+function bfTrRStart(k,r){const P=bfTrRel(k,r);BFX.rl={k,r,P,ord:bfSh(P.map((_,i)=>i)),sel:-1,done:[],ok:0,bad:-1,err:{}};
+  bfPg({title:"Relier",sub:BF_TRL[r]+" · "+BF_KN[k],backLabel:"S’entraîner",onBack:()=>bfTr(k,r),html:`<div id="bfRl"></div>`});bfTrRDraw()}
+function bfTrCDraw(){const C=BFX.cp,box=$("bfCp2");if(!box)return;
+  if(C.i>=C.P.length){box.innerHTML=`<p class="bf-sc">Score : ${C.ok} sur ${C.P.length}</p><div class="acts"><button type="button" class="main" data-bf="trc" data-k="${C.k}" data-r="${C.r}">Recommencer</button></div>`;return}
+  const e=C.P[C.i],done=C.a>=0;
+  box.innerHTML=`<p class="sub">Phrase ${C.i+1} sur ${C.P.length}</p><p class="bf-q"><b>${esc(e[0])}</b></p>${C.opts.map((o,j)=>`<button type="button" class="bf-opt${done?(o===e[1]?" ok":j===C.a?" ko":""):""}" data-bf="tra" data-j="${j}"${done?" disabled":""}>${esc(o)}</button>`).join("")}${done?`<div class="acts"><button type="button" class="main" data-bf="trn">${C.i+1<C.P.length?"Suivante":"Voir mon score"}</button></div>`:""}`}
+function bfTrCNext(){const C=BFX.cp;C.opts=C.i<C.P.length?bfSh([C.P[C.i][1]].concat(C.P[C.i][2])):[];C.a=-1;bfTrCDraw()}
+function bfTrCStart(k,r){const P=bfTrCpl(k,r);BFX.cp={k,r,P,i:0,ok:0,a:-1,opts:[]};
+  bfPg({title:"Compléter",sub:BF_TRL[r]+" · "+BF_KN[k],backLabel:"S’entraîner",onBack:()=>bfTr(k,r),html:`<div id="bfCp2" class="bf-cls"></div>`});bfTrCNext()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bf]");if(!b)return;const a=b.dataset.bf,k=b.dataset.k||BFX.k,r=b.dataset.r||BFX.rub;
+  if(a==="tr"){if(b.dataset.from!==undefined)BFX.from=b.dataset.from;bfTr(k,r)}
+  else if(a==="trq"){BFX.k=k;trnTrain("bf",{parts:BF_TRQ[r]||["met"]})}
+  else if(a==="trr")bfTrRStart(k,r);
+  else if(a==="trc")bfTrCStart(k,r);
+  else if(a==="trl"){const R=BFX.rl;if(R){R.sel=+b.dataset.i;R.bad=-1;bfTrRDraw()}}
+  else if(a==="trm"){const R=BFX.rl;if(R&&R.sel>=0){const i=+b.dataset.i;if(i===R.sel){R.done.push(i);if(!R.err[i])R.ok++;R.sel=-1;R.bad=-1;if(R.done.length>=R.P.length)bfTrPts(R.ok,R.P.length)}else{R.err[R.sel]=1;R.bad=i}bfTrRDraw()}}
+  else if(a==="tra"){const C=BFX.cp;if(C&&C.a<0){C.a=+b.dataset.j;if(C.opts[C.a]===C.P[C.i][1])C.ok++;bfTrCDraw()}}
+  else if(a==="trn"){const C=BFX.cp;if(C){C.i++;if(C.i>=C.P.length)bfTrPts(C.ok,C.P.length);bfTrCNext()}}});
+/* bouton « S'entraîner » en bas de chaque rubrique */
+const bfTrBtn=(k,r)=>{const art=document.querySelector("#pg .pgart");if(art&&!art.querySelector(".bf-trbtn"))art.insertAdjacentHTML("beforeend",`<div class="bf-trbtn"><button type="button" class="bf-fast bf-star" data-bf="tr" data-k="${k}" data-r="${r}"><b>🎯 S’entraîner sur cette rubrique</b><small>QCM, relier, compléter</small></button></div>`)};
+(()=>{const w=(n,f)=>{const o=f;return function(){const x=o.apply(this,arguments);try{bfTrBtn(arguments[0]&&arguments[0].length===3?arguments[0]:BFX.k,n==="bk"?"bk-"+BFX.w:n)}catch(e){}return x}};
+ bfMeth=w("meth",bfMeth);bfCtx=w("ctx",bfCtx);bfAm=w("am",bfAm);bfProbl=w("probl",bfProbl);bfPlan=w("plan",bfPlan);bfPara=w("para",bfPara);bfCops=w("cops",bfCops);bfProc=w("proc",bfProc);
+ const ob=bfBank;bfBank=function(w2,k2){const x=ob.apply(this,arguments);try{bfTrBtn(k2||BFX.k,"bk-"+w2)}catch(e){}return x}})();
 
 </script></body></html>
