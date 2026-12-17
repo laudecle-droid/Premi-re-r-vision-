@@ -14653,11 +14653,12 @@ function noelCaps(bx){
   const tops=hosts.map(h=>h.getBoundingClientRect().top),firstRow=Math.min(...tops)+2;let last="";
   const add=(h,k,html,extra)=>{bx.insertAdjacentHTML("beforeend",html);const el=bx.lastElementChild;NOEL_DEC.push(Object.assign({el,h,k},extra||{}))};
   {const grid=hosts.filter(h=>h.classList.contains("ht9")||h.classList.contains("hsb")),cols={};grid.forEach(h=>{const k=Math.round(h.getBoundingClientRect().left/6);(cols[k]=cols[k]||[]).push(h)});
-   Object.values(cols).forEach(col=>{col.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);let flip=Math.random()<.5;for(let i=0;i<col.length-1;i++){if(Math.random()<.85&&Math.abs(col[i].offsetWidth-col[i+1].offsetWidth)<30)NOEL_LK.push({a:col[i],b:col[i+1],flip,cols:[...NOEL_COLS].sort(()=>Math.random()-.5)});flip=!flip}});
+   const cand=[];Object.values(cols).forEach(col=>{col.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);for(let i=0;i<col.length-1;i++)if(Math.abs(col[i].offsetWidth-col[i+1].offsetWidth)<30&&col[i].classList.contains("ht9"))cand.push([col[i],col[i+1]])});
+   cand.sort(()=>Math.random()-.5);const used=new Set();cand.slice(0,2).forEach(([a,b])=>{NOEL_LK.push({a,b,flip:Math.random()<.5,cols:[...NOEL_COLS].sort(()=>Math.random()-.5)})});
    bx.insertAdjacentHTML("beforeend",`<svg id="noelLinks" class="noel-links" aria-hidden="true" focusable="false" style="overflow:visible"></svg>`)}
   const hasLink=new Set(NOEL_LK.map(L=>L.b));
   hosts.forEach((h,i)=>{const w=h.offsetWidth,cs=getComputedStyle(h),r=Math.min(parseFloat(cs.borderTopLeftRadius)||0,h.offsetHeight/2),m=r+8,dash=h.classList.contains("dash"),grid=h.classList.contains("ht9"),below=tops[i]>firstRow&&grid;
-    let t;if(dash)t="snow";else{const bag=["snow","snow","holly","none"];do{t=bag[Math.floor(Math.random()*bag.length)]}while(t===last&&t!=="none"&&Math.random()<.9)}
+    let t;if(dash)t="snow";else{const bag=["snow","snow","snow","snow","snow","holly","none"];do{t=bag[Math.floor(Math.random()*bag.length)]}while(t===last&&t!=="none"&&Math.random()<.9)}
     if(hasLink.has(h)&&!dash)t="none";last=t;if(t==="none")return;
     if(t==="snow")add(h,"snow",noelCapSvg(w,m,dash));
     else if(t==="holly"){const side=Math.random()<.5;add(h,"holly",NOEL_HOLLY.replace("noel-holly",`noel-holly ${side?"nhl":"nhr"}`),{side})}
