@@ -1437,7 +1437,7 @@ body.noel-on #mBox{position:relative;padding-top:74px}
 .noel-hat{position:absolute;right:-2px;top:-34px;width:42px;height:auto;transform:rotate(8deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));z-index:3}
 body.noel-on .homehd{padding-top:16px}
 .noel-host{position:relative}
-.noel-cap{position:absolute;left:-10px;top:-28px;pointer-events:none;z-index:3;filter:drop-shadow(0 1.5px 1.5px rgba(40,80,140,.4))}
+.noel-cap{position:absolute;left:0;top:0;pointer-events:none;z-index:3;filter:drop-shadow(0 1.5px 1.5px rgba(40,80,140,.4))}
 .noel-dash{border-color:#b3262e;background-image:linear-gradient(135deg,rgba(179,38,46,.07),rgba(30,122,70,.08))}
 .noel-dash h3{color:#b3262e}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .noel-dash h3{color:#ff8f86}}
@@ -1453,6 +1453,34 @@ body.noel-on .homehd{padding-top:16px}
 .nhb svg.nhb2{animation-delay:-1.6s;margin-top:10px}
 @media (prefers-reduced-motion:reduce){.noel-gar .nl,.nball,.nhb svg,.nhc,#noelHi{animation:none!important}}
 @media (max-width:420px){.noel-hat{width:38px}}
+/* ===== v10.28b : plus festif ===== */
+body.noel-on .hgrid9{row-gap:30px}
+.noel-swag{position:absolute;left:0;top:0;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.noel-swag .nl{animation:nlt 2.4s ease-in-out infinite}
+.noel-holly{position:absolute;top:0;width:54px;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.3))}
+.noel-holly.nhr{transform:rotate(6deg)}.noel-holly.nhl{transform:scaleX(-1) rotate(6deg)}
+.noel-bow{position:absolute;top:0;left:0;width:58px;height:auto;pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.noel-treebox{position:absolute;right:4px;top:-22px;width:72px;pointer-events:none;z-index:2}
+.noel-tree{display:block;width:72px;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.noel-tree .nst{transform-box:fill-box;transform-origin:50% 55%;animation:nstw 2.8s ease-in-out infinite}
+.noel-tree .nlt circle{animation:nlt 1.9s ease-in-out infinite}.noel-tree .nlt circle:nth-child(2n){animation-delay:-.9s}.noel-tree .nlt circle:nth-child(3n){animation-delay:-.4s}
+@keyframes nstw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(4deg);filter:drop-shadow(0 0 4px #ffd75a)}}
+.noel-gifts{display:none}
+.noel-gift{display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+.noel-foot{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:26px 0 4px;pointer-events:none}
+.noel-foot .noel-holly{position:static;width:48px;transform:none}
+@media (prefers-reduced-motion:reduce){.noel-swag .nl,.noel-tree .nst,.noel-tree .nlt circle{animation:none!important}}
+@media (max-width:360px){.noel-pile.small{display:none}}
+
+.noel-links{position:absolute;left:0;top:0;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.noel-links .nl{animation:nlt 2.4s ease-in-out infinite}
+.noel-pile{position:relative;pointer-events:none}.noel-pile .ng{position:absolute;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.noel-pile.small{width:72px;height:56px;margin-top:-18px}
+.noel-pile.big{width:230px;height:176px;margin:0 auto}
+.noel-pile .ng svg{display:block}.noel-pile .ng.nh svg{width:46px;height:auto}.noel-pile .ng:not(.nh):not(.nstar) svg[viewBox="0 0 40 56"]{width:26px;height:auto}
+.noel-pile .nstar{animation:nstw 2.8s ease-in-out infinite}
+.noel-foot{margin:34px 0 0}
+@media (prefers-reduced-motion:reduce){.noel-links .nl,.noel-pile .nstar{animation:none!important}}
 </style></head>
 <body><div id="ld" role="status" aria-live="polite"><div class="ldi"><svg viewBox="-50 -50 100 100" aria-hidden="true" style="color:var(--ink)"><clipPath id="ldc"><circle r="44"/></clipPath><circle r="46" fill="#62bdf8" stroke="currentColor" stroke-width="3"/><g clip-path="url(#ldc)" stroke="#fff" stroke-width="7" fill="none"><path d="M-28,47 L-4,-48"/><path d="M28,47 L4,-48"/></g></svg><b>L’école des élèves</b><div class="ldbar"><i id="ldb"></i></div><em id="ldp">0 %</em></div></div>
 <script>(function(){var t=8,v=0,el=document.getElementById("ld"),b=document.getElementById("ldb"),p=document.getElementById("ldp");window.ldSet=function(x){if(x>t)t=x};
@@ -14554,27 +14582,93 @@ function noelPatch(x0,x1,H,B,R){
   for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,env=Math.pow(Math.sin(Math.PI*t),.8),wob=1+.16*Math.sin(t*9+ph)+.1*Math.sin(t*17+ph2);
     top.push([x,B-H*env*wob+1]);bot.push([x,B+2.5+2.2*Math.pow(Math.sin(Math.PI*t),.6)])}
   return top.concat(bot.reverse())}
-function noelCapSvg(w,mode){
-  const R=Math.random,P=12,B=26,W=w+2*P,shapes=[];
-  const patch=(x0,x1,H)=>shapes.push(noelPatch(x0,x1,H,B,R));
-  const L=()=>Math.max(60,w*(.18+R()*.25)),H=()=>11+R()*9;
-  if(mode==="L"||mode==="LR"){const l=L();patch(P-7,P+l,H())}
-  if(mode==="R"||mode==="LR"){const l=L();patch(P+w-l,P+w+7,H())}
-  if(mode==="M"){const l=L(),x=P+10+R()*Math.max(1,w-l-20);patch(x,x+l,H())}
-  const drips=[];
-  /* gravité : au coin, la neige déborde et retombe le long du côté, en goutte allongée */
-  if(mode==="L"||mode==="LR")drips.push([P-2,B+4,3.6+R()*1.6,6+R()*10]);
-  if(mode==="R"||mode==="LR")drips.push([P+w+2,B+4,3.6+R()*1.6,6+R()*10]);
+function noelCapSvg(w,m,two){
+  /* gravité : la neige ne repose que sur la partie droite du bord (jamais dans le vide) ; les gouttes retombent sur le cadre */
+  const R=Math.random,P=12,B=26,W=w+2*P,shapes=[],drips=[],room=w-2*m;if(room<40)return"";
+  const put=(x0,l)=>{const H=11+R()*9;shapes.push(noelPatch(P+x0,P+x0+l,H,B,R));const nd=1+Math.floor(R()*2);for(let k=0;k<nd;k++)drips.push([P+x0+l*(.15+R()*.7),B+3,2.2+R()*1.2,4+R()*7])};
+  if(two&&room>200){const l1=Math.min(room*.4,110+R()*50),l2=Math.min(room*.3,70+R()*50);put(m+R()*(room*.5-l1),l1);put(m+room*.55+R()*(room*.45-l2),l2)}
+  else{const l=Math.min(room,Math.max(60,w*(.2+R()*.28)));put(m+R()*(room-l),l)}
   const d=pts=>"M"+pts.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L")+"Z";
-  const ps=shapes.map(d),es=drips.map(([x,y,rx,ry])=>`<ellipse cx="${x.toFixed(1)}" cy="${(y+ry*.6).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"/>`);
-  const all=ps.map(q=>`<path d="${q}"/>`).join("")+es.join("");
+  const all=shapes.map(q=>`<path d="${d(q)}"/>`).join("")+drips.map(([x,y,rx,ry])=>`<ellipse cx="${x.toFixed(1)}" cy="${(y+ry*.7).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"/>`).join("");
   return`<svg class="noel-cap" width="${W}" height="${B+30}" viewBox="0 0 ${W} ${B+30}" aria-hidden="true"><g fill="#a9bedf" stroke="#a9bedf" stroke-width="1.8" stroke-linejoin="round">${all}</g><g fill="url(#ncf)">${all}</g></svg>`}
+
+/* ---------- Décor plus riche : défs, guirlande entre les cases, houx, nœud, cadeaux, sapin ---------- */
+function noelDefs(){if($("noelDefs"))return;document.body.insertAdjacentHTML("beforeend",`<svg id="noelDefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="ncf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e4edf8"/></linearGradient>
+<linearGradient id="ntg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9a5a"/><stop offset="1" stop-color="#0f5a31"/></linearGradient>
+<linearGradient id="ngd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#f2c04a"/><stop offset="1" stop-color="#b8861d"/></linearGradient>
+<linearGradient id="nrd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0585a"/><stop offset="1" stop-color="#a3151f"/></linearGradient>
+<linearGradient id="ngn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae6a"/><stop offset="1" stop-color="#12633a"/></linearGradient>
+<linearGradient id="nbl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6db4ff"/><stop offset="1" stop-color="#2255b0"/></linearGradient>
+<radialGradient id="nbe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#b3141f"/></radialGradient></defs></svg>`)}
+const NOEL_COLS=["#ff4b4b","#ffc933","#5bc0ff","#7be07b","#ff8fd0"];
+function noelSwag(w){
+  /* guirlande tendue entre deux cadres, accrochée de chaque côté, qui pend dans l'espace libre */
+  const sag=15,H=sag+16,n=Math.max(4,Math.round(w/34)),lights=[];
+  const d=`M0 4 Q${w/2} ${4+sag*2} ${w} 4`;
+  for(let j=1;j<n;j++){const t=j/n,x=t*w,y=(1-t)*(1-t)*4+2*t*(1-t)*(4+sag*2)+t*t*4,c=NOEL_COLS[(j+Math.floor(Math.random()*5))%5];
+    lights.push(`<g class="nl" style="animation-delay:${((j*.41)%2.4).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" r="4.6" fill="${c}" opacity=".25"/><rect x="${(x-1.3).toFixed(1)}" y="${(y+.6).toFixed(1)}" width="2.6" height="2.8" fill="#334"/><circle cx="${x.toFixed(1)}" cy="${(y+5.3).toFixed(1)}" r="2.3" fill="${c}"/><circle cx="${(x-.7).toFixed(1)}" cy="${(y+4.6).toFixed(1)}" r=".7" fill="#fff" opacity=".85"/></g>`)}
+  return`<svg class="noel-swag" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true" style="overflow:visible"><path d="${d}" fill="none" stroke="#0d4a2a" stroke-width="6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#1d7a45" stroke-width="4" stroke-linecap="round" stroke-dasharray="1.2 3"/><path d="${d}" fill="none" stroke="#3aa563" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 5"/><circle cx="1.5" cy="4" r="3.2" fill="url(#ngd)"/><circle cx="${w-1.5}" cy="4" r="3.2" fill="url(#ngd)"/>${lights.join("")}</svg>`}
+const NOEL_HOLLY=`<svg class="noel-holly" viewBox="0 0 60 36" aria-hidden="true" focusable="false"><path d="M30 24 C24 14 12 12 4 16 C8 17 7 20 10 21 C9 23 12 25 13 26 C16 28 24 29 30 24Z" fill="url(#ngn)" stroke="#0b3f24" stroke-width=".7"/><path d="M30 24 C36 14 48 12 56 16 C52 17 53 20 50 21 C51 23 48 25 47 26 C44 28 36 29 30 24Z" fill="url(#ntg)" stroke="#0b3f24" stroke-width=".7"/><path d="M30 24 L8 17M30 24 L52 17" stroke="#7fd6a0" stroke-opacity=".5" stroke-width=".8"/><circle cx="26" cy="26" r="4.6" fill="url(#nbe)"/><circle cx="34" cy="26.5" r="4.6" fill="url(#nbe)"/><circle cx="30" cy="21.5" r="4.6" fill="url(#nbe)"/><g fill="#fff" opacity=".7"><circle cx="24.6" cy="24.6" r="1.1"/><circle cx="32.6" cy="25.1" r="1.1"/><circle cx="28.6" cy="20.1" r="1.1"/></g></svg>`;
+const NOEL_BOW=`<svg class="noel-bow" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M32 22 C22 2 4 4 6 16 C8 26 24 26 32 22Z" fill="url(#nrd)" stroke="#7a0e16" stroke-width=".8"/><path d="M32 22 C42 2 60 4 58 16 C56 26 40 26 32 22Z" fill="url(#nrd)" stroke="#7a0e16" stroke-width=".8"/><path d="M32 22 C26 30 20 36 12 38 L18 30Z M32 22 C38 30 44 36 52 38 L46 30Z" fill="url(#nrd)" stroke="#7a0e16" stroke-width=".8"/><path d="M14 14 C18 9 24 10 28 17" fill="none" stroke="#ff9a9a" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><rect x="27" y="16" width="10" height="11" rx="3.5" fill="url(#ngd)" stroke="#8a6410" stroke-width=".7"/></svg>`;
+const noelGiftAt=(i,w,x,y,rot)=>`<span class="ng" style="left:${x}px;bottom:${y}px;transform:rotate(${rot}deg)">${noelGift(i,w,Math.round(w*1.1))}</span>`;
+const noelStar=w=>`<svg viewBox="0 0 66 64" width="${w}" height="${w}" aria-hidden="true" focusable="false"><path d="M33 3 L38.2 22.5 L58 22.8 L42 34.5 L48.2 54 L33 42 L17.8 54 L24 34.5 L8 22.8 L27.8 22.5Z" fill="url(#ngd)" stroke="#9c6f10" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const noelPileFoot=()=>`<div class="noel-pile big">${noelGiftAt(3,62,14,0,-3)}${noelGiftAt(1,50,84,0,2)}${noelGiftAt(4,58,134,0,5)}${noelGiftAt(2,50,34,56,-5)}${noelGiftAt(0,46,102,52,4)}${noelGiftAt(1,40,70,106,-2)}<span class="ng nstar" style="left:78px;bottom:146px">${noelStar(26)}</span><span class="ng" style="left:188px;bottom:0">${noelBall("#ffe08a","#c28a14","pf")}</span><span class="ng nh" style="left:-20px;bottom:-4px">${NOEL_HOLLY}</span></div>`;
+const noelPileTree=()=>`<div class="noel-pile small">${noelGiftAt(0,30,2,0,-3)}${noelGiftAt(2,23,6,30,-6)}${noelGiftAt(1,26,36,0,6)}</div>`;
+const noelGift=(i,w,h)=>{const [c,r]=[["nrd","#f2c04a"],["ngn","#e63946"],["nbl","#fff"],["ntg","#f2c04a"],["ngd","#c81d25"]][i%5];
+  return`<svg class="noel-gift" viewBox="0 0 40 44" width="${w}" height="${h}" aria-hidden="true" focusable="false"><rect x="3" y="16" width="34" height="26" rx="2.5" fill="url(#${c})" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><rect x="1" y="11" width="38" height="9" rx="2.5" fill="url(#${c})" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><rect x="17" y="11" width="6" height="31" fill="${r}"/><rect x="1" y="14" width="38" height="3.6" fill="${r}" opacity=".95"/><path d="M20 11 C14 0 4 3 8 9 C10 12 17 12 20 11Z M20 11 C26 0 36 3 32 9 C30 12 23 12 20 11Z" fill="${r}" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><circle cx="20" cy="10.5" r="2.4" fill="${r}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/><path d="M6 20 v18" stroke="#fff" stroke-opacity=".28" stroke-width="2.2" stroke-linecap="round"/></svg>`};
+const NOEL_TREE=`<svg class="noel-tree" viewBox="0 0 96 124" aria-hidden="true" focusable="false"><g class="nst"><path d="M48 3 L52.2 14.6 L64.5 14.8 L54.6 22.3 L58.3 34 L48 27 L37.7 34 L41.4 22.3 L31.5 14.8 L43.8 14.6Z" fill="url(#ngd)" stroke="#9c6f10" stroke-width=".8" stroke-linejoin="round"/><path d="M48 8 L50 14.6 L56 14.8 L51.3 18.4 L53 24 L48 20.8Z" fill="#fff" opacity=".45"/></g>
+<rect x="43" y="100" width="10" height="16" rx="1.5" fill="#6b4226"/><rect x="43" y="100" width="4" height="16" fill="#8a5a36" opacity=".7"/>
+<path d="M48 28 C40 44 26 54 18 62 C30 60 36 66 40 62 C44 66 52 66 56 62 C60 66 66 60 78 62 C70 54 56 44 48 28Z" fill="url(#ntg)"/>
+<path d="M48 50 C38 66 20 78 10 88 C24 86 32 92 38 87 C43 92 53 92 58 87 C64 92 72 86 86 88 C76 78 58 66 48 50Z" fill="url(#ntg)"/>
+<path d="M48 74 C36 90 16 102 4 112 C20 110 30 117 38 111 C43 117 53 117 58 111 C66 117 76 110 92 112 C80 102 60 90 48 74Z" fill="url(#ntg)"/>
+<path d="M48 30 C42 44 32 52 24 60M48 52 C40 66 28 76 16 86M48 76 C38 90 24 100 12 110" fill="none" stroke="#6fd09a" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M22 60 Q48 76 74 60 M14 86 Q48 106 82 86 M8 110 Q48 128 88 110" fill="none" stroke="url(#ngd)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 3.2"/>
+<path d="M44 20 L38 22 M50 21 L56 22" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".0"/>
+<g class="nbb"><circle cx="40" cy="58" r="3.6" fill="url(#nbe)"/><circle cx="58" cy="64" r="3.2" fill="url(#ngd)"/><circle cx="30" cy="84" r="4" fill="url(#nbl)"/><circle cx="50" cy="82" r="3.6" fill="url(#nbe)"/><circle cx="68" cy="88" r="3.8" fill="url(#ngd)"/><circle cx="20" cy="106" r="4.2" fill="url(#ngd)"/><circle cx="42" cy="104" r="4" fill="url(#nbl)"/><circle cx="64" cy="108" r="4.2" fill="url(#nbe)"/><circle cx="80" cy="108" r="3.4" fill="url(#nbl)"/></g>
+<g fill="#fff" opacity=".75"><circle cx="39" cy="57" r=".9"/><circle cx="29" cy="83" r="1"/><circle cx="49" cy="81" r=".9"/><circle cx="19" cy="105" r="1"/><circle cx="41" cy="103" r="1"/><circle cx="63" cy="107" r="1"/></g>
+<g class="nlt"><circle cx="48" cy="40" r="1.8" fill="#ffe27a"/><circle cx="34" cy="68" r="1.8" fill="#8fd0ff"/><circle cx="62" cy="72" r="1.8" fill="#ffd0e8"/><circle cx="24" cy="96" r="1.8" fill="#ffe27a"/><circle cx="54" cy="96" r="1.8" fill="#8fd0ff"/><circle cx="72" cy="100" r="1.8" fill="#ffe27a"/></g></svg>`;
+
+const NOEL_DEC=[],NOEL_LK=[];
+function noelLinks(mb){
+  /* guirlandes reliant deux cadres : accrochées au bas du premier et au haut du suivant, en zigzag */
+  const ov=document.getElementById("noelLinks");if(!ov)return;ov.setAttribute("width",mb.width);ov.setAttribute("height",mb.height);ov.setAttribute("viewBox",`0 0 ${mb.width} ${mb.height}`);let h="";
+  NOEL_LK.forEach(L=>{if(!L.a.isConnected||!L.b.isConnected)return;const ra=L.a.getBoundingClientRect(),rb=L.b.getBoundingClientRect(),m=Math.min(ra.width,rb.width)*.2;
+    const x1=(L.flip?ra.right-m:ra.left+m)-mb.left,y1=ra.bottom-mb.top-1,x2=(L.flip?rb.left+m:rb.right-m)-mb.left,y2=rb.top-mb.top+1,sag=Math.min(26,Math.abs(y2-y1)*.9+8);
+    const cx=(x1+x2)/2,cy=(y1+y2)/2+sag*2,d=`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    const n=Math.max(5,Math.round(Math.hypot(x2-x1,y2-y1)/30));let li="";
+    for(let j=1;j<n;j++){const t=j/n,x=(1-t)*(1-t)*x1+2*t*(1-t)*cx+t*t*x2,y=(1-t)*(1-t)*y1+2*t*(1-t)*cy+t*t*y2,c=L.cols[j%L.cols.length];
+      li+=`<g class="nl" style="animation-delay:${((j*.41)%2.4).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" r="4.8" fill="${c}" opacity=".25"/><rect x="${(x-1.3).toFixed(1)}" y="${(y+.6).toFixed(1)}" width="2.6" height="2.8" fill="#334"/><circle cx="${x.toFixed(1)}" cy="${(y+5.3).toFixed(1)}" r="2.4" fill="${c}"/><circle cx="${(x-.7).toFixed(1)}" cy="${(y+4.6).toFixed(1)}" r=".7" fill="#fff" opacity=".85"/></g>`}
+    h+=`<g><path d="${d}" fill="none" stroke="#0d4a2a" stroke-width="6.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#1d7a45" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="1.2 3"/><path d="${d}" fill="none" stroke="#3aa563" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.6" fill="url(#ngd)" stroke="#8a6410" stroke-width=".6"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.6" fill="url(#ngd)" stroke="#8a6410" stroke-width=".6"/>${li}</g>`});
+  ov.innerHTML=h}
+function noelPlace(){const bx=$("mBox");if(!bx)return;const mb=bx.getBoundingClientRect();noelLinks(mb);
+  NOEL_DEC.forEach(d=>{if(!d.el.isConnected||!d.h.isConnected)return;const r=d.h.getBoundingClientRect(),L=r.left-mb.left,T=r.top-mb.top;
+    if(d.k==="snow"){d.el.style.left=(L-12)+"px";d.el.style.top=(T-28)+"px"}
+    else if(d.k==="swag"){d.el.style.left=L+"px";d.el.style.top=(T-30)+"px"}
+    else if(d.k==="holly"){d.el.style.top=(T-17)+"px";if(d.side)d.el.style.left=(L+16)+"px";else d.el.style.left=(L+r.width-16-54)+"px"}
+    else if(d.k==="bow"){d.el.style.top=(T-20)+"px";d.el.style.left=(L+r.width-22-58)+"px"}})}
 function noelCaps(bx){
-  if(!$("noelDefs"))document.body.insertAdjacentHTML("beforeend",`<svg id="noelDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ncf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e4edf8"/></linearGradient></defs></svg>`);
-  bx.querySelectorAll(".noel-cap").forEach(e=>e.remove());
-  const hosts=[...bx.querySelectorAll(".dash,.bfc,.hs9 .hsb,.hgrid9 .ht9")];let n=0;
-  const modes=["L","R","M","M","LR","L","R"];let last="";
-  hosts.forEach((h,i)=>{const w=h.offsetWidth;if(w<90)return;const dash=h.classList.contains("dash");if(!dash&&Math.random()<.35)return;let m;do{m=modes[Math.floor(Math.random()*modes.length)]}while(m===last&&Math.random()<.85);last=m;h.classList.add("noel-host");h.insertAdjacentHTML("afterbegin",noelCapSvg(w,dash?"LR":m))})}
+  noelDefs();bx.querySelectorAll(".noel-cap,.noel-swag,.noel-holly,.noel-bow,.noel-foot,.noel-treebox").forEach(e=>e.remove());NOEL_DEC.length=0;NOEL_LK.length=0;{const o=bx.querySelector("#noelLinks");if(o)o.remove()}
+  const hosts=[...bx.querySelectorAll(".dash,.bfc,.hs9 .hsb,.hgrid9 .ht9")].filter(h=>h.offsetWidth>=90);
+  const tops=hosts.map(h=>h.getBoundingClientRect().top),firstRow=Math.min(...tops)+2;let last="";
+  const add=(h,k,html,extra)=>{bx.insertAdjacentHTML("beforeend",html);const el=bx.lastElementChild;NOEL_DEC.push(Object.assign({el,h,k},extra||{}))};
+  {const grid=hosts.filter(h=>h.classList.contains("ht9")||h.classList.contains("hsb")),cols={};grid.forEach(h=>{const k=Math.round(h.getBoundingClientRect().left/6);(cols[k]=cols[k]||[]).push(h)});
+   Object.values(cols).forEach(col=>{col.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);let flip=Math.random()<.5;for(let i=0;i<col.length-1;i++){if(Math.random()<.85&&Math.abs(col[i].offsetWidth-col[i+1].offsetWidth)<30)NOEL_LK.push({a:col[i],b:col[i+1],flip,cols:[...NOEL_COLS].sort(()=>Math.random()-.5)});flip=!flip}});
+   bx.insertAdjacentHTML("beforeend",`<svg id="noelLinks" class="noel-links" aria-hidden="true" focusable="false" style="overflow:visible"></svg>`)}
+  const hasLink=new Set(NOEL_LK.map(L=>L.b));
+  hosts.forEach((h,i)=>{const w=h.offsetWidth,cs=getComputedStyle(h),r=Math.min(parseFloat(cs.borderTopLeftRadius)||0,h.offsetHeight/2),m=r+8,dash=h.classList.contains("dash"),grid=h.classList.contains("ht9"),below=tops[i]>firstRow&&grid;
+    let t;if(dash)t="snow";else{const bag=["snow","snow","holly","none"];do{t=bag[Math.floor(Math.random()*bag.length)]}while(t===last&&t!=="none"&&Math.random()<.9)}
+    if(hasLink.has(h)&&!dash)t="none";last=t;if(t==="none")return;
+    if(t==="snow")add(h,"snow",noelCapSvg(w,m,dash));
+    else if(t==="holly"){const side=Math.random()<.5;add(h,"holly",NOEL_HOLLY.replace("noel-holly",`noel-holly ${side?"nhl":"nhr"}`),{side})}
+    if(dash)add(h,"bow",NOEL_BOW)});
+  noelPlace();
+  const hd=bx.querySelector(".homehd");if(hd){hd.style.position="relative";hd.insertAdjacentHTML("beforeend",`<div class="noel-treebox" aria-hidden="true">${NOEL_TREE}${noelPileTree()}</div>`)}
+  const sub=[...bx.children].reverse().find(e=>e.tagName==="P"&&e.classList.contains("sub"));
+  const foot=`<div class="noel-foot" aria-hidden="true">${noelPileFoot()}</div>`;
+  if(sub)sub.insertAdjacentHTML("beforebegin",foot);else bx.insertAdjacentHTML("beforeend",foot);
+  try{if(!NOEL_DEC.ro&&window.ResizeObserver){NOEL_DEC.ro=new ResizeObserver(()=>{clearTimeout(NOEL_DEC.t);NOEL_DEC.t=setTimeout(noelPlace,60)});NOEL_DEC.ro.observe(bx)}}catch(e){}
+  setTimeout(noelPlace,700);setTimeout(noelPlace,2500)}
 
 /* ---------- Titre penché, bonnet ---------- */
 function noelTitle(bx){const h=bx.querySelector(".homehd h1");if(!h)return;let hat=h.querySelector(".noel-hat");if(!hat){h.classList.add("noel-t");h.insertAdjacentHTML("afterbegin",NOEL_HAT);hat=h.querySelector(".noel-hat")}
@@ -14584,9 +14678,9 @@ function noelTitle(bx){const h=bx.querySelector(".homehd h1");if(!h)return;let h
 
 /* ---------- Message d'accueil ---------- */
 function noelHello(){
-  if(!noelOn())return;const today=dk();if(lsg("vi-noel-hi")===today||$("noelHi"))return;
+  if(!noelOn())return;const today="1";if(lsg("vi-noel-hi")||$("noelHi"))return;
   const go=()=>{const ld=$("ld");if(ld&&!ld.classList.contains("off")&&getComputedStyle(ld).visibility!=="hidden"){setTimeout(go,400);return}
-    if(!$("menu")||$("menu").classList.contains("hide")||$("noelHi")||lsg("vi-noel-hi")===today)return;
+    if(!$("menu")||$("menu").classList.contains("hide")||$("noelHi")||lsg("vi-noel-hi"))return;
     const o=document.createElement("div");o.id="noelHi";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Message de fête");
     o.innerHTML=`<div class="nhc"><div class="nhb" aria-hidden="true">${noelBall("#ff6a5e","#a8141f","h1").replace("<svg","<svg class='nhb1'")}${noelBall("#ffe08a","#c28a14","h2").replace("<svg","<svg class='nhb2'")}</div><h2>Bravo à toi, passe de bonnes fêtes !</h2><p>🎄 Merci pour ton travail.</p><button type="button" class="main" data-noel="hi">Merci, à toi aussi !</button></div>`;
     document.body.appendChild(o);lss("vi-noel-hi",today);const b=o.querySelector("button");if(b)b.focus()};
@@ -14630,5 +14724,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("noelHi"))noelHiClose()});
 /* l'accueil est déjà dessiné au chargement : on le redessine une fois avec le décor */
 setTimeout(()=>{try{if(noelDecoDate()&&noelHomeVisible()&&$("mBox")&&$("mBox").children.length)menu()}catch(e){console.error(e)}},0);
+/* le quiz de Noël vient de l'accueil : « Retour » et « Quitter » y ramènent */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fr]");if(!b||!FQ||FQ.lect!=="noel")return;const k=b.dataset.fr;
+  if(k==="hubb"||k==="quit"||k==="home"){e.preventDefault();e.stopImmediatePropagation();FQ=null;show("menu");menu();window.scrollTo(0,0)}},true);
 
 </script></body></html>
