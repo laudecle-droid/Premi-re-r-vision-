@@ -1419,6 +1419,41 @@ body.hisfull main::before{display:none}
 .bf-rl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bf-rl>div{display:flex;flex-direction:column;gap:6px}
 .bf-rl .bf-opt{font-size:.88rem;text-align:left}.bf-rl .bf-opt.sel{outline:3px solid #e0a020}
 @media(max-width:340px){.bf-rl{grid-template-columns:1fr}}
+/* ===== Noël v10.28 ===== */
+#noelSnow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
+body.noel-on #menu{position:relative;z-index:1}
+body.noel-on #mBox{position:relative;padding-top:74px}
+.noel-gar{position:absolute;left:0;right:0;top:0;height:54px;pointer-events:none;z-index:2;overflow:visible}
+.noel-gar>svg{display:block;width:100%;height:54px;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.noel-gar .nl{animation:nlt 2.6s ease-in-out infinite}
+@keyframes nlt{0%,100%{opacity:1}50%{opacity:.55}}
+.nball{position:absolute;display:flex;flex-direction:column;align-items:center;width:0;transform-origin:50% 0;animation:nsw 4s ease-in-out infinite}
+.nball i{display:block;width:1px;background:rgba(150,150,150,.8)}
+.nball span{display:block;margin-left:0;transform:translateX(0);filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
+.nball span svg{display:block;width:100%;height:auto;margin-left:-50%}
+.nball span{position:relative;left:0}
+@keyframes nsw{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.noel-t{position:relative;display:inline-block;transform:rotate(-3deg);transform-origin:15% 70%;padding-top:6px}
+.noel-hat{position:absolute;left:-10px;top:-44px;width:68px;height:auto;transform:rotate(-9deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));z-index:3}
+body.noel-on .homehd{padding-top:16px}
+.noel-host{position:relative}
+.noel-cap{position:absolute;left:0;top:-19px;pointer-events:none;z-index:3;transform-origin:50% 100%;animation-name:ncg;animation-timing-function:ease-out;animation-fill-mode:both;animation-iteration-count:1;filter:drop-shadow(0 1px 1.5px rgba(40,80,140,.55))}
+@keyframes ncg{from{transform:scaleY(.05);opacity:.2}to{transform:scaleY(1);opacity:1}}
+.noel-dash{border-color:#b3262e;background-image:linear-gradient(135deg,rgba(179,38,46,.07),rgba(30,122,70,.08))}
+.noel-dash h3{color:#b3262e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .noel-dash h3{color:#ff8f86}}
+:root[data-theme=dark] .noel-dash h3{color:#ff8f86}
+#noelHi{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(10,20,45,.55);padding:20px;animation:nhi .4s ease both}
+#noelHi.out{opacity:0;transition:opacity .3s}
+@keyframes nhi{from{opacity:0}to{opacity:1}}
+.nhc{position:relative;max-width:360px;width:100%;box-sizing:border-box;text-align:center;background:var(--card);color:var(--ink);border:3px solid #b3262e;border-radius:22px;padding:56px 22px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:nhp .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes nhp{from{transform:translateY(16px) scale(.94)}to{transform:none}}
+.nhc h2{margin:0 0 8px;font-size:1.55rem;line-height:1.2}.nhc p{margin:0 0 16px;opacity:.85}
+.nhb{position:absolute;left:0;right:0;top:-34px;height:70px;display:flex;justify-content:center;gap:18px}
+.nhb svg{width:46px;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));transform-origin:50% 0;animation:nsw 3.4s ease-in-out infinite}
+.nhb svg.nhb2{animation-delay:-1.6s;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.noel-gar .nl,.nball,.nhb svg,.noel-cap,.nhc,#noelHi{animation:none!important}}
+@media (max-width:420px){.noel-hat{width:60px;left:-6px;top:-40px}}
 </style></head>
 <body><div id="ld" role="status" aria-live="polite"><div class="ldi"><svg viewBox="-50 -50 100 100" aria-hidden="true" style="color:var(--ink)"><clipPath id="ldc"><circle r="44"/></clipPath><circle r="46" fill="#62bdf8" stroke="currentColor" stroke-width="3"/><g clip-path="url(#ldc)" stroke="#fff" stroke-width="7" fill="none"><path d="M-28,47 L-4,-48"/><path d="M28,47 L4,-48"/></g></svg><b>L’école des élèves</b><div class="ldbar"><i id="ldb"></i></div><em id="ldp">0 %</em></div></div>
 <script>(function(){var t=8,v=0,el=document.getElementById("ld"),b=document.getElementById("ldb"),p=document.getElementById("ldp");window.ldSet=function(x){if(x>t)t=x};
@@ -1601,8 +1636,9 @@ setTimeout(function(){window.ldSet(100)},9000)})();</script>
 </main>
 <div id="ov" class="ov hide"></div>
 <script>
-const VERSION="v10.27";
+const VERSION="v10.28";
 const CHANGELOG=[
+["v10.28", "Noël : après le bac, les éléments du bac passent en arrière-plan (ils restent dans les rubriques de français). Quiz de la semaine exclusif jusqu’au 25 décembre : 10 faits sur Noël dans le monde. Accueil de fête : message de bienvenue, titre penché avec un bonnet de Père Noël, neige qui tombe, un peu de neige sur les cadres, guirlande et boules. Désactivable dans Paramètres, fin le 3 janvier."],
 ["v10.27", "Bac de français : chaque rubrique (méthode, contexte, amorces, banques, problématique, plan, paragraphe, copies types, procédés) propose maintenant « S’entraîner » : un QCM, un exercice pour relier et un exercice pour compléter. Dans le parcours essentiel, un bouton « S’entraîner » se trouve à côté de chaque étape. Chaque bonne réponse rapporte 1 point à la ligue Français."],
 ["v10.26", "Bac de français : quatre dissertations rédigées de plus (Ponge : le sujet B officiel et « un recueil en chantier » ; Dorion : le sujet C officiel et « la nature et l’intime »), une page d’exercices d’écriture avec correction modèle (dissertation et commentaire), et un parcours essentiel mis en avant : 10 points par étape, 100 cette semaine (×10)."],
 ["v10.25", "Bac de français : le vrai sujet de la session 2026 (commentaire et dissertations) avec des pistes, les anciens QCM du Menteur et du Cahier de Douai relus et corrigés d’après le texte de la pièce et le dossier de Marc, le Français ouvert aux invités, une ligue Français (QCM et étapes du parcours essentiel), le parcours essentiel passé en option, et une invitation à participer à la ligue à la première connexion."],
@@ -14033,7 +14069,7 @@ function bfWr(k){BFX.k=k;const L=BF_WRX.map((x,i)=>[x,i]).filter(a=>a[0].k===k);
 
 /* ===== v10.19 : bac de français — écrit (théâtre et poésie) ===== */
 const BFX={k:"dis",from:"",w:"men",th:"all",ax:"all",cl:null,pw:"men"};
-const BF_START=Date.UTC(2026,11,17,12,0,0),BF_END=Date.UTC(2026,11,17,16,0,0),BF_HOT=Date.UTC(2026,11,18,22,59,59);
+const BF_START=Date.UTC(2026,11,17,12,0,0),BF_END=Date.UTC(2026,11,17,16,0,0),BF_HOT=Date.UTC(2026,11,17,16,0,0);
 const bfHot=()=>Date.now()<=BF_HOT;
 const BF_KN={dis:"La dissertation",com:"Le commentaire"};
 const BF_IC={dis:"⚖️",com:"✏️"};
@@ -14095,7 +14131,7 @@ const BF_GR={
 function bfGroup(k,g){BFX.k=k;BFX.grp=g;BFX.from="";const G=BF_GR[k][g];
   bfPg({title:G[1],sub:BF_KN[k],backLabel:BF_KN[k],onBack:()=>bfHub(k),
    html:bfMenu(G[3].map(i=>`<button type="button" data-bf="${i[0]}" data-k="${k}" data-from="" data-grp="${g}"${i[3]?` data-w="${i[3]}"`:""}><b>${i[1]}</b><small>${i[2]}</small></button>`).join(""))})}
-const bfFastCard=k=>`<button type="button" class="bf-fast bf-star" data-bf="fast" data-k="${k}" data-from=""><b>⭐ Parcours essentiel · ${bfBoost()>1?"×"+bfBoost()+" cette semaine":"option"}</b><small>${bfBoost()>1?bfStepVal()+" points par étape (10 d’habitude)":BF_STEP_PT+" points par étape"} · une sélection des pages, dans l’ordre · facultatif : tout reste ouvert</small></button>`;
+const bfFastCard=k=>`<button type="button" class="bf-fast ${bfHot()?"bf-star":"bf-optl"}" data-bf="fast" data-k="${k}" data-from=""><b>⭐ Parcours essentiel · ${bfBoost()>1?"×"+bfBoost()+" cette semaine":"option"}</b><small>${bfBoost()>1?bfStepVal()+" points par étape (10 d’habitude)":BF_STEP_PT+" points par étape"} · une sélection des pages, dans l’ordre · facultatif : tout reste ouvert</small></button>`;
 function bfHub(k){BFX.k=k;BFX.from="";BFX.grp="";const dis=k==="dis",G=BF_GR[k];
   const cards=Object.keys(G).map(g=>`<button type="button" class="bf-big" data-bf="grp" data-g="${g}" data-k="${k}"><span aria-hidden="true">${G[g][0]}</span><b>${G[g][1]}</b><small>${G[g][2]}</small></button>`).join("")
    +(dis?`<button type="button" class="bf-big" data-bf="proc" data-k="${k}" data-from="" data-grp=""><span aria-hidden="true">🎨</span><b>Procédés</b><small>Figures et procédés, avec leur effet</small></button>`:"")+`<button type="button" class="bf-big" data-bf="cops" data-k="${k}" data-from="" data-grp=""><span aria-hidden="true">📄</span><b>${dis?"Dissertations types":"Commentaires types"}</b><small>Rédigées, à explorer en cliquant</small></button>`;
@@ -14455,5 +14491,127 @@ const bfTrBtn=(k,r)=>{const art=document.querySelector("#pg .pgart");if(art&&!ar
 (()=>{const w=(n,f)=>{const o=f;return function(){const x=o.apply(this,arguments);try{bfTrBtn(arguments[0]&&arguments[0].length===3?arguments[0]:BFX.k,n==="bk"?"bk-"+BFX.w:n)}catch(e){}return x}};
  bfMeth=w("meth",bfMeth);bfCtx=w("ctx",bfCtx);bfAm=w("am",bfAm);bfProbl=w("probl",bfProbl);bfPlan=w("plan",bfPlan);bfPara=w("para",bfPara);bfCops=w("cops",bfCops);bfProc=w("proc",bfProc);
  const ob=bfBank;bfBank=function(w2,k2){const x=ob.apply(this,arguments);try{bfTrBtn(k2||BFX.k,"bk-"+w2)}catch(e){}return x}})();
+
+/* ===== v10.28 : Noël — quiz exclusif, accueil de fête (neige, guirlande, boules, bonnet) ===== */
+const NOEL_START=Date.UTC(2026,11,17,0,0,0),NOEL_QEND=Date.UTC(2026,11,25,22,59,59),NOEL_DEND=Date.UTC(2027,0,3,22,59,59);
+const noelQuizOn=()=>{const t=Date.now();return t>=NOEL_START&&t<=NOEL_QEND};
+const noelDecoDate=()=>{const t=Date.now();return t>=NOEL_START&&t<=NOEL_DEND};
+const noelOff=()=>lsg("vi-noel-off")==="1";
+const noelOn=()=>noelDecoDate()&&!noelOff();
+const noelMotion=()=>{try{return!matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}};
+
+/* ---------- Quiz : Noël dans le monde (10 faits vérifiés) ---------- */
+LECT.push({id:"noel",t:"Noël dans le monde : 10 faits",a:"Traditions de Noël",s:"Quiz de Noël",ic:"🎄",kind:"bac"});
+LQ_SETS.noel=[
+ ["no1","Au Japon, quel plat de restauration rapide est devenu une habitude du repas de Noël depuis une campagne nationale lancée en 1974 ?","le poulet frit",["les sushis","les nouilles ramen","les beignets de crevettes"],"Le slogan « Kurisumasu ni wa Kentakkii ! » (« Du poulet pour Noël ! ») a fait du poulet frit d’une chaîne américaine le repas de fête de beaucoup de familles japonaises."],
+ ["no2","En Islande, combien de personnages, les « Yule Lads », viennent déposer de petits cadeaux dans les chaussures des enfants avant Noël ?","13",["3","7","24"],"Les 13 Yule Lads (jólasveinar) arrivent un par nuit, du 12 au 24 décembre. Les enfants qui ont été vilains trouvent une pomme de terre pourrie."],
+ ["no3","Aux Philippines, à quelle date commence traditionnellement la saison de Noël ?","le 1er septembre",["le 1er novembre","le 1er décembre","le 6 décembre"],"Elle débute avec les mois en « -ber » (septembre, octobre…), dès le 1er septembre : les chants et les décorations, dont les lanternes en étoile « parol », apparaissent très tôt."],
+ ["no4","En Catalogne, que fait-on avec le « Tió de Nadal » (ou « Caga Tió »), une bûche couverte d’une couverture ?","on la nourrit, puis on la frappe en chantant pour qu’elle « fasse » des cadeaux",["on la brûle le 25 au matin pour porter chance","on la cache dans le jardin pour que les enfants la cherchent","on la décore comme un sapin"],"Pendant le mois de décembre, les enfants nourrissent la bûche, puis la frappent avec des bâtons en chantant : elle « fait » alors des cadeaux et des friandises."],
+ ["no5","Depuis 1966, quel animal géant en paille est construit chaque année à Gävle, en Suède, au début de l’Avent ?","un bouc (la chèvre de Noël)",["un renne","un cygne","un âne"],"Le bouc de Gävle (Gävlebocken) est un symbole de Noël suédois. Il est souvent victime d’incendies, ce qui fait partie de sa légende."],
+ ["no6","À Caracas, au Venezuela, comment beaucoup d’habitants se rendent-ils aux messes de l’aube de décembre (« Misas de Aguinaldo »), sur des routes fermées à la circulation ?","en patins à roulettes",["à cheval","à vélo décoré de guirlandes","en barque"],"C’est une tradition locale : on y va en patins à roulettes, et les rues sont fermées aux voitures le temps de ces messes, du 16 au 24 décembre."],
+ ["no7","En Éthiopie, à quelle date fête-t-on Noël ?","le 7 janvier",["le 24 décembre","le 6 décembre","le 25 janvier"],"L’Église orthodoxe éthiopienne suit le calendrier julien, en retard de 13 jours sur le nôtre : le 25 décembre julien tombe le 7 janvier. C’est aussi le cas dans plusieurs autres pays orthodoxes."],
+ ["no8","Au Canada, quel est le code postal officiel du Père Noël ?","H0H 0H0",["H2O 0H2","N0L 1H1","A1A 1A1"],"Le courrier adressé au « Père Noël, Pôle Nord, H0H 0H0, Canada » reçoit une réponse. Ce code fait penser au « Ho ! Ho ! Ho ! » du Père Noël."],
+ ["no9","En Pologne, que prépare-t-on à la table de la Wigilia, le repas du 24 décembre ?","une place libre pour un invité inattendu",["un plat de viande pour chaque convive","un siège pour le Père Noël","un gâteau caché dans une chaussure"],"La Wigilia compte traditionnellement douze plats sans viande. Une place reste libre pour un voyageur ou un invité qui pourrait arriver."],
+ ["no10","Quelle plante, originaire du Mexique, s’appelle là-bas « fleur de la nuit de Noël » (« flor de Nochebuena ») ?","le poinsettia (étoile de Noël)",["le houx","le gui","le sapin"],"Le poinsettia, à feuilles rouges, vient du Mexique et du Guatemala. Il est devenu une plante de Noël dans une grande partie du monde."]
+].map(r=>({id:r[0],c:"monde",cl:"Noël dans le monde",cat:"monde",q:r[1],a:r[2],d:r[3],e:r[4]}));
+const noelBest=()=>{try{const o=JSON.parse(lsg("vi-noelwk")||"null");return o&&Number.isFinite(o.ok)&&o.n>0?o:null}catch(e){return null}};
+(()=>{const d=dashHtml;dashHtml=function(){if(!noelQuizOn())return d.apply(this,arguments);const b=noelBest();
+  return`<section class="dash noel-dash" id="dash" aria-label="Quiz de la semaine"><h3>🎄 Quiz de la semaine</h3><div class="dwk"><span class="dwi" aria-hidden="true">🎁</span><div><small>Spécial Noël · jusqu’au 25 décembre</small><b>Noël dans le monde</b><small>10 faits à découvrir, de l’Islande au Japon</small>${b?`<small class="dbest">Ton meilleur score : <b>${b.ok} / ${b.n}</b></small>`:`<small class="dbest">Pas encore tenté</small>`}</div></div><button class="main" data-noel="wk">${b?"Refaire le quiz":"Lancer le quiz"} <small>10 questions</small></button></section>`}})();
+(()=>{const q=frQEnd;frQEnd=function(){try{if(FQ&&FQ.lect==="noel"&&FQ.qs.length>=5){const o=noelBest(),ok=FQ.ok,n=FQ.qs.length;if(!o||ok/n>o.ok/o.n)lss("vi-noelwk",JSON.stringify({ok,n}))}}catch(e){}q()}})();
+
+/* ---------- Dessins (SVG maison) ---------- */
+const NOEL_HAT=`<svg class="noel-hat" viewBox="0 0 84 66" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="nhr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f05a5a"/><stop offset=".55" stop-color="#cf2229"/><stop offset="1" stop-color="#8d1118"/></linearGradient>
+<radialGradient id="nhw" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef2f7"/><stop offset="1" stop-color="#cfd8e3"/></radialGradient>
+<linearGradient id="nhf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e1ec"/></linearGradient></defs>
+<path d="M10 48 C9 26 24 9 44 10 C58 11 69 21 73 36 C68 31 62 31 58 35 C57 40 59 45 62 49 Z" fill="url(#nhr)"/>
+<path d="M22 44 C22 30 30 18 44 16" fill="none" stroke="#ff9a96" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+<path d="M58 35 C57 40 59 45 62 49" fill="none" stroke="#6e0b11" stroke-opacity=".35" stroke-width="2"/>
+<rect x="3" y="43" width="64" height="15" rx="7.5" fill="url(#nhf)"/><rect x="3" y="43" width="64" height="15" rx="7.5" fill="none" stroke="#b9c6d8" stroke-opacity=".7" stroke-width=".8"/>
+<g fill="#fff" stroke="#c6d1df" stroke-width=".5"><circle cx="9" cy="45" r="3.2"/><circle cx="19" cy="43.5" r="3.4"/><circle cx="31" cy="43.2" r="3.2"/><circle cx="43" cy="43.4" r="3.4"/><circle cx="55" cy="43.8" r="3.3"/><circle cx="64" cy="46" r="3"/><circle cx="14" cy="56" r="3"/><circle cx="27" cy="57" r="3.2"/><circle cx="41" cy="57.2" r="3.2"/><circle cx="54" cy="56.4" r="3"/></g>
+<circle cx="74" cy="39" r="8.2" fill="url(#nhw)" stroke="#c6d1df" stroke-width=".6"/><g fill="#fff"><circle cx="69" cy="36" r="2.6"/><circle cx="77" cy="35" r="2.4"/><circle cx="79" cy="42" r="2.5"/><circle cx="71" cy="44" r="2.6"/></g></svg>`;
+const noelBall=(c1,c2,id)=>`<svg viewBox="0 0 40 56" aria-hidden="true" focusable="false"><defs><radialGradient id="nb${id}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+<rect x="16.5" y="1" width="7" height="8" rx="1.6" fill="#d9ae4a"/><rect x="16.5" y="1" width="7" height="3" rx="1.2" fill="#f4d98a"/><path d="M20 1 C20 -2 24 -2 24 1" fill="none" stroke="#d9ae4a" stroke-width="1.4"/>
+<circle cx="20" cy="33" r="19" fill="url(#nb${id})"/><path d="M3 33 C9 40 31 40 37 33" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+<ellipse cx="13.5" cy="24" rx="5" ry="8" transform="rotate(25 13.5 24)" fill="#fff" fill-opacity=".5"/><circle cx="26" cy="43" r="2.2" fill="#fff" fill-opacity=".35"/></svg>`;
+
+/* ---------- Guirlande + boules (haut de l'accueil) ---------- */
+function noelGarland(bx){
+  if(bx.querySelector(".noel-gar"))return;const W=Math.max(300,bx.clientWidth||innerWidth),n=Math.max(2,Math.round(W/240)),seg=W/n,H=34,sag=20;
+  let d=`M0 4`;for(let i=0;i<n;i++)d+=` Q${(i+.5)*seg} ${4+sag*2} ${(i+1)*seg} 4`;
+  const cols=["#ff4b4b","#ffc933","#5bc0ff","#7be07b","#ff8fd0"],lights=[];let k=0;
+  for(let i=0;i<n;i++)for(let j=1;j<=5;j++){const t=j/6,x=(i+t)*seg,y=(1-t)*(1-t)*4+2*t*(1-t)*(4+sag*2)+t*t*4;lights.push(`<g class="nl" style="animation-delay:${(k*.37%2.6).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" r="5.5" fill="${cols[k%5]}" opacity=".25"/><rect x="${(x-1.6).toFixed(1)}" y="${(y+.5).toFixed(1)}" width="3.2" height="3.2" fill="#3a4a3a"/><circle cx="${x.toFixed(1)}" cy="${(y+5.4).toFixed(1)}" r="2.7" fill="${cols[k%5]}"/><circle cx="${(x-.8).toFixed(1)}" cy="${(y+4.5).toFixed(1)}" r=".9" fill="#fff" opacity=".8"/></g>`);k++}
+  const needles=`<path d="${d}" fill="none" stroke="#0d4a2a" stroke-width="8" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#1d7a45" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1.2 3"/><path d="${d}" fill="none" stroke="#3aa563" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5.5"/>`;
+  const cl=[["#ff6a5e","#a8141f"],["#ffe08a","#c28a14"],["#8fd0ff","#2a62b8"],["#f2f2f2","#9aa5b4"]],balls=[];
+  for(let i=0;i<n;i++){const xm=(i+.5)*seg,ym=4+sag,pos=[xm-seg*.18,xm+seg*.16];pos.forEach((x,j)=>{if(Math.random()<.2)return;const t=(x/seg)-i,y=(1-t)*(1-t)*4+2*t*(1-t)*(4+sag*2)+t*t*4,len=14+Math.random()*16,w=17+Math.random()*7,c=cl[(i*2+j+Math.floor(Math.random()*2))%4];
+    balls.push(`<div class="nball" style="left:${x.toFixed(0)}px;top:${(y+2).toFixed(0)}px;animation-duration:${(3.2+Math.random()*2.2).toFixed(1)}s;animation-delay:-${(Math.random()*4).toFixed(1)}s"><i style="height:${len.toFixed(0)}px"></i><span style="width:${w.toFixed(0)}px">${noelBall(c[0],c[1],"g"+i+"_"+j)}</span></div>`)})}
+  const el=document.createElement("div");el.className="noel-gar";el.setAttribute("aria-hidden","true");
+  el.innerHTML=`<svg width="${W}" height="${H+sag}" viewBox="0 0 ${W} ${H+sag}" preserveAspectRatio="none">${needles}${lights.join("")}</svg>${balls.join("")}`;bx.insertBefore(el,bx.firstChild)}
+
+/* ---------- Neige posée sur les cadres (irrégulière, animée, discrète) ---------- */
+function noelCapSvg(w,seed){
+  const R=()=>Math.random(),span=Math.min(w-16,w*(.35+R()*.5)),x0=8+R()*(w-16-span),pts=[];let x=x0;
+  while(x<x0+span){const bw=12+R()*22,h=5+R()*9;pts.push([x,bw,h]);x+=bw*(.7+R()*.4)}
+  const base=22;let d=`M${x0} ${base}`;pts.forEach(([x,bw,h],i)=>{const e=Math.min(x+bw,x0+span);d+=` C${x+bw*.15} ${base-h*.4} ${x+bw*.2} ${base-h-1} ${x+bw*.5} ${base-h} S${e} ${base-h*.4} ${e} ${base-1}`});
+  d+=` L${x0+span} ${base} C${x0+span*.7} ${base+3+R()*3} ${x0+span*.3} ${base+3+R()*3} ${x0} ${base} Z`;
+  const drops=R()<.6?`<path d="M${x0+span*(.2+R()*.5)} ${base+2} q1.6 5 0 6 q-1.6 -1 0 -6" fill="#fff" opacity=".9"/>`:"";
+  return`<svg class="noel-cap" width="${w}" height="34" viewBox="0 0 ${w} 34" aria-hidden="true" style="animation-delay:${(R()*5).toFixed(1)}s;animation-duration:${(9+R()*7).toFixed(1)}s"><path d="${d}" fill="url(#ncf)" stroke="#7f9fcf" stroke-opacity=".95" stroke-width="1.1" stroke-linejoin="round"/>${drops}</svg>`}
+function noelCaps(bx){
+  if(!$("noelDefs"))document.body.insertAdjacentHTML("beforeend",`<svg id="noelDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ncf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e4edf8"/></linearGradient></defs></svg>`);
+  bx.querySelectorAll(".noel-cap").forEach(e=>e.remove());
+  const hosts=[...bx.querySelectorAll(".dash,.bfc,.hs9 .hsb,.hgrid9 .ht9")];let n=0;
+  hosts.forEach((h,i)=>{const w=h.offsetWidth;if(w<90)return;const p=h.classList.contains("dash")?1:(i%2?.55:.7);if(Math.random()>p&&n>0)return;n++;h.classList.add("noel-host");h.insertAdjacentHTML("afterbegin",noelCapSvg(w,i))})}
+
+/* ---------- Titre penché, bonnet ---------- */
+function noelTitle(bx){const h=bx.querySelector(".homehd h1");if(!h||h.querySelector(".noel-hat"))return;h.classList.add("noel-t");h.insertAdjacentHTML("afterbegin",NOEL_HAT)}
+
+/* ---------- Message d'accueil ---------- */
+function noelHello(){
+  if(!noelOn())return;const today=dk();if(lsg("vi-noel-hi")===today||$("noelHi"))return;
+  const go=()=>{const ld=$("ld");if(ld&&!ld.classList.contains("off")&&getComputedStyle(ld).visibility!=="hidden"){setTimeout(go,400);return}
+    if(!$("menu")||$("menu").classList.contains("hide")||$("noelHi")||lsg("vi-noel-hi")===today)return;
+    const o=document.createElement("div");o.id="noelHi";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Message de fête");
+    o.innerHTML=`<div class="nhc"><div class="nhb" aria-hidden="true">${noelBall("#ff6a5e","#a8141f","h1").replace("<svg","<svg class='nhb1'")}${noelBall("#ffe08a","#c28a14","h2").replace("<svg","<svg class='nhb2'")}</div><h2>Bravo à toi, passe de bonnes fêtes !</h2><p>🎄 Merci pour ton travail.</p><button type="button" class="main" data-noel="hi">Merci, à toi aussi !</button></div>`;
+    document.body.appendChild(o);lss("vi-noel-hi",today);const b=o.querySelector("button");if(b)b.focus()};
+  setTimeout(go,300)}
+const noelHiClose=()=>{const o=$("noelHi");if(o){o.classList.add("out");setTimeout(()=>o.remove(),350)}};
+
+/* ---------- Neige qui tombe (canvas, derrière l'accueil) ---------- */
+const NOEL_SN={cv:null,fl:[],raf:0,w:0,h:0,last:0};
+function noelSnowInit(){
+  if(NOEL_SN.cv)return;const cv=document.createElement("canvas");cv.id="noelSnow";cv.setAttribute("aria-hidden","true");document.body.insertBefore(cv,document.body.firstChild);NOEL_SN.cv=cv;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);NOEL_SN.w=innerWidth;NOEL_SN.h=innerHeight;cv.width=innerWidth*r;cv.height=innerHeight*r;cv.getContext("2d").setTransform(r,0,0,r,0,0);
+    const n=Math.round(Math.min(80,Math.max(32,innerWidth/8)));NOEL_SN.fl=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.3+Math.random()*2.8,v:.25+Math.random()*.7,p:Math.random()*6.3,a:.55+Math.random()*.4}))};
+  size();let to=0;addEventListener("resize",()=>{clearTimeout(to);to=setTimeout(()=>{size();noelRefresh()},250)});
+  document.addEventListener("visibilitychange",noelLoop)}
+function noelHomeVisible(){const m=$("menu");return!!m&&!m.classList.contains("hide")&&!$("ov")?.querySelector(".md")}
+function noelDraw(dt){const c=NOEL_SN.cv.getContext("2d");c.clearRect(0,0,NOEL_SN.w,NOEL_SN.h);const mv=noelMotion();
+  NOEL_SN.fl.forEach(f=>{if(mv){f.y+=f.v*dt*.06*(.6+f.r*.3);f.p+=dt*.0009;f.x+=Math.sin(f.p)*.35;if(f.y>NOEL_SN.h+6){f.y=-6;f.x=Math.random()*NOEL_SN.w}if(f.x>NOEL_SN.w+6)f.x=-6;if(f.x<-6)f.x=NOEL_SN.w+6}
+    const g=c.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.6);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(.6,`rgba(255,255,255,${f.a*.85})`);g.addColorStop(1,"rgba(190,210,240,0)");
+    c.fillStyle=g;c.beginPath();c.arc(f.x,f.y,f.r*1.6,0,6.3);c.fill();c.strokeStyle=`rgba(90,130,195,${f.a*.8})`;c.lineWidth=.6;c.beginPath();c.arc(f.x,f.y,f.r*.95,0,6.3);c.stroke()})}
+function noelLoop(){cancelAnimationFrame(NOEL_SN.raf);const cv=NOEL_SN.cv;if(!cv)return;
+  const run=noelOn()&&noelHomeVisible()&&!document.hidden;cv.style.display=run?"block":"none";if(!run)return;
+  const step=t=>{const dt=Math.min(60,t-(NOEL_SN.last||t));NOEL_SN.last=t;if(!(noelOn()&&noelHomeVisible()&&!document.hidden)){cv.style.display="none";return}noelDraw(dt);if(noelMotion())NOEL_SN.raf=requestAnimationFrame(step)};
+  NOEL_SN.last=0;NOEL_SN.raf=requestAnimationFrame(step)}
+function noelRefresh(){const bx=$("mBox");if(!bx)return;
+  try{if(!noelOn()){document.body.classList.remove("noel-on");noelLoop();return}
+    document.body.classList.add("noel-on");noelSnowInit();noelTitle(bx);noelGarland(bx);noelCaps(bx);noelLoop();noelHello()}catch(e){console.error(e)}}
+(()=>{const m=menu;menu=function(){const r=m.apply(this,arguments);try{noelRefresh()}catch(e){console.error(e)}return r}})();
+/* la neige s'arrête quand l'accueil n'est plus affiché, et reprend au retour */
+setInterval(()=>{try{if(NOEL_SN.cv){const vis=noelOn()&&noelHomeVisible()&&!document.hidden;if(vis&&NOEL_SN.cv.style.display==="none")noelLoop();else if(!vis&&NOEL_SN.cv.style.display!=="none")noelLoop()}}catch(e){}},700);
+
+/* ---------- Paramètres : décor de fête ---------- */
+(()=>{const s=settings;settings=function(){const r=s.apply(this,arguments);try{
+  const box=$("seBox");if(!box||box.querySelector("#noelCard")||!noelDecoDate())return r;const on=!noelOff();
+  const html=`<div class="lang" id="noelCard"><h2>🎄 Décor de fête</h2><p class="sub">Neige, guirlande et boules sur l’accueil, jusqu’au 3 janvier.</p><div class="seg"><button type="button" data-noel="deco" data-v="1" class="${on?"on":""}" aria-pressed="${on}">Activé</button><button type="button" data-noel="deco" data-v="0" class="${on?"":"on"}" aria-pressed="${!on}">Désactivé</button></div></div>`;
+  const t=box.querySelector("#thCard");if(t)t.insertAdjacentHTML("afterend",html);else box.insertAdjacentHTML("afterbegin",html)}catch(e){console.error(e)}return r}})();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-noel]");if(!b)return;const k=b.dataset.noel;
+  if(k==="wk"){if(!frGate())return;lqLaunch("noel",10)}
+  else if(k==="hi")noelHiClose();
+  else if(k==="deco"){lss("vi-noel-off",b.dataset.v==="1"?"0":"1");document.querySelectorAll("#noelCard [data-noel]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+    if(b.dataset.v!=="1"){document.body.classList.remove("noel-on");document.querySelectorAll(".noel-gar,.noel-cap,.noel-hat").forEach(x=>x.remove());document.querySelectorAll(".noel-t").forEach(x=>x.classList.remove("noel-t"));noelLoop()}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("noelHi"))noelHiClose()});
+/* l'accueil est déjà dessiné au chargement : on le redessine une fois avec le décor */
+setTimeout(()=>{try{if(noelDecoDate()&&noelHomeVisible()&&$("mBox")&&$("mBox").children.length)menu()}catch(e){console.error(e)}},0);
 
 </script></body></html>
